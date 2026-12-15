@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/*
+  SIPPEC — charte appliquée au site
+  Couleurs relevées sur le logotype officiel (mur de marques, Drive 15/12/2026).
+  Polices extraites des PDF officiels : Montserrat (affiche ONEP), Noto Sans (fiches techniques).
+*/
+@theme {
+  /* Bleus de la marque */
+  --color-bleu: #004278;          /* logotype « sippec » */
+  --color-bleu-fonce: #002c52;    /* états pressés, aplats profonds */
+  --color-bleu-moyen: #0672a8;    /* milieu du dégradé du symbole,
