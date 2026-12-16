@@ -18,7 +18,7 @@ export function useScene<T extends Detruisible>(monter: (zone: HTMLDivElement, m
   })
   useEffect(() => {
     let annule = false
-    // État lu par le CSS : « charge » affiche le mot imprimé en points, « pret » fait apparaître la scène en fondu
+    // État lu par le CSS : « charge » masque la toile, « pret » fait apparaître la scène en fondu
     if (zone.current) zone.current.dataset.scene = 'charge'
     import('./scenes')
       .then((m) => {

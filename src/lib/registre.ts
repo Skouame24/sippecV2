@@ -10,6 +10,7 @@ import 'server-only'
 */
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
 
 export type TypeDemande = 'devis' | 'reclamation' | 'candidature' | 'academie' | 'contact' | 'newsletter'
@@ -39,7 +40,8 @@ export type Demande = {
   notes: { date: string; texte: string }[]
 }
 
-const DOSSIER = path.join(process.cwd(), '.data')
+// Sur Vercel, le disque est en lecture seule : le registre va dans le dossier temporaire (démonstration seulement, effacé aux redémarrages)
+const DOSSIER = process.env.VERCEL ? path.join(tmpdir(), 'sippec-data') : path.join(process.cwd(), '.data')
 const FICHIER = path.join(DOSSIER, 'registre.json')
 const PIECES = path.join(DOSSIER, 'pieces')
 

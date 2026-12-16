@@ -62,14 +62,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const d = await getDictionary(lang)
 
   return (
-    <html lang={lang} className={`${khand.variable} ${switzer.variable} ${doto.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${khand.variable} ${switzer.variable} ${doto.variable}`}>
       <body className="min-h-dvh flex flex-col">
-        {/* Intro du marquage : décidée avant le premier affichage (arrivée sur l'accueil, une fois par visite, pas en mouvement réduit) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var h=document.documentElement;if(['/fr','/en','/fr/','/en/'].indexOf(location.pathname)<0||sessionStorage.getItem('sippec-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){h.dataset.intro='vu'}else{sessionStorage.setItem('sippec-intro','1')}}catch(e){document.documentElement.dataset.intro='vu'}`,
-          }}
-        />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-plein"

@@ -25,7 +25,6 @@ import DefileProduits, { type TuileProduit } from '@/components/site/DefileProdu
 import RecitComplexe from '@/components/site/RecitComplexe'
 import { etapesComplexe } from '@/content/recit'
 import Reperes from '@/components/site/Reperes'
-import IntroMarquage from '@/components/site/IntroMarquage'
 
 /** Ce que l'on fabrique : la fin du titre change (toutes ces destinations sont couvertes par le catalogue) */
 const PHRASES = {
@@ -228,7 +227,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
 
   return (
     <>
-      <IntroMarquage passer={lang === 'fr' ? 'Passer l’intro' : 'Skip the intro'} />
       {/* ── Ouverture : le titre qui change, le tube marqué, tous les produits ─────────── */}
       <section className="pb-[clamp(96px,10vw,176px)]" aria-labelledby="titre-accueil">
         <div className="conteneur pt-[clamp(36px,5vw,84px)]">

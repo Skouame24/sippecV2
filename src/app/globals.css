@@ -763,61 +763,15 @@ html:has(.recherche[open]) { overflow: hidden; }
 @keyframes recherche-voile { from { opacity: 0; } }
 @keyframes recherche-pulse { to { opacity: 0.45; } }
 
-/* ── Intro « le marquage » (accueil, une fois par visite) : le tube passe sous une tête fixe qui imprime, puis le rideau se lève ── */
+/* ── Chargements discrets : la scène 3D apparaît en fondu une fois prête ; entre deux pages, un fin trait orange en haut (rien avant 300 ms) ── */
 @layer components {
-  .intro {
-    --tete: 76vw;
-    --h-tube: clamp(92px, 11vw, 156px);
-    position: fixed; inset: 0; z-index: 200;
-    display: grid; align-content: center;
-    background: var(--color-encre); color: var(--color-platre);
-    animation: intro-leve 0.55s var(--ease-tiroir) 1.95s forwards;
-  }
-  html[data-intro='sortie'] .intro { animation: intro-leve-vite 0.42s var(--ease-tiroir) forwards; }
-  html[data-intro='vu'] .intro { display: none; }
-  @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
-  /* Le tube en aplats : reflet clair en haut, ombre en bas, la couleur anthracite du tube 3D du hero */
-  .intro-tube {
-    position: relative; height: var(--h-tube);
-    background: var(--color-anthracite);
-    box-shadow: inset 0 calc(var(--h-tube) * 0.14) 0 rgb(255 255 255 / 0.07), inset 0 calc(var(--h-tube) * -0.2) 0 rgb(0 0 0 / 0.24);
-    transform-origin: left center;
-    animation: intro-tube 0.42s var(--ease-rigide) both;
-  }
-  .intro-imprime { position: absolute; inset: 0 auto 0 0; width: var(--tete); overflow: hidden; display: flex; align-items: center; }
-  .intro-texte {
-    padding-left: var(--tete); white-space: pre;
-    font-size: clamp(16px, 2vw, 30px); line-height: 1; color: #EEF0EC;
-    animation: intro-imprime 1.5s steps(var(--n)) 0.3s both;
-  }
-  .intro-tete { position: absolute; left: var(--tete); top: calc(var(--h-tube) * -0.42); bottom: 0; width: 2px; background: rgb(232 122 0 / 0.55); animation: intro-tete-entre 0.3s var(--ease-rigide) 0.15s both; }
-  .intro-tete::before { content: ''; position: absolute; left: 50%; top: 0; translate: -50% 0; width: clamp(18px, 1.8vw, 26px); height: calc(var(--h-tube) * 0.36); border-radius: 3px 3px 1px 1px; background: var(--color-orange); }
-  .intro-passer { position: absolute; right: var(--marge); bottom: clamp(20px, 4vw, 44px); }
-
-  /* Scènes 3D : rien avant 300 ms, puis le mot imprimé en points tant que la scène se prépare ; la scène arrive en fondu */
   :is(.scene-cuve, .scene-mur, .scene-tube) > canvas { transition: opacity var(--duree-section) var(--ease-fluide); }
   :is(.scene-cuve, .scene-mur, .scene-tube)[data-scene='charge'] > canvas { opacity: 0; }
-  :is(.scene-cuve, .scene-mur, .scene-tube)[data-scene='charge']::after {
-    content: 'CHARGEMENT'; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1;
-    font: 900 clamp(15px, 1.4vw, 19px)/1 var(--font-marquage); letter-spacing: 0.04em; color: var(--color-anthracite); white-space: pre;
-    animation: points-imprime 1.2s steps(10) 0.3s infinite both;
-  }
-  html[lang='en'] :is(.scene-cuve, .scene-mur, .scene-tube)[data-scene='charge']::after { content: 'LOADING'; animation-timing-function: steps(7); }
-
-  /* Changement de page : rien avant 300 ms, puis un trait orange en haut et des blocs à la forme du contenu (pas de roue) */
   .chargement { opacity: 0; animation: chargement-voir var(--duree-panneau) var(--ease-rigide) 300ms forwards; }
   .chargement-trait { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 3px; background: var(--color-orange); transform-origin: left; animation: chargement-trait 2.6s var(--ease-fluide) 300ms both; }
-  .chargement .bloc { display: block; border-radius: 6px; background: rgb(26 28 31 / 0.07); animation: chargement-pulse 1.5s ease-in-out infinite; }
 }
-@keyframes intro-tube { from { transform: scaleX(0); } }
-@keyframes intro-imprime { from { transform: translateX(0); } to { transform: translateX(calc(var(--n) * (-1ch - 0.04em))); } }
-@keyframes intro-tete-entre { from { opacity: 0; translate: 0 -12px; } }
-@keyframes intro-leve { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes intro-leve-vite { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes points-imprime { from { clip-path: inset(0 100% 0 0); } 70%, to { clip-path: inset(0 0 0 0); } }
 @keyframes chargement-voir { to { opacity: 1; } }
 @keyframes chargement-trait { from { transform: scaleX(0); } to { transform: scaleX(0.86); } }
-@keyframes chargement-pulse { 50% { opacity: 0.55; } }
 
 /* Cible tactile : 44 px de haut sur écran tactile, rien ne change à la souris */
 @utility cible {

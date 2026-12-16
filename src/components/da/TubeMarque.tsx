@@ -38,13 +38,6 @@ export default function TubeMarque({
     if (texte) instance.current?.marquer(texte)
   }, [texte, instance])
 
-  // L'intro « le marquage » passe la main : le tube 3D reprend l'impression quand le rideau se lève
-  useEffect(() => {
-    const reprendre = () => instance.current?.rejouer()
-    window.addEventListener('sippec:intro-leve', reprendre)
-    return () => window.removeEventListener('sippec:intro-leve', reprendre)
-  }, [instance])
-
   return (
     <div ref={zone} className={`scene-tube ${className}`} role="img" aria-label={label}>
       <canvas aria-hidden="true" />
