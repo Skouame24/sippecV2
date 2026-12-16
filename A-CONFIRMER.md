@@ -46,7 +46,7 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Distinctions de la page Groupe** : Prix ivoirien de la qualité (questionnaire 1.1), Label des consommateurs africains et Sponsor diamant des 20 ans de l’ONEP (ancien site) : années et intitulés exacts.
 - **Fiches PDF** : 54 fiches pour 69 produits. Manquent notamment Roto Cuve, Casque, Gouttière, Tube Orange et Granipro.
 - **Actualités** : la plus récente date de juillet 2024. Des actualités 2025-2026 à publier ?
-- **Photos à remplacer** : « Je choisis mon produit » et la calculette utilisent des photos de banque d’images ; l’en-tête de la page Groupe montre une salle de réunion ; la vidéo « Extruder » est pixelisée. Photos et vidéos d’usine à fournir.
+- **Photos à remplacer** : « Je choisis mon produit » et la calculette utilisent des photos de banque d’images ; la vidéo « Extruder » est pixelisée. (L’en-tête de la page Groupe montre désormais le camion de livraison devant le site, à la place de la salle de réunion.) Photos et vidéos d’usine à fournir.
 - **Simulateur de couleurs** : les codes (SP-0218…) sont des exemples marqués « démo » à l’écran et sur la fiche téléchargée, en attendant le nuancier.
 - **Code d’accès de l’Espace SIPPEC** : à définir avant la mise en ligne (variable ESPACE_SIPPEC_CODE côté hébergement). Le code de démonstration est donné au comité à part.
 - **Adresses corrigées** : marmorex, vernis-marin-concentre, royal-vinylique-veloute, email-laque-brillant (les anciennes redirigent).

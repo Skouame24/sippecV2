@@ -89,7 +89,8 @@ export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {
         titre={L.titre[lang]}
         souligne={L.souligne[lang]}
         intro={L.accroche[lang]}
-        image="/media/covers/presentation-cover.webp"
+        // Photo de SIPPEC (camion de livraison devant le site) plutôt que la salle de réunion de l'ancien site
+        image="/media/pages/presentation/sippec-camion-livraison.jpg"
         actions={
           <>
             <a href="#metiers" className="btn btn-plein">
