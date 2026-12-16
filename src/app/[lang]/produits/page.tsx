@@ -1,0 +1,221 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import { univers, produits, zones, famillesDunUnivers, type UniversId, type ZoneId } from '@/content/catalogue'
+import ListeProduits from '@/components/site/ListeProduits'
+import EnTete from '@/components/site/EnTete'
+import { localiser, FAMILLES } from '@/content/traductions'
+import { COULEUR_UNIVERS } from '@/components/da/couleurs'
+
+const L = {
+  titre: { fr: 'Tous les produits', en: 'All products' },
+  fil: { fr: 'Produits', en: 'Products' },
+  trouver: { fr: 'Je choisis mon produit', en: 'Find my product' },
+  fiches: { fr: 'Fiches et certificats', en: 'Data sheets and certificates' },
+  intro: {
+    fr: 'Toute la gamme fabriquée à Yopougon. Filtrez par métier ou par usage sur le chantier, puis ouvrez la fiche du produit.',
+    en: 'The full range made in Yopougon. Filter by business line or by use on site, then open the product page.',
+  },
+  metier: { fr: 'Métier', en: 'Business line' },
+  famille: { fr: 'Famille', en: 'Family' },
+  usage: { fr: 'Usage', en: 'Use' },
+  tous: { fr: 'Tous', en: 'All' },
+  toutes: { fr: 'Toutes', en: 'All' },
+  chercher: { fr: 'Chercher un produit', en: 'Search products' },
+  ok: { fr: 'Chercher', en: 'Search' },
+  resultats: { fr: 'produits', en: 'products' },
+  resultat: { fr: 'produit', en: 'product' },
+  effacer: { fr: 'Effacer les filtres', en: 'Clear filters' },
+  vide: {
+    fr: 'Aucun produit ne correspond. Retirez un filtre, ou décrivez votre besoin dans une demande de devis.',
+    en: 'No product matches. Remove a filter, or describe what you need in a quote request.',
+  },
+}
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/produits'>): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) return {}
+  return { title: L.titre[lang], description: L.intro[lang] }
+}
+
+const normaliser = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+
+type Filtres = { metier?: string; famille?: string; usage?: string; q?: string }
+
+function lien(lang: Locale, f: Filtres) {
+  const sp = new URLSearchParams()
+  for (const [k, v] of Object.entries(f)) if (v) sp.set(k, v)
+  const s = sp.toString()
+  return chemin(lang, `/produits${s ? `?${s}` : ''}`)
+}
+
+/** Ligne de filtre : index vertical sur grand écran, pastilles sur mobile. Le nombre dit ce qu'on obtiendra. */
+function Filtre({ href, actif, n, couleur, children }: { href: string; actif: boolean; n: number; couleur?: string; children: React.ReactNode }) {
+  return (
+    <li className="lg:border-t lg:border-trait">
+      <Link
+        href={href}
+        aria-current={actif ? 'true' : undefined}
+        className={`flex items-center gap-2.5 text-[15px] max-lg:h-11 max-lg:px-3.5 max-lg:rounded-[3px] lg:py-2.5 lg:pr-1 ${
+          actif
+            ? 'font-semibold text-encre max-lg:bg-encre max-lg:text-platre'
+            : 'text-encre max-lg:shadow-[inset_0_0_0_1px_var(--color-beton)] lg:hover:bg-blanc lg:hover:pl-2 transition-[padding,background-color] duration-300'
+        }`}
+      >
+        {couleur && <span aria-hidden="true" className="size-2.5 shrink-0 rounded-[1px]" style={{ background: couleur }} />}
+        <span className="flex-1">{children}</span>
+        <span className={`num text-[1rem] ${actif ? '' : 'text-anthracite'}`}>{n}</span>
+      </Link>
+    </li>
+  )
+}
+
+export default async function Catalogue({ params, searchParams }: PageProps<'/[lang]/produits'>) {
+  const { lang } = await params
+  if (!hasLocale(lang)) notFound()
+  const d = await getDictionary(lang)
+  const sp = await searchParams
+  const un = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+  const f: Filtres = { metier: un(sp.metier), famille: un(sp.famille), usage: un(sp.usage), q: un(sp.q) }
+
+  const metier = univers.find((u) => u.id === f.metier)?.id as UniversId | undefined
+  const zone = zones.find((z) => z.id === f.usage)?.id as ZoneId | undefined
+  const q = f.q ? normaliser(f.q.trim()) : ''
+
+  const texte = (p: (typeof produits)[number]) =>
+    normaliser(`${p.nom} ${p.famille} ${p.resume} ${lang === 'en' ? Object.values(localiser(p, 'en')).filter((x) => typeof x === 'string').join(' ') : ''}`)
+  const correspond = (p: (typeof produits)[number], c: { metier?: UniversId; famille?: string; zone?: ZoneId; q?: string }) =>
+    (!c.metier || p.univers === c.metier) && (!c.famille || p.famille === c.famille) && (!c.zone || p.zones.includes(c.zone)) && (!c.q || texte(p).includes(c.q))
+  const compter = (c: { metier?: UniversId; famille?: string; zone?: ZoneId; q?: string }) => produits.filter((p) => correspond(p, c)).length
+
+  const liste = produits.filter((p) => correspond(p, { metier, famille: f.famille, zone, q }))
+  const filtre = Boolean(metier || f.famille || zone || q)
+  const titreFiltre = 'font-titre font-semibold text-[1.3rem] leading-none m-0 mb-3'
+
+  return (
+    <>
+      <EnTete
+        fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
+        filLabel={d.nav.fil}
+        titre={L.titre[lang]}
+        intro={L.intro[lang]}
+        actions={
+          <>
+            <Link href={chemin(lang, '/trouver')} className="btn btn-plein">
+              {L.trouver[lang]}
+            </Link>
+            <Link href={chemin(lang, '/documents')} className="btn btn-trait">
+              {L.fiches[lang]}
+            </Link>
+          </>
+        }
+      />
+      <section className="conteneur pb-[clamp(72px,9vw,140px)]">
+        <div className="grille items-start border-t border-encre pt-8">
+          <aside className="lg:col-span-3 grid grid-cols-1 gap-9 lg:sticky lg:top-24">
+            <form action={chemin(lang, '/produits')} method="get" role="search" className="champ">
+              {metier && <input type="hidden" name="metier" value={metier} />}
+              {f.famille && <input type="hidden" name="famille" value={f.famille} />}
+              {zone && <input type="hidden" name="usage" value={zone} />}
+              <label htmlFor="q">{L.chercher[lang]}</label>
+              <div className="flex items-stretch gap-2">
+                <span className="saisie flex-1 min-w-0">
+                  <input id="q" name="q" type="search" defaultValue={f.q} autoComplete="off" />
+                </span>
+                <button type="submit" className="btn btn-plein">
+                  {L.ok[lang]}
+                </button>
+              </div>
+            </form>
+
+            <nav aria-label={L.metier[lang]}>
+              <h2 className={titreFiltre}>{L.metier[lang]}</h2>
+              <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+                <Filtre href={lien(lang, { usage: zone, q: f.q })} actif={!metier} n={compter({ zone, q })}>
+                  {L.tous[lang]}
+                </Filtre>
+                {univers.map((u) => (
+                  <Filtre
+                    key={u.id}
+                    href={lien(lang, { metier: u.id, usage: zone, q: f.q })}
+                    actif={metier === u.id}
+                    n={compter({ metier: u.id, zone, q })}
+                    couleur={COULEUR_UNIVERS[u.id]}
+                  >
+                    {tr(u.nom, lang)}
+                  </Filtre>
+                ))}
+              </ul>
+            </nav>
+
+            {metier && (
+              <nav aria-label={L.famille[lang]}>
+                <h2 className={titreFiltre}>{L.famille[lang]}</h2>
+                <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+                  <Filtre href={lien(lang, { metier, usage: zone, q: f.q })} actif={!f.famille} n={compter({ metier, zone, q })}>
+                    {L.toutes[lang]}
+                  </Filtre>
+                  {famillesDunUnivers(metier)
+                    .map(([fam]) => [fam, compter({ metier, famille: fam, zone, q })] as const)
+                    .filter(([fam, n]) => n > 0 || f.famille === fam)
+                    .map(([fam, n]) => (
+                      <Filtre key={fam} href={lien(lang, { metier, famille: fam, usage: zone, q: f.q })} actif={f.famille === fam} n={n}>
+                        {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
+                      </Filtre>
+                    ))}
+                </ul>
+              </nav>
+            )}
+
+            <nav aria-label={L.usage[lang]}>
+              <h2 className={titreFiltre}>{L.usage[lang]}</h2>
+              <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+                <Filtre href={lien(lang, { metier, famille: f.famille, q: f.q })} actif={!zone} n={compter({ metier, famille: f.famille, q })}>
+                  {L.tous[lang]}
+                </Filtre>
+                {zones
+                  .map((z) => [z, compter({ metier, famille: f.famille, zone: z.id, q })] as const)
+                  .filter(([z, n]) => n > 0 || zone === z.id)
+                  .map(([z, n]) => (
+                    <Filtre key={z.id} href={lien(lang, { metier, famille: f.famille, usage: z.id, q: f.q })} actif={zone === z.id} n={n}>
+                      {tr(z.nom, lang)}
+                    </Filtre>
+                  ))}
+              </ul>
+            </nav>
+          </aside>
+
+          <div className="lg:col-span-9 max-lg:mt-12">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+              <p className="m-0 flex items-baseline gap-2.5" aria-live="polite">
+                <span className="num text-[clamp(2.2rem,3.4vw,3rem)] leading-none">{liste.length}</span>
+                <span className="font-semibold">{liste.length > 1 ? L.resultats[lang] : L.resultat[lang]}</span>
+              </p>
+              {filtre && (
+                <Link href={chemin(lang, '/produits')} className="lien text-[15px] font-semibold">
+                  {L.effacer[lang]}
+                </Link>
+              )}
+            </div>
+            {liste.length ? (
+              <ListeProduits liste={liste} lang={lang} />
+            ) : (
+              <div className="border-t border-trait pt-8">
+                <p className="m-0 max-w-[56ch] chapo">{L.vide[lang]}</p>
+                <Link href={chemin(lang, '/devis')} className="btn mt-7">
+                  {d.nav.devis}
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

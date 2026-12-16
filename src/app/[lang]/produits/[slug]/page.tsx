@@ -1,0 +1,413 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { hasLocale, chemin, tr } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import { univers, produits, poids, urlFiche, mini, type Medias } from '@/content/catalogue'
+import { solutions, destinations } from '@/content/solutions'
+import { localiser, nomNorme } from '@/content/traductions'
+import { ancre } from '@/lib/vues'
+import { cotesDe } from '@/content/cotes'
+import BoutonAssistant from '@/components/site/BoutonAssistant'
+import FicheCotee from '@/components/da/FicheCotee'
+import TubeMarque from '@/components/da/TubeMarque'
+import { COULEUR_UNIVERS } from '@/components/da/couleurs'
+import ListeProduits from '@/components/site/ListeProduits'
+import Section from '@/components/site/Section'
+import Fil from '@/components/site/Fil'
+
+const L = {
+  produits: { fr: 'Produits', en: 'Products' },
+  fiche: { fr: 'Télécharger la fiche technique', en: 'Download the data sheet' },
+  bientot: { fr: 'Fiche technique bientôt en ligne', en: 'Data sheet coming soon' },
+  devis: { fr: 'Demander un devis pour ce produit', en: 'Request a quote for this product' },
+  caracteristiques: { fr: 'Caractéristiques', en: 'Specifications' },
+  usages: { fr: 'Usages', en: 'Uses' },
+  normes: { fr: 'Normes et certifications', en: 'Standards and certifications' },
+  marquage: { fr: 'Marquage imprimé sur le tube', en: 'Marking printed on the pipe' },
+  marquageNote: {
+    fr: 'Exemple de référence. Chaque tube porte aussi la date et l’heure de sa production.',
+    en: 'Reference example. Every pipe also carries its production date and time.',
+  },
+  source: { fr: 'Source : fiche technique SIPPEC', en: 'Source: SIPPEC data sheet' },
+  memeFamille: { fr: 'Dans la même famille', en: 'In the same family' },
+  pdfFr: { fr: '', en: 'The PDF data sheet is in French.' },
+  ouUtiliser: { fr: 'Où l’utiliser', en: 'Where to use it' },
+  question: { fr: 'Poser une question sur ce produit', en: 'Ask about this product' },
+  questionTexte: { fr: 'Pour quel support convient {p} ? Quel rendement et quelle préparation ?', en: 'Which surfaces is {p} suited to? What coverage and preparation?' },
+  video: { fr: 'Vidéo de démonstration', en: 'Demo video' },
+  vue: { fr: 'vue', en: 'view' },
+  miseEnOeuvre: { fr: 'Mise en œuvre', en: 'Application' },
+  systeme: { fr: 'Le système conseillé', en: 'Recommended system' },
+  systemeIntro: { fr: 'L’ordre d’application indiqué par SIPPEC pour ce produit.', en: 'The application order SIPPEC gives for this product.' },
+  espaces: { interieur: { fr: 'Intérieur', en: 'Interior' }, exterieur: { fr: 'Extérieur', en: 'Exterior' } },
+  format: { fr: 'Conditionnement', en: 'Packaging' },
+  tubeLabel: { fr: 'Le tube en 3D, avec son marquage imprimé', en: 'The pipe in 3D, with its printed marking' },
+  ext: { fr: 'diamètre extérieur', en: 'outside diameter' },
+  paroi: { fr: 'épaisseur de paroi', en: 'wall thickness' },
+  emboiture: { fr: 'Emboîture', en: 'Socket' },
+  emboitureTexte: { fr: 'pour l’assemblage', en: 'for jointing' },
+  rejouer: { fr: 'Rejouer l’impression', en: 'Replay the printing' },
+  marquageTitre: { fr: 'Le marquage, imprimé en sortie d’extrudeuse.', en: 'The marking, printed as the pipe leaves the extruder.' },
+}
+
+const LIBELLES_INFOS: Record<keyof Medias['infos'], { fr: string; en: string }> = {
+  aspect: { fr: 'Aspect', en: 'Appearance' },
+  support: { fr: 'Supports', en: 'Surfaces' },
+  preparation: { fr: 'Préparation du support', en: 'Surface preparation' },
+  dilution: { fr: 'Dilution', en: 'Thinning' },
+  application: { fr: 'Application', en: 'Application' },
+  rendement: { fr: 'Rendement', en: 'Coverage' },
+  sechage: { fr: 'Séchage', en: 'Drying' },
+  format: { fr: 'Conditionnement', en: 'Packaging' },
+}
+
+/** Recolle les lignes coupées par l'extraction PDF et retire l'intitulé répété (« Rendement : ») */
+function nettoyer(t: string) {
+  return t
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .reduce<string[]>((acc, l) => {
+      if (acc.length && /^[a-zà-ÿ(0-9]/.test(l) && !/^\d+\s*(kg|l|g)\b/i.test(l)) acc[acc.length - 1] += ' ' + l
+      else acc.push(l)
+      return acc
+    }, [])
+    .map((l, i) => (i === 0 ? l.replace(/^(rendement pratique|rendement|aspect|couleurs?|practical coverage|coverage)\s*:\s*/i, '') : l))
+    .join('\n')
+    .replace(/,(?=\S)/g, ', ')
+}
+
+export function generateStaticParams() {
+  return produits.map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/produits/[slug]'>): Promise<Metadata> {
+  const { lang, slug } = await params
+  const p = produits.find((x) => x.slug === slug)
+  if (!hasLocale(lang) || !p) return {}
+  const l = localiser(p, lang)
+  return { title: l.nom, description: l.resume }
+}
+
+/** Teinte du tube 3D et de son marquage, d'après la description du produit */
+const TEINTES: Record<string, { couleur: string; encre: string }> = {
+  pehd: { couleur: '#1E2023', encre: '#EEF0EC' },
+  'tube-crepine-forage': { couleur: '#2F5FB8', encre: '#EEF0EC' },
+}
+
+/** « 110 × 6,6 » dans le marquage : diamètre et épaisseur réels du tube de référence */
+const dimensions = (m?: string) => {
+  const r = m?.match(/(\d+)\s*×\s*(\d+(?:,\d+)?)/)
+  return r ? { D: r[1], e: r[2] } : undefined
+}
+
+export default async function FicheProduit({ params }: PageProps<'/[lang]/produits/[slug]'>) {
+  const { lang, slug } = await params
+  const p = produits.find((x) => x.slug === slug)
+  if (!hasLocale(lang) || !p) notFound()
+  const d = await getDictionary(lang)
+  const u = univers.find((x) => x.id === p.univers)!
+  const voisins = produits.filter((x) => x.famille === p.famille && x.univers === p.univers && x.slug !== p.slug)
+  const l = localiser(p, lang)
+  const cotes = cotesDe(p, lang, l.caracteristiques)
+  const dims = dimensions(p.marquage)
+  const teinte = TEINTES[p.slug]
+  // Les solutions (destination, catégorie, sous-catégorie) qui citent ce produit
+  const ou = univers.flatMap((uu) =>
+    destinations.flatMap((dd) =>
+      solutions[uu.id][dd.id].flatMap((c) =>
+        c.sous
+          .filter((ss) => ss.produits.includes(p.slug))
+          .map((ss) => ({
+            cle: `${dd.id}-${uu.id}-${c.id}-${ss.id}`,
+            href: chemin(lang, `/solutions/${dd.id}#${ancre(uu.id, c.id, ss.id)}`),
+            nom: [tr(dd.nom, lang), tr(c.nom, lang), c.sous.length > 1 ? tr(ss.nom, lang) : ''].filter(Boolean).join(' / '),
+          })),
+      ),
+    ),
+  )
+  const medias = [
+    ...(p.packshot ? [p.packshot] : []),
+    ...p.images.filter((src) => src !== p.packshot),
+  ].map((src) => ({ type: 'image' as const, src }))
+  const videos = p.videos.map((src) => ({ type: 'video' as const, src, poster: src.replace(/\.mp4$/, '.jpg') }))
+  const infos = (Object.keys(LIBELLES_INFOS) as (keyof Medias['infos'])[]).filter((k) => l.infos[k] && k !== 'format')
+
+  return (
+    <>
+      <section className="conteneur pt-7 lg:pt-9 pb-[clamp(56px,7vw,104px)]">
+        <Fil
+          label={d.nav.fil}
+          etapes={[
+            { href: chemin(lang), nom: d.nav.accueilCourt },
+            { href: chemin(lang, `/metiers/${u.id}`), nom: tr(u.nom, lang) },
+            { href: chemin(lang, `/produits?metier=${u.id}&famille=${encodeURIComponent(p.famille)}`), nom: l.famille },
+            { nom: l.nom },
+          ]}
+        />
+        <div className="grille items-start mt-[clamp(24px,3vw,44px)]">
+          <div className="lg:col-span-7">
+            <FicheCotee nom={l.nom} logo={p.logo} cotes={cotes} medias={[...medias, ...videos]} libelles={{ video: L.video[lang], vue: L.vue[lang] }} />
+          </div>
+          <div className="lg:col-span-5 max-lg:mt-10 lg:pt-2">
+            <p className="m-0 surtitre flex items-center gap-2.5">
+              <span aria-hidden="true" className="size-2.5 rounded-[1px]" style={{ background: COULEUR_UNIVERS[u.id] }} />
+              {tr(u.nom, lang)}, {l.famille}
+            </p>
+            <h1 className="t-section m-0 mt-4">{l.nom}</h1>
+            <p className="chapo m-0 mt-6">{l.resume}</p>
+            {p.espaces.length > 0 && (
+              <ul className="mt-6 m-0 p-0 list-none flex flex-wrap gap-1.5">
+                {p.espaces.map((e) => (
+                  <li key={e} className="inline-flex items-center h-8 px-3 rounded-[2px] shadow-[inset_0_0_0_1px_var(--color-beton)] text-[14px] font-semibold">
+                    {L.espaces[e][lang]}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {l.infos.format && (
+              <p className="m-0 mt-5 text-[15px]">
+                <span className="second">{L.format[lang]} : </span>
+                {nettoyer(l.infos.format).replace(/\n/g, ' ')}
+              </p>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href={chemin(lang, `/devis?produit=${p.slug}`)} className="btn">
+                {L.devis[lang]}
+              </Link>
+              {p.fiche.disponible ? (
+                <a href={urlFiche(p.slug)} download className="btn btn-trait">
+                  <span>
+                    {L.fiche[lang]} <span className="font-normal second">PDF, {poids(p.fiche.octets)}</span>
+                  </span>
+                </a>
+              ) : (
+                <p className="m-0 second text-[14px]">{L.bientot[lang]}</p>
+              )}
+            </div>
+            <BoutonAssistant question={L.questionTexte[lang].replace('{p}', l.nom)} className="cible mt-5 lien text-[15px] font-semibold">
+              {L.question[lang]}
+            </BoutonAssistant>
+            {p.fiche.disponible && L.pdfFr[lang] && <p className="mt-3 mb-0 text-[14px] second">{L.pdfFr[lang]}</p>}
+            {ou.length > 0 && (
+              <div className="mt-9">
+                <h2 className="t-titre m-0">{L.ouUtiliser[lang]}</h2>
+                <ul className="mt-3 m-0 p-0 list-none">
+                  {ou.map((o) => (
+                    <li key={o.cle} className="border-t border-trait last:border-b">
+                      <Link href={o.href} className="block py-3 text-[15px] hover:bg-blanc hover:pl-2 transition-[padding,background-color] duration-300">
+                        {o.nom}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {p.marquage && dims && (
+        <Section fond="blanc" bord="courbe" className="bande" aria-labelledby="titre-marquage">
+          <div className="conteneur">
+            <div className="grille items-end">
+              <h2 id="titre-marquage" className="t-section m-0 lg:col-span-7">
+                {L.marquageTitre[lang]}
+              </h2>
+              <div className="lg:col-span-4 lg:col-start-9 max-lg:mt-5">
+                <p className="marquage m-0 text-[13px] leading-relaxed break-words">{p.marquage}</p>
+                <p className="m-0 mt-2 text-[14px] second">{L.marquageNote[lang]}</p>
+              </div>
+            </div>
+            <TubeMarque
+              className="h-[clamp(300px,38vw,560px)] max-lg:-mx-[var(--marge)]"
+              cadrage="centre"
+              label={`${L.tubeLabel[lang]} : ${p.marquage}`}
+              texte={p.marquage}
+              couleur={teinte?.couleur}
+              encre={teinte?.encre}
+              rejouer={L.rejouer[lang]}
+              cotes={{
+                diametre: `Ø ${dims.D} mm`,
+                diametreLegende: L.ext[lang],
+                paroi: `${dims.e} mm`,
+                paroiLegende: L.paroi[lang],
+                emboiture: L.emboiture[lang],
+                emboitureLegende: L.emboitureTexte[lang],
+              }}
+            />
+          </div>
+        </Section>
+      )}
+
+      {p.marquage && !dims && (
+        <Section fond="encre" bord="dents">
+          <div className="conteneur py-6 grid gap-2 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:items-baseline">
+            <p className="m-0 text-[14px] text-[#c9cccc]">{L.marquage[lang]}</p>
+            <div>
+              <p className="marquage m-0 text-[14px] break-words">{p.marquage}</p>
+              <p className="m-0 mt-1 text-[14px] text-[#c9cccc]">{L.marquageNote[lang]}</p>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {l.systeme.length > 0 && (
+        <Section fond="ivoire" bord="dents" className="bande" aria-labelledby="systeme-titre">
+        <div className="conteneur">
+          <div className="grille items-end">
+            <h2 id="systeme-titre" className="t-section m-0 lg:col-span-7">
+              {L.systeme[lang]}
+            </h2>
+            <p className="m-0 second lg:col-span-4 lg:col-start-9 max-lg:mt-5">{L.systemeIntro[lang]}</p>
+          </div>
+          <ol className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grid gap-x-[var(--gouttiere)] gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {l.systeme.map((e, k) => {
+              const cible = produits.find((x) => x.images.includes(e.image))
+              const contenu = (
+                <>
+                  <span className="block aspect-[4/3] rounded-[18px] bg-blanc overflow-hidden shadow-[0_18px_34px_-24px_rgb(26_28_31/0.5)] transition-transform duration-500 ease-[var(--ease-rigide)] group-hover:-translate-y-1">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={mini(e.image)} alt="" loading="lazy" className="size-full object-contain p-4" />
+                  </span>
+                  <span className="flex items-baseline gap-3 mt-4 border-t border-encre pt-3">
+                    <span className="num text-[1.6rem] leading-none text-orange-fonce">{k + 1}</span>
+                    <span className="t-titre leading-tight group-hover:underline underline-offset-4 decoration-orange">{e.etape}</span>
+                  </span>
+                </>
+              )
+              return (
+                <li key={k}>
+                  {cible ? (
+                    <Link href={chemin(lang, `/produits/${cible.slug}`)} className="group block">
+                      {contenu}
+                    </Link>
+                  ) : (
+                    <div>{contenu}</div>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </Section>
+      )}
+
+      {infos.length > 0 && (
+        <Section fond="blanc" bord="courbe" sens={-1} className="bande" aria-labelledby="mise-titre">
+          <div className="conteneur">
+            <h2 id="mise-titre" className="t-section m-0">
+              {L.miseEnOeuvre[lang]}
+            </h2>
+            <dl className="mt-[clamp(32px,4vw,56px)] m-0 columns-1 md:columns-2 lg:columns-3 gap-x-[var(--gouttiere)]">
+              {infos.map((k) => (
+                <div key={k} className="rounded-[18px] bg-platre p-5 mb-[var(--gouttiere)] break-inside-avoid">
+                  <dt className="t-titre">{LIBELLES_INFOS[k][lang]}</dt>
+                  <dd className="m-0 mt-3 text-[15px] leading-relaxed whitespace-pre-line">{nettoyer(l.infos[k]!)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
+      )}
+
+      {(l.caracteristiques || l.usages || p.normes) && (
+        <Section fond="platre" bord="courbe" className="bande">
+        <div className="conteneur">
+          {l.caracteristiques && (
+            <div className="lg:col-span-7">
+              <h2 className="t-bloc m-0">{L.caracteristiques[lang]}</h2>
+              <dl className="panneau mt-6 m-0 px-[clamp(16px,2vw,28px)] py-1">
+                {l.caracteristiques.map(([k, v]) => (
+                  <div key={k} className="grid gap-1 sm:grid-cols-[15rem_minmax(0,1fr)] py-3.5 border-b border-trait last:border-b-0">
+                    <dt className="second text-[15px]">{k}</dt>
+                    <dd className="m-0 font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <div className="lg:col-span-4 lg:col-start-9 grid gap-12 content-start max-lg:mt-12">
+            {l.usages && (
+              <div>
+                <h2 className="t-bloc m-0">{L.usages[lang]}</h2>
+                <ul className="panneau mt-6 m-0 px-5 py-1 list-none">
+                  {l.usages.map((x) => (
+                    <li key={x} className="py-3 border-b border-trait last:border-b-0 text-[15px]">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {p.normes && (
+              <div>
+                <h2 className="t-bloc m-0">{L.normes[lang]}</h2>
+                <ul className="mt-6 m-0 p-0 list-none flex flex-wrap gap-2">
+                  {p.normes.map((x) => (
+                    <li key={x} className="rounded-[12px] bg-encre text-platre px-3.5 py-2 font-titre font-semibold text-[1.15rem] leading-tight">
+                      {nomNorme(x, lang)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </Section>
+      )}
+
+      {l.tableau && (
+        <section className="conteneur pb-[clamp(56px,7vw,104px)]" aria-labelledby="tableau-titre">
+          <h2 id="tableau-titre" className="t-bloc m-0">
+            {l.tableau.titre}
+          </h2>
+          <div className="panneau mt-6 overflow-x-auto px-[clamp(10px,1.6vw,22px)] py-2" tabIndex={0} role="region" aria-labelledby="tableau-titre">
+            <table className="w-full border-collapse text-[15px]">
+              <thead>
+                <tr>
+                  {l.tableau.colonnes.map((c, i) => (
+                    <th key={c} scope="col" className={`py-3 px-3 font-titre font-semibold text-[1.1rem] border-b border-trait whitespace-nowrap ${i ? 'text-right' : 'text-left'}`}>
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {l.tableau.lignes.map((ligne) => (
+                  <tr key={ligne.join()} className="hover:bg-blanc">
+                    {ligne.map((c, i) =>
+                      i === 0 ? (
+                        <th key={i} scope="row" className="py-2.5 px-3 text-left num text-[1.05rem] border-b border-trait">
+                          {c}
+                        </th>
+                      ) : (
+                        <td key={i} className={`py-2.5 px-3 text-right tabular-nums border-b border-trait ${c === '–' ? 'text-beton' : ''}`}>
+                          {c}
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 mb-0 text-[14px] second">
+            {l.tableau.note ? `${l.tableau.note} ` : ''}
+            {L.source[lang]}.
+          </p>
+        </section>
+      )}
+
+      {voisins.length > 0 && (
+        <section className="conteneur pb-[clamp(72px,9vw,140px)]">
+          <h2 className="t-bloc m-0 mb-6">{L.memeFamille[lang]}</h2>
+          <div className="panneau px-[clamp(14px,1.8vw,26px)] py-2">
+            <ListeProduits liste={voisins} lang={lang} famille={false} />
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

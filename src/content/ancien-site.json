@@ -1,0 +1,1650 @@
+{
+ "enrichis": {
+  "anti-rouille-primaire": {
+   "images": [
+    "/media/catalogue/peinture/23/antirouille-primaire.webp",
+    "/media/catalogue/peinture/23/antirouille-primaire-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "anticorrosion",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/anticorrosion/les-antirouilles/antirouille-primaire"
+    }
+   ],
+   "infos": {
+    "aspect": "Satiné",
+    "dilution": "White Spirit",
+    "rendement": "Rendement : 6 à 7 m²/Kg par couche selon l’état du\nsupport",
+    "format": "1KG / 4KG / 20KG",
+    "support": "Mat,Métal",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 4 à 6 Hr min\nRecouvrable : 24 h",
+    "preparation": "Si la surface est nue, un décalaminage peut s’imposer, suivi d’un dépoussiérage et d’un dégraissage.\nSi la surface est déjà couverte, commencez par éliminer les parties non adhérentes par brossage, ponçage et/ou décapage (sablage si besoin).",
+    "application": "- Les Supports doivent être sains, propres et dégraissés\n- Matériel : Brosse, rouleau, pistolet\n- La peinture antirouille s’applique en couche épaisse, quel qu’en soit le type.\n- En phase solvant, elle s’applique au pinceau ou au rouleau laqueur 5 mm en passes croisées.\n- Laisser sécher et appliquer une seconde couche si vous travaillez en extérieur."
+   },
+   "systeme": [],
+   "description": "Peinture Antirouille à base de résine glycérophtalique à haut pouvoir opacifiant."
+  },
+  "vernis-teinte": {
+   "images": [
+    "/media/catalogue/peinture/25/vernis-teinte-lasure.webp",
+    "/media/catalogue/peinture/15/vernis-teinte.webp",
+    "/media/catalogue/peinture/15/vernis-teinte-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur",
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/boiseries/les-lasures/vernis-teinte"
+    },
+    {
+     "espace": "interieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/solutions-interieurs/boiseries/teintes-a-vernis/vernis-teinte"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "White Spirit",
+    "rendement": "Couleurs : Selon teinte\nRendement : 8 à 10 m2 / L",
+    "format": "170 G /0,75L",
+    "support": "Boiserie",
+    "sechage": "Séchage à 25°C : 4 Heures",
+    "preparation": "Poncer le bois à vernir face et dos tout en suivant le fil du bois, d’abord avec du papier de verre à gros grains et ensuite au papier de verre grain moyen.\nPasser une éponge humide pour enlever la poussière.\nPréparation du produit à brasser avant sa mise en oeuvre.",
+    "application": "- Appliquez le vernis au pinceau (sans trop le charger) dans le sens du fil du bois.\n- Laissez sécher la première couche 24 à 48 heures.\n- Poncez avec du papier abrasif très fin puis nettoyez le support à l’eau et séchez avec une peau de chamois.\n- Passez une deuxième couche de vernis et renouvelez le ponçage.\n- Un minimum de deux ou trois couches est recommandé."
+   },
+   "systeme": [
+    {
+     "etape": "2 couches de traitement de bois",
+     "image": "/media/catalogue/peinture/16/g90-traitement-de-bois.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    },
+    {
+     "etape": "2 couches vernis à teinter au choix",
+     "image": "/media/catalogue/peinture/25/vernis-teinte-lasure.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/boiseries/les-lasures/vernis-teinte"
+    }
+   ],
+   "description": "Vernis G-90 est une lasure satinée colorée aux résines alkydes en solutions."
+  },
+  "vernis-a-eau": {
+   "images": [
+    "/media/catalogue/peinture/155/vernis-a-eau.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/boiseries/les-vernis/vernis-a-eau"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "Eau",
+    "rendement": "Rendement : 10 à 12 m²/l par couche selon la nature des\nfonds et le mode d'application.",
+    "format": "1kg / 4kg.",
+    "support": "Brillant,Boiserie",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 30 à 40 min\nRecouvrable : 6 h",
+    "preparation": "Attendre le séchage complet de la surface.\nAppliquer le vernis à eau à l’aide d’un pinceau ou d’un\nrouleau.\nPour une meilleure protection il est préférable\nd’appliquer 2 couches croisées successives\net bien tirer",
+    "application": "Attendre le séchage complet de la surface.\nAppliquer le vernis à eau à l’aide d’un pinceau ou d’un\nrouleau.\nPour une meilleure protection il est préférable\nd’appliquer 2 couches croisées successives\net bien tirer"
+   },
+   "systeme": [],
+   "description": "Vernis acrylique brillant de protection et décoration."
+  },
+  "vernis-marin-concentree": {
+   "images": [
+    "/media/catalogue/peinture/24/vernis-marin.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/boiseries/les-vernis/vernis-marin"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "White spirit",
+    "rendement": "Rendement : 10 à 12 m²/l selon la nature des fonds et\nle mode d'application.",
+    "format": "18L / 4L / 1L",
+    "support": "Boiserie",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 6 à 8 h\nRecouvrable : 24 h",
+    "preparation": "Pour un support déjà vernis égrener légèrement avec\nun papier abrasif 100 puis dépoussiérer.\nSi nécessaire traiter au préalable les surfaces de bois\nà venir avec le traitement du bois",
+    "application": "Les supports doivent être propres, dépoussiérés et\ntotalement secs.\nDégraissage préalable avec un dégraissant adapté\nLessivage, suivi d’un rinçage soigné ou nettoyage,\nsuivi d’un ponçage et d’un essuyage soigné.\nLe cas échéant, décapage total des anciennes lasures\nou peintures et des vernis .si nécessaire, élimination\ndes exsudations de résines et isolation."
+   },
+   "systeme": [
+    {
+     "etape": "2 couches de traitement de bois",
+     "image": "/media/catalogue/peinture/16/g90-traitement-de-bois.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    },
+    {
+     "etape": "2 couches venis marin",
+     "image": "/media/catalogue/peinture/24/vernis-marin.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/boiseries/les-vernis/vernis-marin"
+    }
+   ],
+   "description": "Vernis à bois brillant de haute qualité utilisé particulièrement pour la boiserie extérieure et les boiseries en atmosphère très humide ou en climat marin."
+  },
+  "vernis-pae-clair": {
+   "images": [
+    "/media/catalogue/peinture/159/vernis-pae-clair.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/boiseries/les-vernis/vernis-pae-clair"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "6 à 8 m²/l selon la nature des fonds et le\nmode d'application.",
+    "format": "1L",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 30 à 60 min\nRecouvrable : 4 h",
+    "preparation": "Les supports doivent être propres, dépoussiérés et\ntotalement secs.\nDégraissage préalable avec un dégraissant adapté.\nSur ancien support vernis : Nettoyage du support avant\napplication, ponçage au papier abrasif grain 100 et\ndépoussiérage.\nSur bois neuf : Nettoyage du support avant application :\nponcer, dépoussiérer.",
+    "application": "Ces conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture."
+   },
+   "systeme": [],
+   "description": "Vernis clair prêt à emploi transparent à base de résine Nitro cellulosique pour l’embellissement et la protection du bois pour longue durée."
+  },
+  "vernis-pae-rouge": {
+   "images": [
+    "/media/catalogue/peinture/158/vernis-pae-rouge.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/boiseries/les-vernis/vernis-pae-rouge"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "6 à 8 m²/l selon la nature des fonds et le\nmode d'application.",
+    "format": "1L",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 30 à 60 min\nRecouvrable : 4 h",
+    "preparation": "Les supports doivent être propres, dépoussiérés et\ntotalement secs.\nDégraissage préalable avec un dégraissant adapté.\nSur ancien support vernis : Nettoyage du support avant\napplication, ponçage au papier abrasif grain 100 et\ndépoussiérage.\nSur bois neuf : Nettoyage du support avant application :\nponcer, dépoussiérer.",
+    "application": "Ces conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture."
+   },
+   "systeme": [],
+   "description": "Vernis Rouge prêt à l’emploi transparent à base de résine Nitro cellulosique pour l’embellissement et la protection du bois pour longue durée."
+  },
+  "isoplast": {
+   "images": [
+    "/media/catalogue/peinture/55/isoplast.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "revetement-etanche",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/revetement-etanche/peinture-d-etancheite/isoplast"
+    }
+   ],
+   "infos": {
+    "aspect": "Velouté",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Rendement :\n*Murs - 8m²/kg par couches\n*Sol - 1 à 1,5 kg/m² en deux ou trois couches\nselon l’état du support et en fonction de l’épaisseur de la\nmembrane souhaitée",
+    "format": "25Kg",
+    "support": "Intérieur,Extérieur",
+    "sechage": "Sec : 60 à 90 min\nRecouvrable : 6 h",
+    "preparation": "Vérifier que le support est sain, sec et exempt de toutes\ntraces de moisissure ou autre contaminants.\nAvant toute mise en œuvre, il faut bien nettoyer le support\net éliminer toute trace de poussières et d’agrégats.\nPour les surfaces planes et présentant des microfissures,\ndiluer l’Isolplast à 40% à l’eau et traiter les avec un pinceau\nde sorte à saturer parfaitement.",
+    "application": "- Eviter les travaux par temps de grosses chaleurs ou\nsupport exposé aux rayons du soleil pour permettre à la\nmembrane d’avoir un temps nécessaire au séchage et\nmaintenir son élasticité.\n- Ne pas appliquer en temps de pluie et s’assurer que le\nclimat est favorable.\n- Pour les relevés et angles inaccessible au rouleau, vous\npouvez utiliser un pinceau.\n- Sur support déjà peint ou ancien procéder à un ponçage,\ndépoussiérage et lessivage à l’eau claire."
+   },
+   "systeme": [
+    {
+     "etape": "1 couche croisée diluée à 50%",
+     "image": "/media/catalogue/peinture/55/isoplast.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/revetement-etanche/peinture-d-etancheite/isoplast"
+    },
+    {
+     "etape": "1 couche croisée diluée à 25%",
+     "image": "/media/catalogue/peinture/55/isoplast.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/revetement-etanche/peinture-d-etancheite/isoplast"
+    },
+    {
+     "etape": "1 couche croisée sans dilution",
+     "image": "/media/catalogue/peinture/55/isoplast.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/revetement-etanche/peinture-d-etancheite/isoplast"
+    }
+   ],
+   "description": "Isoplast est un système d’étanchéité liquide élastomère à base de résines acryliques."
+  },
+  "graffiato": {
+   "images": [
+    "/media/catalogue/peinture/101/graffiato.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "revetement-facade",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/revetement-facade/peintures-decoratives/graffiato"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat, structuré, aspect grésé-ribbé.",
+    "dilution": "Prêt à l’emploi, éventuellement ajouter une petite quantité d’eau pour avoir consistance.",
+    "rendement": "Aspect du film sec : Mat, Structuré, aspect grésé-ribbé\nAspect en pot et Viscosité : Pâte épaisse\nRendement : 2,5 à 3,5 Kg / m² selon support. En fonction\nde la granulométrie (Grain fin, moyen, gros)\nMasse Volumique : 1,76 ±0,03\nRecouvrable : 12-24 heures.\nLe revêtement acquiert toutes ses propriétés après 3 à 4\nsemaines.\nEmballage : 30 Kg couleur d’origine.\nConditionnement : 30k",
+    "support": "Extérieur,Mat,Mur,Façade",
+    "sechage": "5-6 heures environs. Variable selon les\nconditions climatiques, plus long par temps froid et\nhumide.",
+    "preparation": "Intérieur/Extérieur : plâtre et dérivés, maçonneries, béton, enduit de ciment, recouvert ou non d’anciennes peintures en bon état, béton armé à vue, panneaux\npréfabriqués en béton, fibrociment.\nL’application du produit se fait dans une température équivalente à : min + 5°C max + 40°C. Humidité relative ambiante : max 80%. Les supports ne doivent pas être\ngelés ou humides.\nUne reconnaissance préalable est nécessaire pour déterminer la nature des préparations.",
+    "application": "Appliquer Le GRAFFIATO avec une truelle en acier, une\nseule couche homogène et continue, ensuite talocher à la\nlisseuse inox puis en retirer l’excès.\nAprès environs 5 minutes avant le séchage, structuré à la\nlisseuse plastique Pour obtenir l’effet esthétique\nsouhaité- en glissant en sens verticale, horizontale ou\nrotatoire.\nNB :\n- Les données ci-dessus signalées sont basées sur nos\nconnaissances techniques et expériences actuelles. Mais\ndans l’impossibilité de contrôler les conditions"
+   },
+   "systeme": [],
+   "description": "Le GRAFFIATO est un revêtement épais d’aspect grésé-ribbé, présenté sous forme de pâte onctueuse. Il est constitué de résines acryliques en phase aqueuse."
+  },
+  "royal-vinylique-veloutee": {
+   "images": [
+    "/media/catalogue/peinture/21/peinture-veloute.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "revetement-facade",
+     "chemin": "/peintures/les-solutions-pour-lexterieur/revetement-facade/peintures-decoratives/peinture-veloutee"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat velouté",
+    "dilution": "10 à 15%",
+    "rendement": "7 à 9 m²/kg par couche selon la nature\ndes fonds et le mode d'application",
+    "format": "Seau Plastique: 25 KG",
+    "support": "Mur,Façade",
+    "sechage": "Sec : 60 à 90 min\nRecouvrable : 6 h",
+    "preparation": "-En Extérieur : peut être appliquée sur le parois verticales en maçonnerie, béton , enduits de liants hydrauliques.\n-En Intérieur : dans des locaux soumis à une aération appropriée, bois et dérivés, enduits de liants hydrauliques, plâtres et dérivés ainsi que toutes les anciennes peintures adhérentes.",
+    "application": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure.\nLes trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nPasser une couche d’impression.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.\nLes anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire."
+   },
+   "systeme": [
+    {
+     "etape": "1 couche Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "2 couches Peinture Veloutée",
+     "image": "/media/catalogue/peinture/21/peinture-veloute.webp",
+     "lien": "/peintures/les-solutions-pour-lexterieur/revetement-facade/peintures-decoratives/peinture-veloutee"
+    }
+   ],
+   "description": "Peinture de décoration veloutée à base de copolymère acrylique en dispersion aqueuse"
+  },
+  "colle-a-bois": {
+   "images": [
+    "/media/catalogue/peinture/17/colle-a-bois-standart.webp",
+    "/media/catalogue/peinture/17/colle-a-bois-standart-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/solutions-interieurs/boiseries/colle-a-bois/colle-a-bois-standard"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Prêt à l’emploi",
+    "rendement": "~ 150 à 180 g/m² (bois massif), 100\nà 140 g/m² (stratifiés mélaminés sur MDF)",
+    "format": "20kg ; 4kg ; 700gr",
+    "support": "Boiserie,Cartons,Papier & Textile",
+    "sechage": "Séchage : rapide",
+    "preparation": "Repérer les zones de collage et s’assurer que les surfaces à coller soient planes, sinon les raboter.\nNettoyer les surfaces à coller avec un chiffon.",
+    "application": "Idéale pour l’assemblage ou collage des meubles ou boiseries :\n- Le support doit etre sain, propre et degraissé\n- Appliquer avec une spatule ou pinceau"
+   },
+   "systeme": [],
+   "description": "Colle à bois vinylique pour l’assemblage et le placage de tous les bois et leurs dérivés (comme des contreplaqués)."
+  },
+  "vernis-cellulosique-brillant": {
+   "images": [
+    "/media/catalogue/peinture/13/vernis-cellulosique-brilliant.webp",
+    "/media/catalogue/peinture/13/vernis-cellulosique-brilliant-image.webp"
+   ],
+   "videos": [
+    "/media/catalogue/peinture/13/motion-vernis-cellulosique-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/solutions-interieurs/boiseries/vernis-concentres/vernis-cellulosique-brillant"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "Diluant cellulosique",
+    "rendement": "Rendement : 8 à 10 m²/l selon la nature des fonds et le\nmode d'application.",
+    "format": "18L / 4L /1L",
+    "support": "Boiserie",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 30 à 60 min\nRecouvrable : 4 h à 6 heures",
+    "preparation": "Les supports doivent être propres, dépoussiérés et\ntotalement secs.\nDégraissage préalable avec un dégraissant adapté.\nSur ancien support vernis : Nettoyage du support avant\napplication, ponçage au papier abrasif grain 100 et\ndépoussiérage.\nSur bois neuf : Nettoyage du support avant application :\nponcer, dépoussiérer.",
+    "application": "Ces conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture.\nSi nécessaire traiter les surfaces du bois avec le\ntraitement de bois."
+   },
+   "systeme": [
+    {
+     "etape": "2 couches de traitement de bois",
+     "image": "/media/catalogue/peinture/16/g90-traitement-de-bois.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    },
+    {
+     "etape": "2 couches Vernis Cellulosique Brillant",
+     "image": "/media/catalogue/peinture/13/vernis-cellulosique-brilliant.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/vernis-concentres/vernis-cellulosique-brillant"
+    }
+   ],
+   "description": "Vernis incolore à base de résine Nitro cellulosique pour l’embellissement et la protection du bois pour longue durée."
+  },
+  "vernis-cellulosique-mat": {
+   "images": [
+    "/media/catalogue/peinture/14/vernis-c-mat.webp",
+    "/media/catalogue/peinture/14/vernis-cellulosique-mat-image.webp"
+   ],
+   "videos": [
+    "/media/catalogue/peinture/14/motion-vernis-cellulosique-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/solutions-interieurs/boiseries/vernis-concentres/vernis-cellulosique-mat"
+    }
+   ],
+   "infos": {
+    "aspect": "Liquide semi-transparent",
+    "dilution": "Diluant cellulosique",
+    "rendement": "Rendement : 8 à 10 m²/l selon la nature des fonds et le\nmode d'application.",
+    "format": "18L / 4L / 1L",
+    "support": "Boiserie",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 30 à 60 min\nRecouvrable : 4 h",
+    "preparation": "Les supports doivent être propres, dépoussiérés et\ntotalement secs.\nDégraissage préalable avec un dégraissant adapté\nSur ancien support vernis : Nettoyage du support avant\napplication, ponçage au papier abrasif grain 100 et\ndépoussiérage.\nSur bois neuf : Nettoyage du support avant application :\nponcer, dépoussiérer.",
+    "application": "Ces conseils ont une portée indicatrice mais ne peuvent\nsuppléer à un descriptif approprié à la nature et à l'état des\nFonds à mettre en peinture.\nSi nécessaire traiter les surfaces du bois avec le\ntraitement de bois."
+   },
+   "systeme": [
+    {
+     "etape": "2 couches de traitement de bois",
+     "image": "/media/catalogue/peinture/16/g90-traitement-de-bois.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    },
+    {
+     "etape": "2 couches Vernis Cellulosique mat",
+     "image": "/media/catalogue/peinture/14/vernis-c-mat.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/vernis-concentres/vernis-cellulosique-mat"
+    }
+   ],
+   "description": "Vernis incolore à base de résine Nitro cellulosique pour l’embellissement et la protection du bois pour longue durée."
+  },
+  "acide-chlorhydrique": {
+   "images": [
+    "/media/catalogue/peinture/149/acide-chlorhydrique.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/acides/acide-chlorhydrique"
+    }
+   ],
+   "infos": {
+    "aspect": "Liquide limpide incolore",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Densité : 1.16 +/- 0.015.",
+    "format": "Bidon de 1L ; 4L ; 18L",
+    "preparation": "Pour l’application, faire une solution de 100mL dans un\nseau de 10L et la répartir sur l’eau, en veillant à ne pas\nmettre l'eau dans l'acide lors de la composition de\nla solution",
+    "application": "Détartrage\nL'acide chlorhydrique s'utilise en solution de 10 à 20 %\nsuivant la quantité et la nature des dépôts à éliminer.\nRincer abondamment à l'eau claire.\nBaisse du TAC : Environ 180mL d'acide chlorhydrique\npermet d'abaisser le TAC de 1 ° F (soit 10mg / L) pour 10m³\nd’eau.\nPour l’application, faire une solution à 10 % et la répandre\nsur la surface de l’eau.\nBaisse du PH : 100mL d'acide chlorhydrique pour 10m³\nbaisse le pH de 0.2 à 0.3 unités."
+   },
+   "systeme": [],
+   "description": "Solution d'acide chlorhydrique permettant l'élimination rapide du tartre, et l'abaissement du TAC. L'acide chlorhydrique ne doit pas être utilisé sur des matériaux tels que l’inox, le Galva ou l’aluminium ou tout autre matériel ferreux."
+  },
+  "colorant-universel": {
+   "images": [
+    "/media/catalogue/peinture/151/colorant-universel.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/colorants/colorant-universel"
+    }
+   ],
+   "infos": {
+    "aspect": "Liquide visqueux",
+    "rendement": "Densité : 1.1 : 2.1 en fonction de la teinte",
+    "preparation": "",
+    "application": "Afin de ne pas ralentir le séchage des peintures, éviter\nde dépasser la dose de 5% de colorant par rapport au\nvolume de la peinture.\nPré-disperser, si possible, le colorant dans une petite\nquantité de peinture et ajouter ensuite le mélange au\nvolume total.\nRemuer énergiquement jusqu’à l’obtention de la nuance\ndéfinitive."
+   },
+   "systeme": [],
+   "description": "Pâte pigmentaire universelle."
+  },
+  "diluant-c": {
+   "images": [
+    "/media/catalogue/peinture/157/sippec-diluant-c.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/les-diluants/diluant-c"
+    }
+   ],
+   "infos": {
+    "aspect": "Limpide",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Densité : 0,85 +/- 0,02 kg/dm³ à 25°C",
+    "format": "18L / 4L / 0,75L",
+    "preparation": "",
+    "application": "Spécialement étudié pour des bases cellulosiques.\nPour le nettoyage des accessoires de peinture tels que\npinceaux, pistolets, godets, etc.\nNettoyer, rincer et sécher les accessoires.\nNe pas laisser tremper.\nCe produit n'est pas un dégraissant des pièces.\nIl peut être utilisé pour diluer des bases cellulosiques"
+   },
+   "systeme": [],
+   "description": "Solvant pour les peintures et vernis cellulosiques."
+  },
+  "diluant-a": {
+   "images": [
+    "/media/catalogue/peinture/156/sippec-dilluant-a.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/les-diluants/diluant"
+    }
+   ],
+   "infos": {
+    "aspect": "Liquide transparent",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Densité : 0,81 +/- 0,02 à 25°Ct",
+    "format": "18 L / 4L / 0.75 L",
+    "preparation": "",
+    "application": "- Effectuer un essai préalable avec les peintures ou vernis\npour s'assurer d'une bonne compatibilité.\n- Essuyer immédiatement le produit en cas de\nprojections sur des surfaces sensibles Proscrire tout\nmélange avec d'autres solvants sans réaliser d'essai\npréalable.\n- Veiller à bien refermer l'emballage après usage afin d'éviter\nles risques d'évaporations.\n- Eviter le nettoyage de la peau avec le diluant pour ne pas\nprovoquer d’irritations préjudiciables"
+   },
+   "systeme": [],
+   "description": "Diluant à base d’hydrocarbures aliphatiques."
+  },
+  "peinture-a-tableau-glycero": {
+   "images": [
+    "/media/catalogue/peinture/19/peinture-a-tableau.webp",
+    "/media/catalogue/peinture/19/peinture-a-tableau-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/peinture-a-tableau/peinture-a-tableau"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat anti-reflets",
+    "dilution": "White Spirit",
+    "rendement": "Rendement : 6 à 7 m²/Kg par couche selon l’état du\nsupport",
+    "format": "1KG / 500gr",
+    "support": "Mur,Boiserie",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 4 à 6 Hr min\nRecouvrable : 24 h",
+    "preparation": "Les surfaces à peindre doivent être planes sinon à poncer.\nNettoyer les surfaces à peindre avec un chiffon\nPréparation du produit : Il faut la brasser avant sa mise en oeuvre",
+    "application": "Les supports devront être sains, propres et secs, sans\ntraces de gras. Sur bois neuf, après le séchage de la\npremière couche, il est recommandé d'effectuer un léger\nponçage (grain 120-180) et de redépoussiérer.\nSur supports déjà peints : effectuer un léger ponçage\n(grain 120-180), puis appliquer 2 couches"
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "2 couches de peinture à tableau",
+     "image": "/media/catalogue/peinture/19/peinture-a-tableau.webp",
+     "lien": "/peintures/solutions-interieurs/la-chimie/peinture-a-tableau/peinture-a-tableau"
+    }
+   ],
+   "description": "La PEINTURE TABLEAUX Sippec est une peinture glycérophtalique mate dure et résistante, spécial pour les tableaux. La PEINTURE TABLEAUX est disponible en noir et en vert."
+  },
+  "champion-glycero-brillant": {
+   "images": [
+    "/media/catalogue/peinture/11/champion-glycero.webp",
+    "/media/catalogue/peinture/11/champion-glycero-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/champion-glycero"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "White spirit",
+    "rendement": "Rendement : 6 à 8 m²/kg par couche selon la nature des\nfonds et le mode d'application",
+    "format": "20KG / 10KG / 4KG / 1KG",
+    "support": "Intérieur",
+    "sechage": "Séchage à 20°C\nSec : 6 à 8 hr\nRecouvrable : Minimum 24h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la moisissure, les trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nPoncer ou gratter l’ancienne peinture.\nBoucher les trous avec de l’enduit Sippec mélangé à du plâtre\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours fenêtres, portes et boiseries.",
+    "application": "Dilution : au White spirit,\nMatériel : brosse ou rouleau\nTaux de dilution :\n-5 à 10 % (Brosse, Rouleau)\n-20% (Pistolet)\nApplication : 2 couches de Champion Glycéro\nSupport : supports neufs, plâtre et dérivés, menuiserie bois et dérivés, enduit de liant hydraulique, ou de lissage, métaux férreux recouvert d’une couche primaire antirouille type Sippec."
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "1 couche de fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches de Champion glycéro brillant",
+     "image": "/media/catalogue/peinture/11/champion-glycero.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/champion-glycero"
+    }
+   ],
+   "description": "Peinture économique à base de résine glycérophtalique pour travaux courants. TEINTES : Selon nuancier Laqué teinté. Champion Peut également se teinter avec nos colorants universels SIPPEC."
+  },
+  "email-laquee-brillant": {
+   "images": [
+    "/media/catalogue/peinture/153/peinture-email.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/email-peinture-glycero"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant",
+    "dilution": "White spirit",
+    "rendement": "Rendement : 5 à 7 m²/kg par couche selon la nature des\nfonds et le mode d'application.",
+    "format": "200g",
+    "support": "Brillant,Métal",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 6 à 8 hrs min\nRecouvrable : 24 h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure.\nLes trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nBoucher les trous avec de l’enduit Sippec.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.",
+    "application": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure.\nLes trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nBoucher les trous avec de l’enduit Sippec.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries."
+   },
+   "systeme": [],
+   "description": "Peinture de décoration Brillant à base de résine alkyde. TEINTES : Email existe en blanc et teintes prêts à l’emploi."
+  },
+  "peinture-routiere": {
+   "images": [
+    "/media/catalogue/peinture/160/peinture-antirouille.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/peinture-routiere"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Toluène",
+    "rendement": "Rendement pratique : 2 - 3 m² / kg (350g à\n500g /m² en 1 couche)\nMicrobille de verre 350g à 400g /m²",
+    "format": "20kg",
+    "support": "Mat",
+    "sechage": "Sec hors poussière après 10 - 20 min à 30°C\nPossibilité de rouler dessus après 180 min",
+    "preparation": "Asphalte en goudron, béton, revêtements en ciment Pour\nla signalisation et le marquage de routes et de places de\nparking en béton et de revêtements bitumineux. Convient\nprincipalement à la charge de trafic moyenne",
+    "application": "Traitement préalable : les revêtements en béton et en\nasphalte doivent être secs et propres (sans poussière)."
+   },
+   "systeme": [],
+   "description": "Peinture de marquage routier à séchage rapide à base de solvants. Liants de base : Résine de polymérisation (acrylique) Base des pigments : Dioxyde de titane / pigments / farine de quartz."
+  },
+  "royal-glycero-brillant": {
+   "images": [
+    "/media/catalogue/peinture/4/royal-glycero-2.webp",
+    "/media/catalogue/peinture/4/royal-glycero-brillant-scene.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/royal-glycero-brillant"
+    }
+   ],
+   "infos": {
+    "aspect": "Brillant tendu",
+    "dilution": "White spirit",
+    "rendement": "Rendement : 8 à 10 m²/kg par couche selon la nature\ndes fonds et le mode d'application.",
+    "format": "20Kg/10kg/4Kg/1kg",
+    "support": "Intérieur",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 5 à 6 hr min\nRecouvrable : 24 h",
+    "preparation": "Vérifier l’état de vos murs et plafond, humidité moisissure et trou, état de l’ancienne peinture,\nLessivage des murs pour le nettoyage des moisissures\nPoncer ou gratter l’ancienne peinture,\nBoucher les trous avec de l’enduit Sippec mélangé à du plâtre\nPose d’une bâche en plastique\nPoser du ruban adhésif sur les plinthes, contours fenêtre, portes et boiseries.",
+    "application": "A diluer avec White spirit,\nMatériel : brosse ou rouleau\nTaux de dilution :\n-10 à 15 % (Brosse, Rouleau)\n-20% (Pistolet)\nApplication : 2 couches de Royal Glycéro\nSupport : support neuf, plâtre et dérivés, menuiserie bois et dérivés, enduit de liant hydraulique, ou de lissage, métaux ferreux recouvert d’une couche primaire antirouille type Sippec"
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "1 couche de Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches Royal Glycéro Brillant",
+     "image": "/media/catalogue/peinture/4/royal-glycero-2.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/royal-glycero-brillant"
+    }
+   ],
+   "description": "Peinture de décoration Brillant à base de résine alkyde. TEINTES : ROYAL Glycéro existe en blanc et teintes prêts à l’emploi. Et peut-être teintée avec nos colorants universels SIPPEC."
+  },
+  "royal-glycero-mat": {
+   "images": [
+    "/media/catalogue/peinture/147/royal-glycero-mat-.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-glycerophtalique/royal-glycero-mat"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "10 à 15 % (Brosse, Rouleau) ; 20 à 25% (Pistolet)",
+    "rendement": "Aspect en pot : Peinture légèrement gélifiée.\nAspect du film : Mat\nMasse volumique* : 1.72 +/- 0,05 Kg/l\nExtrait sec** : en poids: 75 +/- 2%\nBrillant Spéculaire 60° : Aspect Mat\nRendement : 8 à 10 m²/kg par couche selon la nature des\nfonds et le mode d'application.\nSéchage (25°C - 80%HR) : Sec : 2 à 3 hr min\nRecouvrable : 24 h",
+    "format": "25kg",
+    "support": "Intérieur,Extérieur,Mat,Mur,Façade,Boiserie,Métal",
+    "preparation": "Pour les supports en rénovation éliminer les parties\nnon adhérentes par décapage, grattage, brossage ou\nponçage.",
+    "application": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure, les trous ainsi que l’état de l’ancienne\npeinture.\nLessiver les murs pour le nettoyage des moisissures.\nPasser une couche d’impression.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.\nLes anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire."
+   },
+   "systeme": [],
+   "description": "Peinture de décoration Mat à base de résine alkyde. TEINTES : ROYAL existe en blanc. Et peut-être teintée avec nos colorants universels SIPPEC"
+  },
+  "champion-vinylique-exterieur": {
+   "images": [
+    "/media/catalogue/peinture/146/champion-vinylique-mat.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/champion-vinylique-mat-exterieur"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "support": "Extérieur,Mat,Mur",
+    "preparation": "En fonction de la nature ou de l’état du support,\nprocéder à un grattage, égrenage ou ponçage pour\néliminer toute partie non adhérente.\nS’assurer que les murs soient secs et exemptes de\ntoute l’humidité ou moisissure.\nIl est néanmoins recommandé d’appliquer une\ncouche de Fixoprim.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la\nnature et à l'état des Fonds à mettre en peinture.",
+    "application": "Champion vinylique intérieur est recommandé pour murs\nneufs et pour des rénovations en extérieur."
+   },
+   "systeme": [],
+   "description": "Peinture à base de résine copolymère acrylique en phase aqueuse pour travaux usuels en extérieur"
+  },
+  "champion-vinylique-interieur": {
+   "images": [
+    "/media/catalogue/peinture/9/champion-vinylique-mate-exterieur.webp",
+    "/media/catalogue/peinture/9/champion-vinylique-mat-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/champion-vinylique-mat"
+    }
+   ],
+   "infos": {
+    "aspect": "mat poché",
+    "dilution": "A l’eau",
+    "rendement": "Rendement : 4 à 6 m²/kg par couche selon l’état du\nsupport et le mode d'application.",
+    "format": "5Kg / 15Kg / 30Kg",
+    "support": "Intérieur",
+    "sechage": "Séchage (25°C - 80%HR)\nSec : 30 à 40 min\nRecouvrable : 4 h",
+    "preparation": "En fonction de la nature ou de l’état du support,\nprocéder à un grattage, égrenage ou ponçage pour\néliminer toute partie non adhérente.\nS’assurer que les murs soient secs et exemptes de\ntoute l’humidité ou moisissure.\nIl est néanmoins recommandé d’appliquer une\ncouche de Fixoprim.",
+    "application": "Dilution : à l’eau,\nMatériel : brosse ou rouleau\nTaux de dilution :\n-10 à 20 % en première couche\n-10 à 20 % en deuxième couche"
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit pâte",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "1 couche de Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches Champion Vinylique",
+     "image": "/media/catalogue/peinture/9/champion-vinylique-mate-exterieur.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/champion-vinylique-mat"
+    }
+   ],
+   "description": "Peinture à base de résine copolymère acrylique en phase aqueuse pour travaux usuels."
+  },
+  "royal-vinylique-satine": {
+   "images": [
+    "/media/catalogue/peinture/22/satine.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/peinture-satinee"
+    }
+   ],
+   "infos": {
+    "aspect": "Satinée",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Intervalle entre couches : 4 à 8 heures.\nRendement: 8 à 10 m2 /kg en 2 couches selon le support",
+    "format": "Seau Plastique : 30 KG",
+    "support": "Intérieur,Extérieur,Boiserie",
+    "sechage": "Sec après 60mn",
+    "preparation": "Travaux neufs : le produit est destiné à être appliqué sur les supports\nmentionnés ci-dessus ( cf.propriétés ) et selon notre processus d’application.\nEntretien : Eliminer les parties non adhérentes par grattage, brossage ou poncage. Sur anciennes peintures brillantes, laver avec une forte lessive alcaline pour casser le brillant puis rincer à grande eau.",
+    "application": "En Extérieur : peut être appliquée sur le parois verticales en maçonnerie, béton , enduits de liants hydrauliques.\n-En Intérieur : dans des locaux soumis à une aération appropriée, bois et dérivés, enduits de liants hydrauliques, plâtres et dérivés ainsi que toutes les anciennes peintures adhérentes."
+   },
+   "systeme": [
+    {
+     "etape": "1 couche Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "2 couches Peinture Satinée",
+     "image": "/media/catalogue/peinture/22/satine.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/peinture-satinee"
+    }
+   ],
+   "description": "Peinture de décoration et de protection à base de copolymère acrylique en dispersion aqueuse Aspect Satiné brillant , Semi-poché."
+  },
+  "prince-vinylique": {
+   "images": [
+    "/media/catalogue/peinture/152/simusippecprincerecentre30kg.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/prince-vinylique-interieur"
+    }
+   ],
+   "infos": {
+    "aspect": "mat",
+    "dilution": "à l'eau",
+    "rendement": "Rendement : 3 à 5 m²/kg par couche selon la nature des\nfonds et le mode d'application.",
+    "format": "30kg",
+    "support": "Intérieur,Mat,Mur",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 30 à 40 min\nRecouvrable : 4 h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure les trous ainsi que l’état de l’ancienne\npeinture.\nLessiver les murs pour le nettoyage des moisissures.\nPasser une couche d’impression.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.",
+    "application": "Les anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture."
+   },
+   "systeme": [],
+   "description": "Peinture intérieure mate vinylique en dispersion aqueuse pour travaux usuels. TEINTES : Prince existe uniquement en blanc mais peut être teintée avec nos colorants universels SIPPEC en teintes pastel uniquement."
+  },
+  "royal-mat-int-ext": {
+   "images": [
+    "/media/catalogue/peinture/144/royal-vinylique-ext-mate.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/royal-vinylique-mat-exterieur"
+    }
+   ],
+   "infos": {
+    "aspect": "Aspect du film : mat poché",
+    "dilution": "15 à 20 % en première couche ; 15 à 20 % en deuxième couche",
+    "rendement": "Aspect en pot : : liquide onctueux\nAspect du film : mat poché\nMasse volumique* : 1.72 +/- 0,05 Kg/l\nExtrait sec** : en poids: 50 +/- 2%\nBrillant Spéculaire 85° : < 3 %\nRendement : 6 à 8 m²/kg par couche l’état du support et le\nmode d'application.\nSéchage (25°C - 80%HR) : Sec : 30 à 40 min\nRecouvrable : 4 h\nStockage : 2 ans en emballage plein et fermé à l'abri du gel\net des fortes chaleurs\nTeintes : 2 Recommandé en teintes pastelles et\nsoutenues",
+    "support": "Extérieur,Mat,Mur,Façade",
+    "preparation": "En fonction de la nature ou de l’état du support,\nprocéder à un grattage, égrenage ou ponçage pour\néliminer toute partie non adhérente.\nS’assurer que les murs soient secs et exemptes de\ntoute l’humidité ou moisissure.\nIl est néanmoins recommandé d’appliquer une couche\nde Fixoprim.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture.",
+    "application": ""
+   },
+   "systeme": [],
+   "description": "Peinture à base de résine copolymère acrylique en phase aqueuse"
+  },
+  "royal-vinylique-mat": {
+   "images": [
+    "/media/catalogue/peinture/10/royal-vyn-int-mat.webp",
+    "/media/catalogue/peinture/10/royal-vinylique-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/royal-vinylique-mat"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat poché",
+    "dilution": "A l’eau",
+    "rendement": "Aspect en pot : liquide onctueux\nAspect du film : mat poché\nMasse volumique* : 1.50 +/- 0,05 Kg/l\nExtrait sec** : en poids: 50 +/- 2%\nBrillant Spéculaire 85° : < 3 %\nRendement : 6 à 8 m²/kg par couche selon l’état du support et le\nmode d'application.\nRecouvrable : 4 h\nStockage : 2 ans en emballage plein et fermé à l'abri du gel\net des fortes chaleurs\nTeintes : Recommandé en teintes pastelles uniquement",
+    "format": "30kg / 15kg / 5kg",
+    "support": "Intérieur,Mat,Mur",
+    "sechage": "Séchage (25°C - 80%HR) : Sec : 50 min",
+    "preparation": "En fonction de la nature ou de l’état du support,\nprocéder à un grattage, égrenage ou ponçage pour\néliminer toute partie non adhérente.\nS’assurer que les murs soient secs et exemptes de\ntoute l’humidité ou moisissure.\nIl est néanmoins recommandé d’appliquer une couche\nde Fixoprim.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture.",
+    "application": "Dilution : à l’eau,\nMatériel : brosse ou rouleau\nTaux de dilution : => 15 à 20 % en première couche ; => 15 à 20 % en deuxième couche\nApplication : 2 couches de Royal vinylique\nSupport : support neuf, plâtre et dérivés, menuiserie bois et dérivés, enduit de liant hydraulique, ou de lissage;"
+   },
+   "systeme": [
+    {
+     "etape": "1 couche Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches d'enduit P77 Int",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "2 couches Royal Vinylique Mat",
+     "image": "/media/catalogue/peinture/10/royal-vyn-int-mat.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/royal-vinylique-mat"
+    }
+   ],
+   "description": "Peinture à base de résine copolymère acrylique en phase aqueuse."
+  },
+  "enduit-pate-76": {
+   "images": [
+    "/media/catalogue/peinture/148/enduit-p76.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "traitement-de-surface",
+     "chemin": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate-p77"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "0,35 à 0.5 kg /m² par couche selon la nature\ndes fonds et le mode d'application",
+    "format": "30kg",
+    "support": "Extérieur,Mat,Mur,Façade",
+    "sechage": "Sec : 30 à 40 min\nRecouvrable : 4 h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure.\nLes trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.\nLes anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire.\nPour les travaux de rénovation il est recommandé\nd’appliquer une couche de Fixoprim avant d’étaler",
+    "application": "Ces conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture"
+   },
+   "systeme": [],
+   "description": "L’enduit pâte P76 intérieur/extérieur est un enduit de lissage extra fin en phase aqueuse."
+  },
+  "enduit-pate-77": {
+   "images": [
+    "/media/catalogue/peinture/6/enduit-p77.webp",
+    "/media/catalogue/peinture/6/enduit-pate-image1.webp",
+    "/media/catalogue/peinture/6/enduit-pate-image2.webp"
+   ],
+   "videos": [
+    "/media/catalogue/peinture/6/motion-enduit-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "traitement-de-surface",
+     "chemin": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Prêt à l’emploi",
+    "rendement": "0,35 à 0,5 kg /m² par couche selon la nature\ndes fonds.",
+    "support": "Intérieur,Mat,Mur",
+    "sechage": "Séchage à 20°C\nSec : 30 à 40 min\nRecouvrable : Minimum 4 h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure.\nLes trous ainsi que l’état de l’ancienne peinture.\nLessiver les murs pour le nettoyage des moisissures.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.\nLes anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire.\nPour les travaux de rénovation il est recommandé\nd’appliquer une couche de Fixoprim avant d’étaler",
+    "application": "Prêt à l’emploi ou dilution eau\nMatériel : couteaux à enduire\nApplication : 2 couches fine et successive de la pâte enduits P77, après séchage poncer avec du papier abrasif très fin pour une finition absolue et lisse\nSupport : support neuf, Bois et dérivés, plâtres et dérivés, Placoplâtre, le tout préalablement poncer et dépoussiéré\nLes résidus d’enduit s’enlèvent après séchage en\nfrottant, l’utilisation d’eau n’est pas une\nnécessité"
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit pâte",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "1 couche de Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches de peinture vinylique",
+     "image": "/media/catalogue/peinture/10/royal-vyn-int-mat.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/royal-vinylique-mat"
+    }
+   ],
+   "description": "L’enduit pâte P77 intérieur est un enduit blanc de lissage extrafin en phase aqueuse."
+  },
+  "fixoprim": {
+   "images": [
+    "/media/catalogue/peinture/7/fixateur.webp"
+   ],
+   "videos": [
+    "/media/catalogue/peinture/7/motion-graphique-fixoprim-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "traitement-de-surface",
+     "chemin": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    }
+   ],
+   "infos": {
+    "aspect": "mat lisse",
+    "dilution": "20 à 25%",
+    "rendement": "6 à 8 m²/l par couche selon la nature des\nfonds et le mode d'application.",
+    "format": "Seau Plastique : 30 KG",
+    "support": "Intérieur,Extérieur",
+    "sechage": "Sechage a 20°C\nSec : 1 Heure\nRecouvrable: 4 Heures",
+    "preparation": "S’assurer que les supports soient secs, propres et bien\négrainés.\nEn cas de travaux de rénovation éliminer les parties non\nadhérentes par grattage, brossage ou ponçage et un\ndépoussiérage de la surface.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture.",
+    "application": "Sous-couche d’impression et de fixation pour fonds\nabsorbants et farinants avant recouvrement d’une peinture\nde finition aqueuse ou glycérophtalique :\n- Plâtres et dérivés\n- Béton"
+   },
+   "systeme": [
+    {
+     "etape": "1 couche de Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches de peinture",
+     "image": "/media/catalogue/peinture/10/royal-vyn-int-mat.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/royal-vinylique-mat"
+    }
+   ],
+   "description": "Impression universelle à base de copolymère acrylique en dispersion aqueuse."
+  },
+  "pvc-u-pression": {
+   "images": [
+    "/media/catalogue/plasturgie/69/tuyaux-pvc-pression.webp",
+    "/media/catalogue/plasturgie/69/_thumb1/tuyaux-pvc-pression.webp",
+    "/media/catalogue/plasturgie/61/tuyaux-pvc-pression.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur",
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-exterieurs/eau-potable/adduction-distribution/tube-pvc-u-pression"
+    },
+    {
+     "espace": "interieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-interieurs/eau-potable/adduction-distribution/tubes-pvc-u-pression"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les tubes PVC-U pression diamètres 100 et plus, sont de couleur gris foncé ou noir, de longueur 6m. L’extrémité femelle peut être fait à l’usine avec un emplacement pour joint ou manchonnée pour colle. L’extrémité mâle est chanfreinée pour faciliter le montage sur les chantiers."
+  },
+  "tube-crepine-forage": {
+   "images": [
+    "/media/catalogue/plasturgie/73/tube-crepine.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-exterieurs/eau-potable/forage/tube-crepine-pvc"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "L’équipement d’un forage demande des produits d’excellente qualité qui doivent s’adapter à n’importe quel environnement. Dans ce contexte particulier, le PVC-U non plastifié est le matériau idéal. Il a une très forte résistance mécanique. Les tubes et les crépines sont en couleur bleue selon la norme DIN 4925."
+  },
+  "pehd": {
+   "images": [
+    "/media/catalogue/plasturgie/75/tube-phed.webp",
+    "/media/catalogue/plasturgie/68/tube-pehd-pe-100.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/75/motion-graphique-tube-pehd.mp4",
+    "/media/catalogue/plasturgie/68/tube-pehd-100-sippec.mp4"
+   ],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-exterieurs/eau-potable/irrigation/tube-pehd"
+    },
+    {
+     "espace": "exterieur",
+     "solution": "telecommunication",
+     "chemin": "/plasturgie/solutions-exterieurs/telecommunication/conduit-des-cables/tube-pehd-pe-100"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les tubes PEHD sont des tubes semi-rigides en polyéthylène de couleur noire avec un repérage spécifique par bandes bleues de diamètre 32 à 63."
+  },
+  "pvc-u-assainissement": {
+   "images": [
+    "/media/catalogue/plasturgie/71/tube-pvc-assainissement.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eaux-usees",
+     "chemin": "/plasturgie/solutions-exterieurs/eaux-usees/assainissement/tube-pvc-assainissement"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les tubes sont fabriqués en PVC-U de couleur gris clair et sont livrés en longueur de 6 mètres (ou autres longueurs demandées). Ils sont assemblés par collage ou par joint d’étanchéité en EPDM. Nos tubes sont réalisés à partir de résine homologuée et soumis à des contrôles rigoureux tout au long de leur cycle de fabrication."
+  },
+  "pvc-u-evacuation": {
+   "images": [
+    "/media/catalogue/plasturgie/72/tube-pvc-evacuationassainissement.webp",
+    "/media/catalogue/plasturgie/72/_thumb1/tube-pvc-evacuationassainissement.webp",
+    "/media/catalogue/plasturgie/60/tube-pvc-evacuation-evacuation-eaux-usees.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur",
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eaux-usees",
+     "chemin": "/plasturgie/solutions-exterieurs/eaux-usees/evacuation/tube-pvc-evacuation"
+    },
+    {
+     "espace": "interieur",
+     "solution": "eaux-usees",
+     "chemin": "/plasturgie/solutions-interieurs/eaux-usees/evacuation/tubes-pvc-evacuation"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les Tubes PVC évacuation de diamètre 90 et plus, sont non plastifiés de couleur gris clair et sont livrés pré-manchonnés en longueur de 6 mètres . Assemblage uniquement à coller."
+  },
+  "grillage-avertisseur": {
+   "images": [
+    "/media/catalogue/plasturgie/76/grillage-avertisseurs.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "reseaux-secs",
+     "chemin": "/plasturgie/solutions-exterieurs/reseaux-secs/protection-des-ouvrages/grillage-avertisseur"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Permet d’avertir de la présence d’un ouvrage enterré, d’identifier sa nature et de signaler son orientation."
+  },
+  "lambris": {
+   "images": [
+    "/media/catalogue/plasturgie/65/lambris-pvc.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "decoration",
+     "chemin": "/plasturgie/solutions-interieurs/decoration/murs-plafond/lambris-pvc"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les lambris pvc s'adaptent à tous les styles : maison individuelle, logement collectif ou bâtiment tertiaire, pour le neuf ou la rénovation. Sa facilité de montage et son aspect esthétique le rende un choix idéal pour les travaux de décoration."
+  },
+  "tubes-ppr": {
+   "images": [
+    "/media/catalogue/plasturgie/62/tube-ppr.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/62/motion-graphique-tube-ppr-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-interieurs/eau-potable/eau-chaude-eau-froide/tubes-ppr"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Les tubes sont fabriqués en polypropylène random (PP-R). Ce matériau est connu pour sa robustesse, sa stabilité et sa résistance. Les tubes sont de couleur verte avec ou sans bandes, en longueur de 4 mètres."
+  },
+  "gaine-annelee": {
+   "images": [
+    "/media/catalogue/plasturgie/64/gaine-annele.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/64/motion-gaine-annelee-sippec.mp4"
+   ],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "electricite",
+     "chemin": "/plasturgie/solutions-interieurs/electricite/conduit-des-cables/gaine-annelee"
+    }
+   ],
+   "infos": {},
+   "systeme": [],
+   "description": "Gaine annelée, pour la protection des conducteurs isolés, cintrable et transversalement élastique, non propagateur de flamme, avec tir fil aiguille."
+  }
+ },
+ "nouveaux": [
+  {
+   "slug": "traitement-des-bois",
+   "nom": "Traitement des bois",
+   "univers": "peinture",
+   "famille": "Bois",
+   "resume": "Produit d’imprégnation pour la protection des bois avec action fongicide et anti-termite.",
+   "zones": [
+    "bois-metal"
+   ],
+   "images": [
+    "/media/catalogue/peinture/16/g90-traitement-de-bois.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "boiseries",
+     "chemin": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Prêt a l’emploi",
+    "rendement": "Rendement : 10 à 12m² par L/par couche",
+    "format": "18L, 4lL, 0.75L",
+    "support": "Boiserie",
+    "sechage": "Séchage à 25°C : Hors poussière 30mn / Dur 2h",
+    "preparation": "Poncer le bois à vernir face et dos tout en suivant le fil du bois,\nd’abord avec du papier de verre à gros grains et ensuite\nau papier de verre grain moyen.\nPasser une éponge humide pour enlever la poussière.\nPréparation du produit à brasser avant sa mise en oeuvre.",
+    "application": "Fonds propres, secs\nMatériel : Brosse, éponge, tampon\nPréparation du produit : Prêt a l’emploi"
+   },
+   "systeme": [
+    {
+     "etape": "2 couche de traitrement de bois",
+     "image": "/media/catalogue/peinture/16/g90-traitement-de-bois.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/traitement-des-bois/traitement-des-bois"
+    },
+    {
+     "etape": "2 couches de vernis au choix",
+     "image": "/media/catalogue/peinture/13/vernis-cellulosique-brilliant.webp",
+     "lien": "/peintures/solutions-interieurs/boiseries/vernis-concentres/vernis-cellulosique-brillant"
+    }
+   ]
+  },
+  {
+   "slug": "acide-muriatique",
+   "nom": "Acide Muriatique",
+   "univers": "peinture",
+   "famille": "Chimie et spécialités",
+   "resume": "Utilisé dans l'industrie des matières plastiques et le contrôle du pH. L'acide muriatique dissout la chaux et sert essentiellement au nettoyage des surfaces tels : carrelage, WC, sanitaires et autres.",
+   "zones": [],
+   "images": [
+    "/media/catalogue/peinture/150/acide-muriatique.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "la-chimie",
+     "chemin": "/peintures/solutions-interieurs/la-chimie/acides/acide-muriatique"
+    }
+   ],
+   "infos": {
+    "aspect": "Liquide",
+    "dilution": "Prêt à l'emploi",
+    "rendement": "Viscosité : N/A",
+    "format": "Bidon 18L, 4L, 1L",
+    "support": "Mur",
+    "preparation": "ACIDE MURIATIQUE est toujours dilué avant utilisation. La\ndilution standard pour la plupart des applications est une\npartie acide à dix parties d'eau. 1 : 10",
+    "application": "Utiliser ACIDE MURIATIQUE à l'intérieur n'est pas\nrecommandé.\nUne ventilation adéquate est nécessaire.\nHabillez-vous convenablement avant de l'utiliser.\nIl faut avoir un agent de neutralisation et une source fiable\net constante d'eau disponible à tout temps.\nACIDE MURIATIQUE peut être appliquée avec une brosse\nou pulvérisateur, selon les circonstances."
+   },
+   "systeme": []
+  },
+  {
+   "slug": "star-vinylique-mat",
+   "nom": "Star Vinylique Mat",
+   "univers": "peinture",
+   "famille": "Peintures murales",
+   "resume": "STAR est un mélange de liant acrylique qui une fois additionné au ciment est pour la mise en œuvre d’un enduit de réagréage et de finition.",
+   "zones": [
+    "murs"
+   ],
+   "images": [
+    "/media/catalogue/peinture/8/star.webp",
+    "/media/catalogue/peinture/8/star-vinylique-mat-image.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "revetement-et-top-coat",
+     "chemin": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/star-vinylique-mat"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "A l’eau",
+    "rendement": "Rendement : 0,3 à 0,5 kg/m² de mélange par couche selon\nl’état du support.",
+    "format": "30kg",
+    "support": "Intérieur,Extérieur,Mat,Mur,Façade",
+    "sechage": "Séchage (25°C - 80%HR) :\nSec : 30 à 40 min\nRecouvrable : 4 h",
+    "preparation": "Vérifier l’état de vos murs et plafonds, l’humidité, la\nmoisissure, les trous ainsi que l’état de l’ancienne\npeinture.\nLessiver les murs pour le nettoyage des moisissures.\nPasser une couche d’impression.\nPose d’une bâche en plastique.\nPoser du ruban adhésif sur les plinthes, contours\nfenêtres, portes et boiseries.\nLes anciennes peintures brillantes ou satinées seront\nmatées par ponçage ou lessivage et rincées à l'eau\nclaire.",
+    "application": "Appliquer en 2 ou 3 couches\nRapport de mélange :\n- 1ière couche : 1kg STAR pour 400g de ciment\n- 2ième couche : 1kg STAR pour 200g de ciment"
+   },
+   "systeme": [
+    {
+     "etape": "2 couches d'enduit",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
+    },
+    {
+     "etape": "1 couche de Fixoprim",
+     "image": "/media/catalogue/peinture/7/fixateur.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches de peinture Star",
+     "image": "/media/catalogue/peinture/8/star.webp",
+     "lien": "/peintures/solutions-interieurs/revetement-et-top-coat/peintures-vinylique/star-vinylique-mat"
+    }
+   ]
+  },
+  {
+   "slug": "tube-arrosage",
+   "nom": "Tube d’arrosage",
+   "univers": "plasturgie",
+   "famille": "Aménagement extérieur",
+   "resume": "Les Tuyau d’arrosage Sippec sont conseillés pour l’irrigation de votre culture afin d’éviter le vrillage sous pression, ce tuyau d’arrosage est équipé d’un système anti-torsion. D’une résistance accrue, ce tuyau jaune dispose de plusieurs couches de PVC et peut résister à des températures extrêmes allant de -15° + 60°C.",
+   "zones": [
+    "adduction"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/74/tube-arrosage.webp",
+    "/media/catalogue/plasturgie/74/_thumb1/tube-arrosage.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "amenagement-exterieur",
+     "chemin": "/plasturgie/solutions-exterieurs/amenagement-exterieur/arrosage/tube-arrosage"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "casque-de-securite",
+   "nom": "Casque de sécurité",
+   "univers": "plasturgie",
+   "famille": "Équipements de protection",
+   "resume": "Les casque de sécurité Sippec sont essentiellement destinés à protéger la partie supérieure de la tête du porteur contre les chocs provoqués : - par des chutes d’objets d’un niveau supérieur (principalement sur les chantiers ou lors de manutentions). - par des heurts avec des installations ou sur le sol lors d’une chute de plain-pied ou lors de travaux en hauteur. - par des impacts avec des éclats solides ou des liquides projetés.",
+   "zones": [],
+   "images": [
+    "/media/catalogue/plasturgie/77/casque-de-protection.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "consommables",
+     "chemin": "/plasturgie/solutions-exterieurs/consommables/epi/casque-de-securite"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "roto-cuve",
+   "nom": "Roto Cuve",
+   "univers": "plasturgie",
+   "famille": "Stockage d’eau",
+   "resume": "Les ROTO CUVE SIPPEC sont des réservoirs d’eau verticaux en polyéthylène de haute qualité et fiables. Les couleurs sont stabilisées contre les UV qui empêchent l’influence de la lumière du soleil et inhibent la croissance des micro-organismes. De cette façon, il n’y a pas de décoloration, de rouille, de saleté, ou de puanteur et d’algues.",
+   "zones": [
+    "adduction"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/92/roto-2.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/92/roto-cuve-motion-sippec.mp4"
+   ],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eau-potable",
+     "chemin": "/plasturgie/solutions-exterieurs/eau-potable/roto-cuve/roto-cuve"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "gouttiere-pvc",
+   "nom": "Gouttière PVC",
+   "univers": "plasturgie",
+   "famille": "Eaux pluviales",
+   "resume": "La solution de gouttière traditionnelle pour les petites surfaces, polyvalente et simple à poser.",
+   "zones": [
+    "assainissement"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/70/goutiere-pvc.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/70/motion-gouttiere-pvc-sippec.mp4"
+   ],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eaux-usees",
+     "chemin": "/plasturgie/solutions-exterieurs/eaux-usees/eau-pluviale/goutiere-pvc"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "roto-fs",
+   "nom": "Roto FS",
+   "univers": "plasturgie",
+   "famille": "Évacuation et assainissement",
+   "resume": "La ROTO FS (FOSSE SCEPTIQUE) SIPPEC est une solution de recueillement et de traitement des eaux usées domestiques, c’est-à-dire les eaux-vannes (provenant des WC) et les eaux ménagères (cuisine et salle de bain). Cet équipement fonctionne en réalisant un prétraitement des eaux ménagères usées: il liquéfie les graisses et retient les matières solides pour les empêcher de remonter à la surface.",
+   "zones": [
+    "assainissement"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/91/roto.webp"
+   ],
+   "videos": [
+    "/media/catalogue/plasturgie/91/roto-fosse-sceptique.mp4"
+   ],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "eaux-usees",
+     "chemin": "/plasturgie/solutions-exterieurs/eaux-usees/roto-fs/roto-fs"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "tube-irl-iro",
+   "nom": "Tube PVC IRL / IRO",
+   "univers": "plasturgie",
+   "famille": "Électricité",
+   "resume": "Tube PVC IRL/IRO rigide destiné aux réseaux électriques apparents ou encastrés si le besoin est présent.",
+   "zones": [
+    "reseaux-secs"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/67/tube-pvc-iro.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "exterieur"
+   ],
+   "solutions": [
+    {
+     "espace": "exterieur",
+     "solution": "telecommunication",
+     "chemin": "/plasturgie/solutions-exterieurs/telecommunication/conduit-des-cables/tube-pvc-irl-iro"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "colle-neoprene",
+   "nom": "Colle Néoprène",
+   "univers": "plasturgie",
+   "famille": "Aménagement intérieur",
+   "resume": "Colle à prise rapide pour multi-usage.",
+   "zones": [],
+   "images": [
+    "/media/catalogue/peinture/20/colle-forte-neoprene.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "decoration",
+     "chemin": "/plasturgie/solutions-interieurs/decoration/protection-et-cache-cable/colle-neoprene"
+    }
+   ],
+   "infos": {
+    "aspect": "Mat",
+    "dilution": "Prêt à l’emploi",
+    "rendement": "Couleurs : Jaune",
+    "format": "5KG / 1KG",
+    "support": "Intérieur,Extérieur,Mat,Boiserie,Cartons,Papier & Textile",
+    "sechage": "Séchage : rapide\nTemps de séchage : 4 Heures ( à +20°C )",
+    "preparation": "Repérer les zones de collage et s’assurer que les surfaces à\ncoller soient planes, sinon les raboter.\nNettoyer les surfaces à coller avec un chiffon.",
+    "application": "- Les matériaux doivent être propres, secs, dépoussièrés ,dégraissés et stockés à temperature ambiante\n- Les assemblages doivent être précis pour éviter les joints épais\n- Pour l’assemblage des bois de toutes essences et panneaux de bois\n- Pour l’ aboutage du bois massif\n- Pour la menuiserie intérieure ( meubles ,armoires, chaises, fauteuils )\n- Pour le placage de stratifiés à froid et à chaud sur panneaux de particules et panneaux MDF\n- Appliquer la colle sur le support en couche mince et regul"
+   },
+   "systeme": []
+  },
+  {
+   "slug": "goulotte-pvc",
+   "nom": "Goulotte PVC",
+   "univers": "plasturgie",
+   "famille": "Électricité",
+   "resume": "Assure la protection contre les chocs, les UV ainsi que les intempéries en général, des circuits frigorifiques et leurs accessoires, câbles électriques et condensats en extérieur ainsi qu'à l'intérieur pour les parties apparentes.",
+   "zones": [
+    "reseaux-secs"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/66/goulotte.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "decoration",
+     "chemin": "/plasturgie/solutions-interieurs/decoration/protection-et-cache-cable/goulotte-pvc"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  },
+  {
+   "slug": "tube-orange",
+   "nom": "Tube Orange",
+   "univers": "plasturgie",
+   "famille": "Électricité",
+   "resume": "Le tube orange est fabriqué à base de polyéthylène qui lui donne une bonne résistance aux acides, bases et sels. Il permet la conduite et la protection des câbles électriques rigides et souples de basse tension ou toutes sortes de réseaux câblés et répond aux conditions d’isolement électrique et de résistance mécanique. Il est utilisé en installation encastrée dans les bâtiments ou les réseaux de cablages électriques.",
+   "zones": [
+    "reseaux-secs"
+   ],
+   "images": [
+    "/media/catalogue/plasturgie/63/tube-orange.webp"
+   ],
+   "videos": [],
+   "espaces": [
+    "interieur"
+   ],
+   "solutions": [
+    {
+     "espace": "interieur",
+     "solution": "electricite",
+     "chemin": "/plasturgie/solutions-interieurs/electricite/conduit-des-cables/tube-orange"
+    }
+   ],
+   "infos": {},
+   "systeme": []
+  }
+ ]
+}

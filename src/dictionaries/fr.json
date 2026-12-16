@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "titre": "SIPPEC, fabricant ivoirien de tubes, peintures et plâtres",
+    "description": "SIPPEC fabrique à Yopougon les tubes PVC, PEHD et PPR, les peintures Royal et Champion, les plaques Plakivoire et les colles à carrelage d’un bâtiment. Fiches techniques et devis en ligne."
+  },
+  "nav": {
+    "principale": "Navigation principale",
+    "produits": "Produits",
+    "documents": "Documents",
+    "groupe": "Le groupe",
+    "devis": "Demander un devis",
+    "menu": "Menu",
+    "fermer": "Fermer",
+    "accueil": "SIPPEC, accueil",
+    "contenu": "Aller au contenu",
+    "autreLangue": "English",
+    "autreLangueCourt": "EN",
+    "autreLangueLabel": "Read in English",
+    "fil": "Fil d’Ariane",
+    "accueilCourt": "Accueil"
+  },
+  "hero": {
+    "ligne1": "Fabriqué",
+    "ligne2": "à Yopougon.",
+    "intro": "Tubes PVC, PEHD et PPR, peintures Royal et Champion, plâtres et plaques Plakivoire : SIPPEC produit en Côte d’Ivoire ce qui fait un bâtiment, de la fondation à la finition.",
+    "cta1": "Trouver un produit",
+    "cta2": "Demander un devis",
+    "legende": "Le marquage imprimé sur chaque tube SIPPEC : sigle, matière, diamètre × épaisseur, pression, norme, puis date et heure de production.",
+    "marquageDe": "Le marquage du tube"
+  },
+  "metiers": {
+    "titre": "Trois métiers, une seule usine",
+    "intro": "Du réseau enterré à la dernière couche de peinture, chaque produit sort du complexe de Yopougon avec sa fiche technique.",
+    "voir": "Voir le métier",
+    "nouveau": "Nouveau",
+    "fiches": "fiches techniques",
+    "marques": "Marques"
+  },
+  "qualite": {
+    "titre": "Priorité qualité",
+    "intro": "Chaque tube porte son marquage, chaque peinture sa fiche technique. Le système qualité du complexe est certifié par des organismes indépendants.",
+    "certification": "Certification",
+    "objet": "Ce qu’elle couvre",
+    "organisme": "Délivrée par",
+    "distinctions": "Distinctions",
+    "enCours": "En cours"
+  },
+  "complexe": {
+    "titre": "Le complexe de Yopougon",
+    "a": "à Yopougon,",
+    "salaries": "salariés,",
+    "tonnes": "tonnes produites chaque année et",
+    "distributeurs": "distributeurs",
+    "fin": "en Côte d’Ivoire et dans sept pays de la sous-région.",
+    "plus": "plus de",
+    "historique": "Repères"
+  },
+  "documents": {
+    "titre": "Fiches techniques",
+    "intro": "Les {n} fiches de la gamme en PDF, à jour, à télécharger sans inscription.",
+    "recherche": "Rechercher une fiche",
+    "placeholder": "PVC pression, Plakivoire, Royal…",
+    "tout": "Voir toutes les fiches",
+    "vide": "Aucune fiche ne correspond à cette recherche. Essayez un nom de marque ou de famille.",
+    "telecharger": "Télécharger",
+    "indisponible": "Bientôt en ligne"
+  },
+  "contact": {
+    "titre": "Une demande ? Réponse sous 24 heures.",
+    "intro": "Les demandes arrivent à info@sippec.com et sont transmises au service qui vous concerne.",
+    "ciTitre": "Côte d’Ivoire",
+    "ciTexte": "Service commercial, zone industrielle de Yopougon.",
+    "exportTitre": "Export",
+    "exportTexte": "Service export pour la sous-région :",
+    "cta": "Demander un devis"
+  },
+  "footer": {
+    "raison": "Société industrielle de produits plastiques et chimiques",
+    "metiers": "Métiers",
+    "services": "Services",
+    "suivre": "Nous suivre",
+    "droits": "Tous nos produits sont fabriqués à Abidjan."
+  }
+}

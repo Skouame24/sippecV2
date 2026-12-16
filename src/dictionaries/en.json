@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "titre": "SIPPEC, Ivorian manufacturer of pipes, paints and plasters",
+    "description": "SIPPEC manufactures in Yopougon, Abidjan, the PVC, HDPE and PPR pipes, Royal and Champion paints, Plakivoire boards and tile adhesives that make a building. Technical data sheets and quotes online."
+  },
+  "nav": {
+    "principale": "Main navigation",
+    "produits": "Products",
+    "documents": "Documents",
+    "groupe": "About us",
+    "devis": "Request a quote",
+    "menu": "Menu",
+    "fermer": "Close",
+    "accueil": "SIPPEC, home",
+    "contenu": "Skip to content",
+    "autreLangue": "Français",
+    "autreLangueCourt": "FR",
+    "autreLangueLabel": "Lire en français",
+    "fil": "Breadcrumb",
+    "accueilCourt": "Home"
+  },
+  "hero": {
+    "ligne1": "Made",
+    "ligne2": "in Yopougon.",
+    "intro": "PVC, HDPE and PPR pipes, Royal and Champion paints, plasters and Plakivoire boards: SIPPEC manufactures in Côte d’Ivoire what makes a building, from foundation to finish.",
+    "cta1": "Find a product",
+    "cta2": "Request a quote",
+    "legende": "The marking printed on every SIPPEC pipe: logo, material, diameter × wall thickness, pressure rating, standard, then production date and time.",
+    "marquageDe": "Pipe marking"
+  },
+  "metiers": {
+    "titre": "Three businesses, one plant",
+    "intro": "From buried networks to the last coat of paint, every product leaves the Yopougon complex with its technical data sheet.",
+    "voir": "Explore",
+    "nouveau": "New",
+    "fiches": "data sheets",
+    "marques": "Brands"
+  },
+  "qualite": {
+    "titre": "Quality first",
+    "intro": "Every pipe carries its marking, every paint its data sheet. The complex’s quality system is certified by independent bodies.",
+    "certification": "Certification",
+    "objet": "Scope",
+    "organisme": "Issued by",
+    "distinctions": "Awards",
+    "enCours": "In progress"
+  },
+  "complexe": {
+    "titre": "The Yopougon complex",
+    "a": "in Yopougon,",
+    "salaries": "employees,",
+    "tonnes": "tonnes produced every year and",
+    "distributeurs": "distributors",
+    "fin": "in Côte d’Ivoire and seven West African countries.",
+    "plus": "over",
+    "historique": "Milestones"
+  },
+  "documents": {
+    "titre": "Technical data sheets",
+    "intro": "All {n} product data sheets as PDFs, up to date, free to download with no sign-up.",
+    "recherche": "Search data sheets",
+    "placeholder": "PVC pressure, Plakivoire, Royal…",
+    "tout": "See all data sheets",
+    "vide": "No data sheet matches this search. Try a brand or product family.",
+    "telecharger": "Download",
+    "indisponible": "Coming soon"
+  },
+  "contact": {
+    "titre": "A request? Answered within 24 hours.",
+    "intro": "Requests reach info@sippec.com and are passed on to the team that handles your area.",
+    "ciTitre": "Côte d’Ivoire",
+    "ciTexte": "Sales department, Yopougon industrial zone.",
+    "exportTitre": "Export",
+    "exportTexte": "Export department for West Africa:",
+    "cta": "Request a quote"
+  },
+  "footer": {
+    "raison": "Société industrielle de produits plastiques et chimiques",
+    "metiers": "Businesses",
+    "services": "Services",
+    "suivre": "Follow us",
+    "droits": "All our products are made in Abidjan."
+  }
+}

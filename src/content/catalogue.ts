@@ -1,10 +1,14 @@
 /*
   Catalogue SIPPEC — couche de contenu de la proposition.
   Source : fiches techniques PDF transmises par SIPPEC (Drive, 15/12/2026).
-  En production, ces types correspondent aux types de contenu Drupal
-  (Univers, Famille, Produit, Document) servis par JSON:API.
+  En production, ces types deviennent des collections Payload CMS
+  (Univers, Famille, Produit, Document), éditées dans le back-office du site.
 */
 import { fichesPdf } from './fiches-pdf'
+import ancienSite from './ancien-site.json'
+import { VISUELS_DRIVE } from './visuels-drive'
+import packshotsListe from './packshots.json'
+import type { T } from '@/i18n/config'
 
 export type UniversId = 'plasturgie' | 'peinture' | 'finition'
 
@@ -22,9 +26,11 @@ export type ZoneId =
 
 export type Univers = {
   id: UniversId
-  nom: string
-  court: string
-  resume: string
+  /** Nom court du métier, tel que SIPPEC le nomme (questionnaire : « Plasturgie, peinture et finition ») */
+  nom: T
+  /** Ce que couvre le métier */
+  sousTitre: T
+  resume: T
   marques: string[]
   nouveau?: boolean
 }
@@ -54,42 +60,49 @@ export type Produit = {
 export const univers: Univers[] = [
   {
     id: 'plasturgie',
-    nom: 'Réseaux et plasturgie',
-    court: 'Plasturgie',
-    resume:
-      "Tubes PVC, PEHD et PPR pour l'eau potable, l'assainissement, le forage, la plomberie et les réseaux secs.",
+    nom: { fr: 'Plasturgie', en: 'Pipes' },
+    sousTitre: { fr: 'Tubes et réseaux', en: 'Pipes and networks' },
+    resume: {
+      fr: 'Tubes PVC, PEHD et PPR pour l’eau potable, l’assainissement, le forage, la plomberie et les réseaux secs.',
+      en: 'PVC, HDPE and PPR pipes for drinking water, sewerage, boreholes, plumbing and cable networks.',
+    },
     marques: ['SIPPEC', 'Ecogelec'],
   },
   {
     id: 'peinture',
-    nom: 'Peinture et chimie',
-    court: 'Peinture',
-    resume:
-      'Peintures murales, laques, revêtements de façade, vernis et produits de préparation, formulés pour le climat tropical.',
+    nom: { fr: 'Peinture', en: 'Paint' },
+    sousTitre: { fr: 'Peintures et chimie', en: 'Paints and chemicals' },
+    resume: {
+      fr: 'Peintures murales, laques, revêtements de façade, vernis et produits de préparation, formulés pour le climat ivoirien.',
+      en: 'Wall paints, enamels, façade coatings, varnishes and primers, formulated for the Ivorian climate.',
+    },
     marques: ['Royal', 'Champion', 'Prince', 'Star', 'Fixoprim', 'Graffiato', 'Granipro', 'Marmorex', 'Isoplast', 'P77'],
   },
   {
     id: 'finition',
-    nom: 'Plâtre, plaques et colles',
-    court: 'Finition',
-    resume:
-      'Plâtres, plaques de plâtre BA13, colles à carrelage et mortiers de crépissage pour le second œuvre.',
+    nom: { fr: 'Finition', en: 'Finishing' },
+    sousTitre: { fr: 'Plâtres, plaques et colles', en: 'Plasters, boards and adhesives' },
+    resume: {
+      fr: 'Plâtres, plaques de plâtre BA13, colles à carrelage et mortiers de crépissage pour le second œuvre.',
+      en: 'Plasters, BA13 plasterboards, tile adhesives and rendering mortars for interior and finishing works.',
+    },
     marques: ["Plâtre d'Ivoire", 'Plakivoire', 'Starcol', 'Isocol', 'Champion Colle', 'Crépi'],
     nouveau: true,
   },
 ]
 
-export const zones: { id: ZoneId; nom: string; detail: string }[] = [
-  { id: 'forage', nom: 'Forage', detail: "Tubage plein et crépiné, de 10 à 500 m de profondeur." },
-  { id: 'adduction', nom: "Adduction d'eau potable", detail: 'Du réseau public ou du forage jusqu’au compteur.' },
-  { id: 'reseaux-secs', nom: 'Réseaux secs', detail: 'Télécom, fibre et câbles électriques enterrés, signalés par grillage.' },
-  { id: 'assainissement', nom: 'Assainissement', detail: 'Eaux usées et eaux vannes, jusqu’au collecteur.' },
-  { id: 'plomberie', nom: 'Plomberie intérieure', detail: 'Eau chaude, eau froide et descentes d’évacuation.' },
-  { id: 'carrelage', nom: 'Carrelage et crépi', detail: 'Mortier de crépissage, colles pour sols, murs et piscines.' },
-  { id: 'cloisons', nom: 'Cloisons et plafonds', detail: 'Plaques BA13, plâtres et lambris de sous-face.' },
-  { id: 'murs', nom: 'Murs intérieurs', detail: 'Impression, enduit de lissage et peinture de finition.' },
-  { id: 'facade', nom: 'Façade et toiture-terrasse', detail: 'Revêtements décoratifs, étanchéité et peintures extérieures.' },
-  { id: 'bois-metal', nom: 'Bois, métal et voirie', detail: 'Vernis, laques, antirouille et marquage routier.' },
+/** Postes de chantier : servent de filtre « usage » dans le catalogue */
+export const zones: { id: ZoneId; nom: T }[] = [
+  { id: 'forage', nom: { fr: 'Forage', en: 'Boreholes' } },
+  { id: 'adduction', nom: { fr: 'Eau potable', en: 'Drinking water' } },
+  { id: 'reseaux-secs', nom: { fr: 'Réseaux secs', en: 'Cable networks' } },
+  { id: 'assainissement', nom: { fr: 'Assainissement', en: 'Sewerage' } },
+  { id: 'plomberie', nom: { fr: 'Plomberie', en: 'Plumbing' } },
+  { id: 'carrelage', nom: { fr: 'Carrelage et crépi', en: 'Tiling and rendering' } },
+  { id: 'cloisons', nom: { fr: 'Cloisons et plafonds', en: 'Partitions and ceilings' } },
+  { id: 'murs', nom: { fr: 'Murs intérieurs', en: 'Interior walls' } },
+  { id: 'facade', nom: { fr: 'Façades', en: 'Façades' } },
+  { id: 'bois-metal', nom: { fr: 'Bois, métal et voirie', en: 'Wood, metal and roads' } },
 ]
 
 const P: Produit[] = [
@@ -664,10 +677,88 @@ const P: Produit[] = [
   },
 ]
 
-export const produits: (Produit & { fiche: { octets: number; disponible: boolean } })[] = P.map((p) => ({
-  ...p,
-  fiche: fichesPdf[p.slug] ?? { octets: 0, disponible: false },
-}))
+/** Contenus repris de l'ancien site sippec.ci : photos, vidéos, données d'application, système de pose */
+export type Medias = {
+  images: string[]
+  videos: string[]
+  espaces: ('interieur' | 'exterieur')[]
+  infos: Partial<Record<'aspect' | 'dilution' | 'rendement' | 'format' | 'support' | 'sechage' | 'preparation' | 'application', string>>
+  systeme: { etape: string; image: string; lien: string }[]
+}
+
+type Ancien = {
+  enrichis: Record<string, Medias & { description: string }>
+  nouveaux: (Medias & { slug: string; nom: string; univers: UniversId; famille: string; resume: string; zones: ZoneId[] })[]
+}
+const ancien = ancienSite as unknown as Ancien
+
+const PACKSHOTS = new Set<string>(packshotsListe)
+const RGB_DETOURES = new Set(['/produits/royal-glycero-brillant.webp', '/produits/royal-vinylique-mat.webp'])
+/** Retire les vignettes et place les packshots détourés en tête */
+const sansVignettes = (l: string[]) => {
+  const u = [...new Set(l.filter((i) => !i.includes('/_thumb')))]
+  return [...u.filter((i) => PACKSHOTS.has(i) || RGB_DETOURES.has(i)), ...u.filter((i) => !PACKSHOTS.has(i) && !RGB_DETOURES.has(i))]
+}
+
+/** Logos de marque découpés du mur de marques SIPPEC (Drive) */
+const MARQUES: [RegExp, string][] = [
+  [/^royal-/, 'royal'],
+  [/^prince-/, 'prince'],
+  [/^champion-colle$/, 'champion-colle'],
+  [/^champion-/, 'champion'],
+  [/^star-/, 'star'],
+  [/^fixoprim$/, 'fixoprim'],
+  [/^enduit-pate-7[67]$/, 'enduit-p77'],
+  [/^crepi$/, 'crepi'],
+  [/^mamorex$/, 'marmorex'],
+  [/^granipro$/, 'granipro'],
+  [/^platre-/, 'platre-ivoire'],
+  [/^starcol$/, 'starcol'],
+  [/^isocol$/, 'isocol'],
+  [/^plakivoire-/, 'plakivoire'],
+  [/^isoplast$/, 'isoplast'],
+  [/^graffiato$/, 'graffiato'],
+]
+const logoDe = (slug: string) => {
+  const m = MARQUES.find(([r]) => r.test(slug))
+  return m ? `/marques/${m[1]}.webp` : undefined
+}
+
+const VIDE: Medias = { images: [], videos: [], espaces: [], infos: {}, systeme: [] }
+
+export type ProduitComplet = Produit & Medias & { fiche: { octets: number; disponible: boolean }; logo?: string; packshot?: string }
+
+export const produits: ProduitComplet[] = [
+  ...P.map((p) => {
+    const e = ancien.enrichis[p.slug]
+    return {
+      ...p,
+      ...VIDE,
+      ...(e && { images: sansVignettes(e.images), videos: e.videos, espaces: e.espaces, infos: e.infos, systeme: e.systeme }),
+      images: sansVignettes([...(VISUELS_DRIVE[p.slug] ?? []), ...(e ? e.images : [])]),
+      logo: logoDe(p.slug),
+      fiche: fichesPdf[p.slug] ?? { octets: 0, disponible: false },
+    }
+  }),
+  ...ancien.nouveaux.map((n) => ({
+    slug: n.slug,
+    nom: n.nom,
+    univers: n.univers,
+    famille: n.famille,
+    resume: n.resume,
+    zones: n.zones,
+    images: sansVignettes(n.images),
+    videos: n.videos,
+    espaces: n.espaces,
+    infos: n.infos,
+    systeme: n.systeme,
+    logo: logoDe(n.slug),
+    fiche: { octets: 0, disponible: false },
+  })),
+].map((p) => ({ ...p, packshot: p.images.find((i) => PACKSHOTS.has(i) || RGB_DETOURES.has(i)) }))
+
+/** Image principale d'un produit (packshot), ou undefined */
+export const visuel = (p: Pick<ProduitComplet, 'images'>) => p.images[0]
 
 export function produitsDuneZone(id: ZoneId) {
   return produits.filter((p) => p.zones.includes(id))
@@ -695,3 +786,10 @@ export function poids(octets: number) {
 export function urlFiche(slug: string) {
   return `/fiches/${slug}.pdf`
 }
+
+/** Vignette 360 px générée à partir d'une image du catalogue (public/media/mini) */
+export const mini = (src?: string) =>
+  src && /^\/(media|produits)\//.test(src) ? '/media/mini' + src.replace(/^\/media/, '') : src
+
+/** Image à montrer pour un produit : packshot, sinon photo, sinon logo de marque */
+export const imageProduit = (p: Pick<ProduitComplet, 'images' | 'packshot' | 'logo'>) => p.packshot ?? p.images[0] ?? p.logo

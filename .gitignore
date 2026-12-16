@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Demandes reçues par le site (registre local de la proposition)
+/.data
+
+# outils Claude (skills tiers), hors du site
+/.claude/
