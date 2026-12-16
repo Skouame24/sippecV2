@@ -36,3 +36,17 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - Logos de marque découpés du mur de marques (Drive) : à remplacer par les fichiers vectoriels officiels si disponibles.
 - Calculateur de peinture : rendements et conditionnements repris des fiches de l'ancien site, à valider par le service technique.
 - Marque Ecogelec (« le spécialiste du PVC ») : quels produits porte-t-elle ?
+
+## Relecture du 16/12/2026
+- **Ø225 PN25** : en attendant la réponse, la case affiche « à confirmer » dans le tableau de la fiche ; le configurateur et le devis ne la proposent pas.
+- **Acide chlorhydrique et acide muriatique** : c’est le même produit chimique. Deux produits distincts au catalogue (concentration, conditionnement) ou un doublon à fusionner ?
+- **« {n} produits sortent du complexe de Yopougon »** (accueil) : vrai pour toute la gamme, casques et acides compris ? Sinon, quels produits viennent d’ailleurs ?
+- **Royal Vinylique Mat** : le seau porte « intérieur », la fiche dit « intérieur et extérieur ». Lequel fait foi ?
+- **Prince Vinylique** : la fiche PDF donne 6 m²/kg par couche, l’ancien site 3 à 5 m²/kg. Le site suit la fiche.
+- **Distinctions de la page Groupe** : Prix ivoirien de la qualité (questionnaire 1.1), Label des consommateurs africains et Sponsor diamant des 20 ans de l’ONEP (ancien site) : années et intitulés exacts.
+- **Fiches PDF** : 54 fiches pour 69 produits. Manquent notamment Roto Cuve, Casque, Gouttière, Tube Orange et Granipro.
+- **Actualités** : la plus récente date de juillet 2024. Des actualités 2025-2026 à publier ?
+- **Photos à remplacer** : « Je choisis mon produit » et la calculette utilisent des photos de banque d’images ; l’en-tête de la page Groupe montre une salle de réunion ; la vidéo « Extruder » est pixelisée. Photos et vidéos d’usine à fournir.
+- **Simulateur de couleurs** : les codes (SP-0218…) sont des exemples marqués « démo » à l’écran et sur la fiche téléchargée, en attendant le nuancier.
+- **Code d’accès de l’Espace SIPPEC** : à définir avant la mise en ligne (variable ESPACE_SIPPEC_CODE côté hébergement). Le code de démonstration est donné au comité à part.
+- **Adresses corrigées** : marmorex, vernis-marin-concentre, royal-vinylique-veloute, email-laque-brillant (les anciennes redirigent).

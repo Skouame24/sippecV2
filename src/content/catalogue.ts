@@ -349,7 +349,7 @@ const P: Produit[] = [
     ],
   },
   {
-    slug: 'royal-vinylique-veloutee',
+    slug: 'royal-vinylique-veloute',
     nom: 'Royal Vinylique Velouté',
     univers: 'peinture',
     famille: 'Peintures murales',
@@ -432,7 +432,7 @@ const P: Produit[] = [
     caracteristiques: [['Rendement', '8 à 10 m²/kg par couche']],
   },
   {
-    slug: 'email-laquee-brillant',
+    slug: 'email-laque-brillant',
     nom: 'Émail laqué brillant',
     univers: 'peinture',
     famille: 'Laques glycéro',
@@ -464,7 +464,7 @@ const P: Produit[] = [
     zones: ['facade'],
   },
   {
-    slug: 'mamorex',
+    slug: 'marmorex',
     nom: 'Marmorex',
     univers: 'peinture',
     famille: 'Revêtements de façade',
@@ -543,7 +543,7 @@ const P: Produit[] = [
     zones: ['bois-metal'],
     caracteristiques: [['Rendement', '2 à 3 m²/kg']],
   },
-  { slug: 'vernis-marin-concentree', nom: 'Vernis marin concentré', univers: 'peinture', famille: 'Bois', resume: 'Vernis super brillant aux résines alkydes, très résistant aux intempéries.', zones: ['bois-metal'], caracteristiques: [['Rendement', '10 à 12 m²/L par couche']] },
+  { slug: 'vernis-marin-concentre', nom: 'Vernis marin concentré', univers: 'peinture', famille: 'Bois', resume: 'Vernis super brillant aux résines alkydes, très résistant aux intempéries.', zones: ['bois-metal'], caracteristiques: [['Rendement', '10 à 12 m²/L par couche']] },
   { slug: 'vernis-teinte', nom: 'Vernis teinté', univers: 'peinture', famille: 'Bois', resume: 'Lasure satinée pour bois aux résines alkydes.', zones: ['bois-metal'], caracteristiques: [['Rendement', '10 m²/L par couche']] },
   { slug: 'vernis-a-eau', nom: 'Vernis à l’eau', univers: 'peinture', famille: 'Bois', resume: 'Vernis acrylique brillant de protection et de décoration.', zones: ['bois-metal'], caracteristiques: [['Rendement', '10 à 12 m²/L par couche']] },
   { slug: 'vernis-cellulosique-brillant', nom: 'Vernis cellulosique brillant', univers: 'peinture', famille: 'Bois', resume: 'Vernis incolore brillant aux résines nitrocellulosiques.', zones: ['bois-metal'] },
@@ -551,12 +551,12 @@ const P: Produit[] = [
   { slug: 'vernis-pae-clair', nom: 'Vernis PAE clair', univers: 'peinture', famille: 'Bois', resume: 'Vernis clair brillant aux résines nitrocellulosiques.', zones: ['bois-metal'] },
   { slug: 'vernis-pae-rouge', nom: 'Vernis PAE rouge', univers: 'peinture', famille: 'Bois', resume: 'Vernis rouge brillant aux résines nitrocellulosiques.', zones: ['bois-metal'] },
   { slug: 'colle-a-bois', nom: 'Colle à bois', univers: 'peinture', famille: 'Bois', resume: 'Colle vinylique monocomposant, transparente après séchage.', zones: ['bois-metal'] },
-  { slug: 'colorant-universel', nom: 'Colorant universel', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Colorant concentré pour teinter les peintures, jusqu’à 5 % du volume.', zones: [] },
-  { slug: 'diluant-a', nom: 'Diluant A', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Mélange de solvants pour diluer tous les systèmes alkydes.', zones: [] },
-  { slug: 'diluant-c', nom: 'Diluant C', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Diluant à haut pouvoir de dilution, utilisable comme dégraissant.', zones: [] },
-  { slug: 'acide-chlorhydrique', nom: 'Acide chlorhydrique', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Acide pour le nettoyage et le décapage des supports minéraux.', zones: [] },
-  { slug: 'peinture-a-tableau-glycero', nom: 'Peinture à tableau glycéro', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Peinture spéciale tableaux scolaires aux résines alkydes.', zones: [] },
-  { slug: 'peinture-a-tableau-vinylique', nom: 'Peinture à tableau vinylique', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Peinture mate spéciale tableaux scolaires, en phase aqueuse.', zones: [] },
+  { slug: 'colorant-universel', nom: 'Colorant universel', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Colorant concentré pour teinter les peintures, jusqu’à 5 % du volume.', zones: ['murs', 'facade'] },
+  { slug: 'diluant-a', nom: 'Diluant A', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Mélange de solvants pour diluer tous les systèmes alkydes.', zones: ['bois-metal'] },
+  { slug: 'diluant-c', nom: 'Diluant C', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Diluant à haut pouvoir de dilution, utilisable comme dégraissant.', zones: ['bois-metal'] },
+  { slug: 'acide-chlorhydrique', nom: 'Acide chlorhydrique', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Acide pour le nettoyage et le décapage des supports minéraux.', zones: ['carrelage'] },
+  { slug: 'peinture-a-tableau-glycero', nom: 'Peinture à tableau glycéro', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Peinture spéciale tableaux scolaires aux résines alkydes.', zones: ['murs'] },
+  { slug: 'peinture-a-tableau-vinylique', nom: 'Peinture à tableau vinylique', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Peinture mate spéciale tableaux scolaires, en phase aqueuse.', zones: ['murs'] },
   { slug: 'colle-carton', nom: 'Colle carton', univers: 'peinture', famille: 'Chimie et spécialités', resume: 'Colle vinylique monocomposant pour carton et papier.', zones: [] },
 
   // ── Plâtre, plaques et colles ──────────────────────────────────────────
@@ -714,7 +714,7 @@ const MARQUES: [RegExp, string][] = [
   [/^fixoprim$/, 'fixoprim'],
   [/^enduit-pate-7[67]$/, 'enduit-p77'],
   [/^crepi$/, 'crepi'],
-  [/^mamorex$/, 'marmorex'],
+  [/^marmorex$/, 'marmorex'],
   [/^granipro$/, 'granipro'],
   [/^platre-/, 'platre-ivoire'],
   [/^starcol$/, 'starcol'],
@@ -732,7 +732,7 @@ const VIDE: Medias = { images: [], videos: [], espaces: [], infos: {}, systeme: 
 
 export type ProduitComplet = Produit & Medias & { fiche: { octets: number; disponible: boolean }; logo?: string; packshot?: string }
 
-export const produits: ProduitComplet[] = [
+const tous: ProduitComplet[] = [
   ...P.map((p) => {
     const e = ancien.enrichis[p.slug]
     return {
@@ -760,6 +760,24 @@ export const produits: ProduitComplet[] = [
     fiche: { octets: 0, disponible: false },
   })),
 ].map((p) => ({ ...p, packshot: p.images.find((i) => PACKSHOTS.has(i) || RGB_DETOURES.has(i)) }))
+
+/* Rangement : par métier, puis famille par famille. Les produits repris de l'ancien site rejoignent leur famille
+   au lieu de s'ajouter en fin de liste ; à l'intérieur d'une famille, l'ordre de saisie est gardé. */
+const rangMetier = (id: UniversId) => univers.findIndex((u) => u.id === id)
+const rangFamille = new Map<string, number>()
+tous.forEach((p, i) => {
+  const cle = `${p.univers}|${p.famille}`
+  if (!rangFamille.has(cle)) rangFamille.set(cle, i)
+})
+export const produits: ProduitComplet[] = tous
+  .map((p, i) => ({ p, i }))
+  .sort(
+    (a, b) =>
+      rangMetier(a.p.univers) - rangMetier(b.p.univers) ||
+      rangFamille.get(`${a.p.univers}|${a.p.famille}`)! - rangFamille.get(`${b.p.univers}|${b.p.famille}`)! ||
+      a.i - b.i,
+  )
+  .map(({ p }) => p)
 
 /** Image principale d'un produit (packshot), ou undefined */
 export const visuel = (p: Pick<ProduitComplet, 'images'>) => p.images[0]

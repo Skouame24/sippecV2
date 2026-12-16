@@ -104,7 +104,7 @@
    "systeme": [],
    "description": "Vernis acrylique brillant de protection et décoration."
   },
-  "vernis-marin-concentree": {
+  "vernis-marin-concentre": {
    "images": [
     "/media/catalogue/peinture/24/vernis-marin.webp"
    ],
@@ -268,7 +268,7 @@
    "systeme": [],
    "description": "Le GRAFFIATO est un revêtement épais d’aspect grésé-ribbé, présenté sous forme de pâte onctueuse. Il est constitué de résines acryliques en phase aqueuse."
   },
-  "royal-vinylique-veloutee": {
+  "royal-vinylique-veloute": {
    "images": [
     "/media/catalogue/peinture/21/peinture-veloute.webp"
    ],
@@ -612,7 +612,7 @@
    ],
    "description": "Peinture économique à base de résine glycérophtalique pour travaux courants. TEINTES : Selon nuancier Laqué teinté. Champion Peut également se teinter avec nos colorants universels SIPPEC."
   },
-  "email-laquee-brillant": {
+  "email-laque-brillant": {
    "images": [
     "/media/catalogue/peinture/153/peinture-email.webp"
    ],
@@ -1322,7 +1322,7 @@
    "univers": "peinture",
    "famille": "Chimie et spécialités",
    "resume": "Utilisé dans l'industrie des matières plastiques et le contrôle du pH. L'acide muriatique dissout la chaux et sert essentiellement au nettoyage des surfaces tels : carrelage, WC, sanitaires et autres.",
-   "zones": [],
+   "zones": ["carrelage"],
    "images": [
     "/media/catalogue/peinture/150/acide-muriatique.webp"
    ],

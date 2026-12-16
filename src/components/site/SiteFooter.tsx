@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { univers } from '@/content/catalogue'
+import { univers, famillesDunUnivers } from '@/content/catalogue'
 import { contact } from '@/content/entreprise'
 import { services } from '@/content/site'
-import { solutions, destinations } from '@/content/solutions'
+import { FAMILLES } from '@/content/traductions'
 import { chemin, tr, type Locale } from '@/i18n/config'
 import type { Dict } from '@/i18n/dictionaries'
 import Newsletter from './Newsletter'
@@ -94,13 +94,10 @@ export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
 
         <div className="grid grid-cols-2 gap-x-[var(--gouttiere)] gap-y-12 pt-14 md:grid-cols-3 lg:grid-cols-5">
           {univers.map((u) => {
-            const vus = new Set<string>()
-            const cats = destinations
-              .flatMap((dest) => solutions[u.id][dest.id].map((c) => ({ c, dest: dest.id })))
-              .filter(({ c }) => {
-                const cle = tr(c.nom, lang)
-                return vus.has(cle) ? false : (vus.add(cle), true)
-              })
+            // Les mêmes familles que le catalogue (et dans le même ordre), les plus fournies d'abord
+            const familles = famillesDunUnivers(u.id)
+              .map(([fam, liste]) => ({ fam, n: liste.length }))
+              .sort((a, b) => b.n - a.n)
               .slice(0, 6)
             return (
               <nav key={u.id} aria-label={tr(u.nom, lang)}>
@@ -109,10 +106,10 @@ export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
                   {tr(u.nom, lang)}
                 </p>
                 <ul className="m-0 p-0 list-none grid gap-2.5 pointer-coarse:gap-0 text-[15px]">
-                  {cats.map(({ c, dest }) => (
-                    <li key={c.id}>
-                      <Link href={chemin(lang, `/solutions/${dest}#${u.id}-${c.id}`)} className={lien}>
-                        {tr(c.nom, lang)}
+                  {familles.map(({ fam }) => (
+                    <li key={fam}>
+                      <Link href={chemin(lang, `/produits?metier=${u.id}&famille=${encodeURIComponent(fam)}`)} className={lien}>
+                        {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
                       </Link>
                     </li>
                   ))}

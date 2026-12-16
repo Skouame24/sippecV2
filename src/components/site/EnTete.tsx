@@ -60,7 +60,7 @@ export default function EnTete({
         </div>
       ) : (
         <>
-          <div className="grille items-end mt-[clamp(32px,5vw,80px)]">
+          <div className="grille items-start mt-[clamp(32px,5vw,80px)]">
             <Titre titre={titre} souligne={souligne} className="t-page m-0 lg:col-span-8" />
             {(intro || actions) && (
               <div className="lg:col-span-4 max-lg:mt-6">

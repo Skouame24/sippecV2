@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/config'
 /** Rendements et conditionnements relevés sur les fiches produit SIPPEC (m² par kg et par couche) */
 const PEINTURES = [
   { slug: 'royal-vinylique-mat', nom: { fr: 'Royal Vinylique Mat', en: 'Royal Vinyl Matt' }, min: 6, max: 8, seaux: [30, 15, 5] },
-  { slug: 'royal-vinylique-veloutee', nom: { fr: 'Royal Vinylique Velouté', en: 'Royal Vinyl Velvet' }, min: 7, max: 9, seaux: [25] },
+  { slug: 'royal-vinylique-veloute', nom: { fr: 'Royal Vinylique Velouté', en: 'Royal Vinyl Velvet' }, min: 7, max: 9, seaux: [25] },
   { slug: 'royal-glycero-brillant', nom: { fr: 'Royal Glycéro Brillant', en: 'Royal Alkyd Gloss' }, min: 8, max: 10, seaux: [20, 10, 4, 1] },
   { slug: 'champion-vinylique-interieur', nom: { fr: 'Champion Vinylique Intérieur', en: 'Champion Vinyl Interior' }, min: 4, max: 6, seaux: [30, 15, 5] },
   { slug: 'champion-glycero-brillant', nom: { fr: 'Champion Glycéro Brillant', en: 'Champion Alkyd Gloss' }, min: 6, max: 8, seaux: [20, 10, 4, 1] },

@@ -45,7 +45,7 @@ export const solutions: Record<UniversId, Record<Destination, Categorie[]>> = {
           {
             id: 'glycerophtaliques',
             nom: { fr: 'Peintures glycérophtaliques', en: 'Alkyd paints' },
-            produits: ['royal-glycero-brillant', 'royal-glycero-mat', 'champion-glycero-brillant', 'prince-glycero-brillant', 'email-laquee-brillant'],
+            produits: ['royal-glycero-brillant', 'royal-glycero-mat', 'champion-glycero-brillant', 'prince-glycero-brillant', 'email-laque-brillant'],
           },
         ],
       },
@@ -82,8 +82,8 @@ export const solutions: Record<UniversId, Record<Destination, Categorie[]>> = {
         texte: { fr: 'Peintures et revêtements décoratifs qui tiennent au soleil et à la pluie.', en: 'Paints and decorative coatings that stand up to sun and rain.' },
         image: `${IMG}/peinture/revetement-facade.webp`,
         sous: [
-          { id: 'peintures-facade', nom: { fr: 'Peintures de façade', en: 'Façade paints' }, produits: ['royal-mat-int-ext', 'champion-vinylique-exterieur', 'royal-vinylique-veloutee', 'star-enduit-ciment'] },
-          { id: 'decoratifs', nom: { fr: 'Revêtements décoratifs', en: 'Decorative coatings' }, produits: ['graffiato', 'granipro', 'mamorex', 'aquaflex'] },
+          { id: 'peintures-facade', nom: { fr: 'Peintures de façade', en: 'Façade paints' }, produits: ['royal-mat-int-ext', 'champion-vinylique-exterieur', 'royal-vinylique-veloute', 'star-enduit-ciment'] },
+          { id: 'decoratifs', nom: { fr: 'Revêtements décoratifs', en: 'Decorative coatings' }, produits: ['graffiato', 'granipro', 'marmorex', 'aquaflex'] },
         ],
       },
       {
@@ -110,7 +110,7 @@ export const solutions: Record<UniversId, Record<Destination, Categorie[]>> = {
         image: `${IMG}/peinture/boiserie-exterieur.webp`,
         sous: [
           { id: 'lasures', nom: { fr: 'Lasures', en: 'Wood stains' }, produits: ['vernis-teinte'] },
-          { id: 'vernis', nom: { fr: 'Vernis', en: 'Varnishes' }, produits: ['vernis-a-eau', 'vernis-marin-concentree', 'vernis-pae-clair', 'vernis-pae-rouge'] },
+          { id: 'vernis', nom: { fr: 'Vernis', en: 'Varnishes' }, produits: ['vernis-a-eau', 'vernis-marin-concentre', 'vernis-pae-clair', 'vernis-pae-rouge'] },
         ],
       },
     ],

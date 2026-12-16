@@ -251,6 +251,8 @@
   .specimen .nom-specimen { position: absolute; left: 20px; top: 18px; font: 600 1.7rem/0.95 var(--font-titre); max-width: 9ch; margin: 0; }
   .specimen.fiche > img { top: 53%; width: 54%; height: 60%; }
   .specimen > img.logo-fiche { left: auto; right: 20px; top: 20px; width: auto; height: 30px; max-width: 30%; transform: none; }
+  /* Petit écran : la cote de rendement occupe ce coin, et la marque se lit déjà sur l'emballage */
+  @media (max-width: 639px) { .specimen > img.logo-fiche { display: none; } }
   @media (max-width: 767px) { .specimen .etiq { font-size: 12px; max-width: 12ch; } .specimen .etiq b { font-size: 16px; } .specimen.fiche > img { width: 50%; height: 50%; } }
 
   /* ── Cotes posées sur une scène 3D ───────────────────────────── */

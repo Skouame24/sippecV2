@@ -86,9 +86,12 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
     ctx.fillText(teinte.nom[lang], 60, 1140)
     ctx.font = `400 38px ${texte}`
     ctx.fillStyle = '#45494b'
-    ctx.fillText(`${teinte.code}     HEX ${teinte.hex.toUpperCase()}     RVB ${rgb}`, 60, 1210)
+    ctx.fillText(`${teinte.code} (${lang === 'fr' ? 'démonstration' : 'demo'})     HEX ${teinte.hex.toUpperCase()}     RVB ${rgb}`, 60, 1210)
     ctx.fillText(`${t.produit} : ${PRODUIT[surface][aspect]} (${t[aspect].toLowerCase()})`, 60, 1270)
     ctx.fillText(lang === 'fr' ? 'Référence Pantone : communiquée par SIPPEC' : 'Pantone reference: supplied by SIPPEC', 60, 1330)
+    // Nuancier de démonstration : la mention figure sur la fiche, pas seulement en bas de page
+    ctx.fillStyle = '#a65500'
+    ctx.fillText(lang === 'fr' ? 'Teinte de démonstration : le nuancier SIPPEC reste à intégrer.' : 'Demo colour: the SIPPEC colour chart is still to be added.', 60, 1385)
     ctx.fillStyle = '#1a1c1f'
     ctx.font = `600 40px ${titre}`
     ctx.fillText('SIPPEC   sippec.ci', 60, 1440)
@@ -129,7 +132,9 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
         )}
         <span className={`absolute left-5 top-5 flex items-baseline gap-3 ${fonce ? 'text-platre' : 'text-encre'}`}>
           <span className="t-bloc">{teinte.nom[lang]}</span>
-          <span className="num text-[1rem] opacity-75">{teinte.code}</span>
+          <span className="num text-[1rem] opacity-75">
+            {teinte.code} ({lang === 'fr' ? 'démo' : 'demo'})
+          </span>
         </span>
       </div>
 

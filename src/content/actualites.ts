@@ -26,7 +26,8 @@ export const actualites: Actualite[] = [
       en: 'From 29 July to 1 August 2024, SIPPEC presented its water and sanitation solutions to the African water sector.',
     },
     date: '2024-07-29',
-    image: '/media/eau-potable.jpg',
+    // Visuel officiel des Assises (invitation AAEA avec le logo SIPPEC), élargi en 16:9 sur fond flouté
+    image: '/media/blog/aaea-2024.webp',
     theme: { fr: 'Événement', en: 'Event' },
   },
   {

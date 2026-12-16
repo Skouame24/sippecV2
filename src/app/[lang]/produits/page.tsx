@@ -21,6 +21,7 @@ const L = {
   metier: { fr: 'Métier', en: 'Business line' },
   famille: { fr: 'Famille', en: 'Family' },
   usage: { fr: 'Usage', en: 'Use' },
+  autres: { fr: 'Autres produits', en: 'Other products' },
   tous: { fr: 'Tous', en: 'All' },
   toutes: { fr: 'Toutes', en: 'All' },
   chercher: { fr: 'Chercher un produit', en: 'Search products' },
@@ -86,16 +87,25 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
 
   const metier = univers.find((u) => u.id === f.metier)?.id as UniversId | undefined
   const zone = zones.find((z) => z.id === f.usage)?.id as ZoneId | undefined
+  // « Autres produits » : ceux qui ne relèvent d'aucun usage de chantier (casque, colles d'atelier)
+  const autres = f.usage === 'autres'
+  const usage = autres ? 'autres' : zone
   const q = f.q ? normaliser(f.q.trim()) : ''
 
   const texte = (p: (typeof produits)[number]) =>
     normaliser(`${p.nom} ${p.famille} ${p.resume} ${lang === 'en' ? Object.values(localiser(p, 'en')).filter((x) => typeof x === 'string').join(' ') : ''}`)
-  const correspond = (p: (typeof produits)[number], c: { metier?: UniversId; famille?: string; zone?: ZoneId; q?: string }) =>
-    (!c.metier || p.univers === c.metier) && (!c.famille || p.famille === c.famille) && (!c.zone || p.zones.includes(c.zone)) && (!c.q || texte(p).includes(c.q))
-  const compter = (c: { metier?: UniversId; famille?: string; zone?: ZoneId; q?: string }) => produits.filter((p) => correspond(p, c)).length
+  type Critere = { metier?: UniversId; famille?: string; zone?: ZoneId; autres?: boolean; q?: string }
+  const correspond = (p: (typeof produits)[number], c: Critere) =>
+    (!c.metier || p.univers === c.metier) &&
+    (!c.famille || p.famille === c.famille) &&
+    (!c.zone || p.zones.includes(c.zone)) &&
+    (!c.autres || p.zones.length === 0) &&
+    (!c.q || texte(p).includes(c.q))
+  const compter = (c: Critere) => produits.filter((p) => correspond(p, c)).length
 
-  const liste = produits.filter((p) => correspond(p, { metier, famille: f.famille, zone, q }))
-  const filtre = Boolean(metier || f.famille || zone || q)
+  const liste = produits.filter((p) => correspond(p, { metier, famille: f.famille, zone, autres, q }))
+  const filtre = Boolean(metier || f.famille || zone || autres || q)
+  const nAutres = compter({ metier, famille: f.famille, autres: true, q })
   const titreFiltre = 'font-titre font-semibold text-[1.3rem] leading-none m-0 mb-3'
 
   return (
@@ -122,14 +132,17 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
             <form action={chemin(lang, '/produits')} method="get" role="search" className="champ">
               {metier && <input type="hidden" name="metier" value={metier} />}
               {f.famille && <input type="hidden" name="famille" value={f.famille} />}
-              {zone && <input type="hidden" name="usage" value={zone} />}
+              {usage && <input type="hidden" name="usage" value={usage} />}
               <label htmlFor="q">{L.chercher[lang]}</label>
               <div className="flex items-stretch gap-2">
                 <span className="saisie flex-1 min-w-0">
                   <input id="q" name="q" type="search" defaultValue={f.q} autoComplete="off" />
                 </span>
-                <button type="submit" className="btn btn-plein">
-                  {L.ok[lang]}
+                <button type="submit" className="btn btn-plein px-3.5" aria-label={L.ok[lang]} title={L.ok[lang]}>
+                  <svg viewBox="0 0 20 20" width="20" height="20" className="size-5" aria-hidden="true">
+                    <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
+                    <path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.9" />
+                  </svg>
                 </button>
               </div>
             </form>
@@ -137,15 +150,15 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
             <nav aria-label={L.metier[lang]}>
               <h2 className={titreFiltre}>{L.metier[lang]}</h2>
               <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                <Filtre href={lien(lang, { usage: zone, q: f.q })} actif={!metier} n={compter({ zone, q })}>
+                <Filtre href={lien(lang, { usage, q: f.q })} actif={!metier} n={compter({ zone, autres, q })}>
                   {L.tous[lang]}
                 </Filtre>
                 {univers.map((u) => (
                   <Filtre
                     key={u.id}
-                    href={lien(lang, { metier: u.id, usage: zone, q: f.q })}
+                    href={lien(lang, { metier: u.id, usage, q: f.q })}
                     actif={metier === u.id}
-                    n={compter({ metier: u.id, zone, q })}
+                    n={compter({ metier: u.id, zone, autres, q })}
                     couleur={COULEUR_UNIVERS[u.id]}
                   >
                     {tr(u.nom, lang)}
@@ -158,14 +171,14 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
               <nav aria-label={L.famille[lang]}>
                 <h2 className={titreFiltre}>{L.famille[lang]}</h2>
                 <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                  <Filtre href={lien(lang, { metier, usage: zone, q: f.q })} actif={!f.famille} n={compter({ metier, zone, q })}>
+                  <Filtre href={lien(lang, { metier, usage, q: f.q })} actif={!f.famille} n={compter({ metier, zone, autres, q })}>
                     {L.toutes[lang]}
                   </Filtre>
                   {famillesDunUnivers(metier)
-                    .map(([fam]) => [fam, compter({ metier, famille: fam, zone, q })] as const)
+                    .map(([fam]) => [fam, compter({ metier, famille: fam, zone, autres, q })] as const)
                     .filter(([fam, n]) => n > 0 || f.famille === fam)
                     .map(([fam, n]) => (
-                      <Filtre key={fam} href={lien(lang, { metier, famille: fam, usage: zone, q: f.q })} actif={f.famille === fam} n={n}>
+                      <Filtre key={fam} href={lien(lang, { metier, famille: fam, usage, q: f.q })} actif={f.famille === fam} n={n}>
                         {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
                       </Filtre>
                     ))}
@@ -176,7 +189,7 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
             <nav aria-label={L.usage[lang]}>
               <h2 className={titreFiltre}>{L.usage[lang]}</h2>
               <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                <Filtre href={lien(lang, { metier, famille: f.famille, q: f.q })} actif={!zone} n={compter({ metier, famille: f.famille, q })}>
+                <Filtre href={lien(lang, { metier, famille: f.famille, q: f.q })} actif={!zone && !autres} n={compter({ metier, famille: f.famille, q })}>
                   {L.tous[lang]}
                 </Filtre>
                 {zones
@@ -187,6 +200,11 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
                       {tr(z.nom, lang)}
                     </Filtre>
                   ))}
+                {(nAutres > 0 || autres) && (
+                  <Filtre href={lien(lang, { metier, famille: f.famille, usage: 'autres', q: f.q })} actif={autres} n={nAutres}>
+                    {L.autres[lang]}
+                  </Filtre>
+                )}
               </ul>
             </nav>
           </aside>

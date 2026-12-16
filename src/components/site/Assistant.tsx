@@ -125,6 +125,14 @@ export default function Assistant({ lang }: { lang: Locale }) {
   const [saisie, setSaisie] = useState('')
   const [enCours, setEnCours] = useState(false)
   const [locale, setLocale] = useState(false)
+  // Après le premier écran, le lanceur se replie sur son icône : il ne couvre plus le texte (libellé au survol)
+  const [replie, setReplie] = useState(false)
+  useEffect(() => {
+    const maj = () => setReplie(window.scrollY > 480)
+    maj()
+    addEventListener('scroll', maj, { passive: true })
+    return () => removeEventListener('scroll', maj)
+  }, [])
   const journal = useRef<HTMLDivElement>(null)
   const champ = useRef<HTMLTextAreaElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
@@ -265,7 +273,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
         aria-expanded={ouvert}
         aria-controls="assistant-panneau"
         aria-label={t.ouvrirLong}
-        className={`assistant-lanceur fixed z-40 bottom-4 right-4 sm:bottom-6 sm:right-6 inline-flex items-center gap-2.5 h-[52px] pl-4 pr-4 sm:pr-5 rounded-[4px] bg-encre text-platre shadow-[0_0_0_1.5px_rgba(237,239,236,0.35)] ${ouvert ? 'max-sm:hidden' : ''}`}
+        className={`assistant-lanceur group fixed z-40 bottom-4 right-4 sm:bottom-6 sm:right-6 inline-flex items-center gap-2.5 h-[52px] pl-4 pr-4 ${replie && !ouvert ? '' : 'sm:pr-5'} rounded-[4px] bg-encre text-platre shadow-[0_0_0_1.5px_rgba(237,239,236,0.35)] ${ouvert ? 'max-sm:hidden' : ''}`}
       >
         <span className="relative grid place-items-center size-6" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="size-6">
@@ -280,7 +288,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
           </svg>
           <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-[1px] bg-orange ring-2 ring-encre" />
         </span>
-        <span className="max-sm:sr-only text-[15px] font-semibold">{ouvert ? t.fermer : t.ouvrir}</span>
+        <span className={`max-sm:sr-only text-[15px] font-semibold ${replie && !ouvert ? 'sr-only group-hover:not-sr-only group-focus-visible:not-sr-only' : ''}`}>{ouvert ? t.fermer : t.ouvrir}</span>
       </button>
 
       <section

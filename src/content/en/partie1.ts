@@ -147,7 +147,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
     },
     systeme: ['1 coat of Fixoprim', '2 coats of P77 Int filler', '2 coats of satin paint'],
   },
-  'royal-vinylique-veloutee': {
+  'royal-vinylique-veloute': {
     nom: 'Royal Vinyl Velvet',
     resume: 'Velvet-finish paint made with acrylic copolymers for interior and exterior walls.',
     caracteristiques: [['Coverage', '7 to 9 m²/kg per coat']],
@@ -275,7 +275,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
     resume: 'Smooth gloss finishing enamel made with alkyd resins.',
     caracteristiques: [['Coverage', '8 to 10 m²/kg per coat']],
   },
-  'email-laquee-brillant': {
+  'email-laque-brillant': {
     nom: 'Gloss enamel lacquer',
     resume: 'High-build gloss decorative paint made with alkyd resins.',
     caracteristiques: [['Coverage', '5 to 7 m²/kg per coat']],
@@ -313,7 +313,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
     },
   },
   granipro: { nom: 'Granipro', resume: 'Decorative façade coating from the SIPPEC range.' },
-  mamorex: { nom: 'Marmorex', resume: 'Thick decorative plastic coating made with acrylic copolymers, for façades.' },
+  marmorex: { nom: 'Marmorex', resume: 'Thick decorative plastic coating made with acrylic copolymers, for façades.' },
   aquaflex: {
     nom: 'Aquaflex',
     resume: 'Semi-thick, high-build velvet-finish coating that hides crazing and lets the surface breathe.',

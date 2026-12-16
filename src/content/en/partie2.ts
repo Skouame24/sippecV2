@@ -39,7 +39,7 @@ export const PARTIE2: Record<string, TraductionProduit> = {
       application: 'Pre-treatment: concrete and asphalt surfaces must be dry and clean (free of dust).',
     },
   },
-  'vernis-marin-concentree': {
+  'vernis-marin-concentre': {
     nom: 'Concentrated marine varnish',
     resume: 'High-gloss alkyd resin varnish, highly weather resistant.',
     caracteristiques: [['Coverage', '10 to 12 m²/L per coat']],

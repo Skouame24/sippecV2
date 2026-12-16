@@ -15,6 +15,7 @@ import { COULEUR_UNIVERS } from '@/components/da/couleurs'
 import ListeProduits from '@/components/site/ListeProduits'
 import Section from '@/components/site/Section'
 import Fil from '@/components/site/Fil'
+import DevisCollant from '@/components/site/DevisCollant'
 
 const L = {
   produits: { fr: 'Produits', en: 'Products' },
@@ -178,7 +179,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
               </p>
             )}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href={chemin(lang, `/devis?produit=${p.slug}`)} className="btn">
+              <Link id="devis-fiche" href={chemin(lang, `/devis?produit=${p.slug}`)} className="btn">
                 {L.devis[lang]}
               </Link>
               {p.fiche.disponible ? (
@@ -415,6 +416,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
           </div>
         </section>
       )}
+      <DevisCollant href={chemin(lang, `/devis?produit=${p.slug}`)} texte={L.devis[lang]} cible="devis-fiche" />
     </>
   )
 }

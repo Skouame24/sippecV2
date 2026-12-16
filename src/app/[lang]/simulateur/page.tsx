@@ -13,8 +13,8 @@ import BandeDevis from '@/components/site/BandeDevis'
 const L = {
   titre: { fr: 'Simulateur de couleurs', en: 'Colour simulator' },
   intro: {
-    fr: 'Choisissez une teinte et une finition, voyez-la sur un mur intérieur ou une façade, puis téléchargez sa fiche avec la référence à donner à votre revendeur.',
-    en: 'Pick a colour and a finish, see it on an interior wall or a façade, then download its card with the reference to give your dealer.',
+    fr: 'Choisissez une teinte et une finition, voyez-la sur un mur intérieur ou une façade, puis téléchargez sa fiche. Les teintes affichées sont des exemples, en attendant le nuancier SIPPEC.',
+    en: 'Pick a colour and a finish, see it on an interior wall or a façade, then download its card. The colours shown are examples until the SIPPEC colour chart is added.',
   },
   ecran: {
     fr: 'Un écran ne restitue jamais exactement une peinture. Avant un grand chantier, demandez un échantillon : la teinte se juge sur le mur, à la lumière du jour.',
