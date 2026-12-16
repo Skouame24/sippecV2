@@ -4,7 +4,7 @@ import { useActionState } from 'react'
 import { connexion, type EtatConnexion } from './actions'
 import { classeChamp } from '@/components/site/Formulaire'
 
-export default function Connexion({ demo }: { demo: boolean }) {
+export default function Connexion() {
   const [etat, envoyer, enCours] = useActionState<EtatConnexion, FormData>(connexion, {})
   return (
     <form action={envoyer} className="grid gap-4">
@@ -20,7 +20,6 @@ export default function Connexion({ demo }: { demo: boolean }) {
       <button type="submit" className="btn btn-plein justify-self-start" disabled={enCours}>
         {enCours ? 'Vérification…' : 'Entrer'}
       </button>
-      {demo && <p className="m-0 text-[0.8125rem] text-gris">Mode démonstration : le code se règle avec la variable ESPACE_SIPPEC_CODE avant la mise en ligne.</p>}
     </form>
   )
 }

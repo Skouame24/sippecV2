@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin } from '@/i18n/config'
-import { estConnecte, modeDemo } from '@/lib/espace'
+import { estConnecte } from '@/lib/espace'
 import {
   lireRegistre,
   clients,
@@ -63,7 +63,7 @@ export default async function EspaceSippec({ params, searchParams }: PageProps<'
           <h1 className="t-section m-0">Espace SIPPEC</h1>
           <p className="mt-4 mb-8 text-gris">Suivi des demandes reçues par le site : devis, réclamations, contacts, candidatures et inscriptions.</p>
           <div className="cadre p-6 sm:p-8">
-            <Connexion demo={modeDemo()} />
+            <Connexion />
           </div>
         </div>
       </section>

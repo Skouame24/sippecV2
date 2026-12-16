@@ -40,6 +40,8 @@ export type Tableau = {
   colonnes: string[]
   lignes: string[][]
   note?: string
+  /** Cases « ligne|colonne » dont la valeur doit être confirmée par SIPPEC : affichées « à confirmer », jamais proposées au configurateur */
+  aConfirmer?: string[]
 }
 
 export type Produit = {
@@ -156,6 +158,8 @@ const P: Produit[] = [
         ['400', '9,8', '12,3', '15,3', '19,1', '23,7', '29,4', '–'],
       ],
       note: 'Jusqu’à 125 mm : assemblage à coller. De 140 à 400 mm : à joint ou à coller.',
+      // Ø225 PN25 : la fiche donne 18,2 mm, comme le Ø200 (la norme ISO 1452-2 indique 20,5 mm). Question posée à SIPPEC.
+      aConfirmer: ['225|PN25'],
     },
   },
   {

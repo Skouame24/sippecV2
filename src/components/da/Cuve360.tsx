@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useScene } from './useScene'
+import Repli from './Repli'
 
 /** Signature 2 : la cuve Roto Cuve ou Roto Pro, à faire tourner du doigt, à la souris, aux boutons ou aux flèches du clavier. */
 export default function Cuve360({
@@ -40,6 +41,7 @@ export default function Cuve360({
         </div>
       </div>
       <div ref={zone} className="scene-cuve lg:col-span-8 max-lg:mt-6 max-lg:-mx-[var(--marge)]">
+        <Repli nom="cuve" />
         <canvas role="img" aria-label={textes.label} />
         <div className="cuve-commandes">
           <button type="button" className="cuve-tourner" aria-label={textes.gauche} onClick={() => tourner(1)} onKeyDown={clavier}>

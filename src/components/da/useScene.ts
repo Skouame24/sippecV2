@@ -3,6 +3,20 @@
 import { useEffect, useRef } from 'react'
 
 type Module = typeof import('./scenes')
+
+let webgl: boolean | undefined
+/** Teste une fois par page si le navigateur sait créer un contexte WebGL, puis libère ce contexte. */
+function webglDisponible() {
+  if (webgl !== undefined) return webgl
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl')
+    webgl = !!gl
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  } catch {
+    webgl = false
+  }
+  return webgl
+}
 type Detruisible = { detruire: () => void } | (() => void)
 
 /**
@@ -18,8 +32,21 @@ export function useScene<T extends Detruisible>(monter: (zone: HTMLDivElement, m
   })
   useEffect(() => {
     let annule = false
-    // État lu par le CSS : « charge » masque la toile, « pret » fait apparaître la scène en fondu
-    if (zone.current) zone.current.dataset.scene = 'charge'
+    const el = zone.current
+    if (!el) return
+    // État lu par le CSS : « charge » et « echec » gardent l'image de repli, « pret » fait apparaître la scène en fondu
+    const echec = () => {
+      if (zone.current) zone.current.dataset.scene = 'echec'
+    }
+    // Sans WebGL (poste verrouillé, vieux téléphone), on garde l'image de repli et on ne charge pas three.js
+    if (!webglDisponible()) {
+      echec()
+      return
+    }
+    el.dataset.scene = 'charge'
+    // Contexte WebGL perdu en cours de route (pilote, mémoire) : l'image de repli revient
+    const toile = el.querySelector('canvas')
+    toile?.addEventListener('webglcontextlost', echec)
     import('./scenes')
       .then((m) => {
         if (annule || !zone.current) return
@@ -27,17 +54,18 @@ export function useScene<T extends Detruisible>(monter: (zone: HTMLDivElement, m
         // La première image est dessinée à l'image suivante
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
-            if (!annule && zone.current) zone.current.dataset.scene = 'pret'
+            if (!annule && zone.current?.dataset.scene === 'charge') zone.current.dataset.scene = 'pret'
           }),
         )
       })
       .catch((err) => {
         console.error('Scène 3D indisponible', err)
-        // Sans 3D, le contenu HTML de la zone reste et le chargement s'efface
-        if (zone.current) zone.current.dataset.scene = 'echec'
+        // Sans 3D, le contenu HTML de la zone et l'image de repli restent
+        echec()
       })
     return () => {
       annule = true
+      toile?.removeEventListener('webglcontextlost', echec)
       const i = instance.current
       instance.current = null
       if (typeof i === 'function') i()

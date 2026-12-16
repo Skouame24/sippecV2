@@ -16,7 +16,7 @@ export function IconeReseau({ nom, className = 'size-4' }: { nom: string; classN
   const i = ICONES[nom]
   if (!i) return null
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+    <svg viewBox="0 0 24 24" width="16" height="16" className={className} aria-hidden="true" fill="currentColor">
       <path d={i.d} />
     </svg>
   )
@@ -28,7 +28,7 @@ export default function Reseaux({ textes }: { textes: { facebook: string; youtub
     <div className="grid gap-[var(--gouttiere)] sm:grid-cols-2">
       {contact.reseaux.map((r) => (
         <a key={r.nom} className={`reseau ${ICONES[r.nom]?.cls ?? ''}`} href={r.url} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
             <path d={ICONES[r.nom]?.d} />
           </svg>
           <span>

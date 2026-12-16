@@ -32,7 +32,8 @@ function boucle(t) {
   precedent = t
   for (const v of vues) {
     if (!v.visible) continue
-    try { v.frame(t / 1000, dt) } catch (err) { console.error(err); v.visible = false }
+    // Une image qui échoue arrête la scène et rend la main à l'image de repli
+    try { v.frame(t / 1000, dt) } catch (err) { console.error(err); v.visible = false; if (v.zone) v.zone.dataset.scene = 'echec' }
   }
 }
 function inscrire(vue) {
@@ -44,10 +45,11 @@ function desinscrire(vue) {
   if (!vues.size && raf) { cancelAnimationFrame(raf); raf = 0 }
 }
 function observer(vue, el, cadrer) {
+  vue.zone = el
   const ro = new ResizeObserver(() => cadrer())
   ro.observe(el)
   const io = new IntersectionObserver(([en]) => {
-    vue.visible = en.isIntersecting
+    vue.visible = en.isIntersecting && el.dataset.scene !== 'echec'
     if (en.isIntersecting) vue.entree?.()
   }, { rootMargin: '120px 0px' })
   io.observe(el)

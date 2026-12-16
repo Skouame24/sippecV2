@@ -28,6 +28,7 @@ const TEXTES = {
       'Livrez-vous au Burkina Faso ?',
     ],
     mention: 'Réponses générées à partir du catalogue SIPPEC. La fiche technique fait foi.',
+    mentionLocale: 'Réponses tirées d’une recherche dans le catalogue SIPPEC. La fiche technique fait foi.',
     erreur: 'L’assistant ne répond pas pour le moment. Appelez le service commercial au +225 27 23 50 64 58.',
     ecrit: 'L’assistant écrit',
   },
@@ -50,6 +51,7 @@ const TEXTES = {
       'Do you deliver to Burkina Faso?',
     ],
     mention: 'Answers generated from the SIPPEC catalogue. The data sheet is the reference.',
+    mentionLocale: 'Answers come from a search of the SIPPEC catalogue. The data sheet is the reference.',
     erreur: 'The assistant is not answering right now. Call the sales team on +225 27 23 50 64 58.',
     ecrit: 'The assistant is typing',
   },
@@ -122,6 +124,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
   const [messages, setMessages] = useState<Message[]>([])
   const [saisie, setSaisie] = useState('')
   const [enCours, setEnCours] = useState(false)
+  const [locale, setLocale] = useState(false)
   const journal = useRef<HTMLDivElement>(null)
   const champ = useRef<HTMLTextAreaElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
@@ -173,6 +176,8 @@ export default function Assistant({ lang }: { lang: Locale }) {
           signal: controle.signal,
         })
         if (!r.body) throw new Error('vide')
+        // Sans modèle de langue (pas de clé API), la mention le dit
+        setLocale(r.headers.get('x-assistant') === 'local')
         if (!r.ok && r.status !== 429) throw new Error(String(r.status))
         const lecteur = r.body.getReader()
         const decodeur = new TextDecoder()
@@ -394,7 +399,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
               </button>
             )}
           </div>
-          <p className="m-0 mt-2 px-1 text-[12.5px] leading-snug second">{t.mention}</p>
+          <p className="m-0 mt-2 px-1 text-[12.5px] leading-snug second">{locale ? t.mentionLocale : t.mention}</p>
         </form>
       </section>
     </>

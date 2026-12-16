@@ -30,6 +30,8 @@ const L = {
     en: 'Reference example. Every pipe also carries its production date and time.',
   },
   source: { fr: 'Source : fiche technique SIPPEC', en: 'Source: SIPPEC data sheet' },
+  aConfirmer: { fr: 'à confirmer', en: 'to be confirmed' },
+  noteConfirmer: { fr: '« À confirmer » : valeur en cours de vérification avec SIPPEC.', en: '“To be confirmed”: value being checked with SIPPEC.' },
   memeFamille: { fr: 'Dans la même famille', en: 'In the same family' },
   pdfFr: { fr: '', en: 'The PDF data sheet is in French.' },
   ouUtiliser: { fr: 'Où l’utiliser', en: 'Where to use it' },
@@ -110,6 +112,9 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
   const u = univers.find((x) => x.id === p.univers)!
   const voisins = produits.filter((x) => x.famille === p.famille && x.univers === p.univers && x.slug !== p.slug)
   const l = localiser(p, lang)
+  // Cases du tableau à confirmer par SIPPEC (« ligne|colonne »)
+  const aConfirmer = new Set(l.tableau?.aConfirmer)
+  const colonnes = l.tableau?.colonnes ?? []
   const cotes = cotesDe(p, lang, l.caracteristiques)
   const dims = dimensions(p.marquage)
   const teinte = TEINTES[p.slug]
@@ -223,6 +228,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
             <TubeMarque
               className="h-[clamp(300px,38vw,560px)] max-lg:-mx-[var(--marge)]"
               cadrage="centre"
+              repli={p.slug === 'pvc-u-pression' ? 'tube-fiche' : undefined}
               label={`${L.tubeLabel[lang]} : ${p.marquage}`}
               texte={p.marquage}
               couleur={teinte?.couleur}
@@ -384,7 +390,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
                         </th>
                       ) : (
                         <td key={i} className={`py-2.5 px-3 text-right tabular-nums border-b border-trait ${c === '–' ? 'text-beton' : ''}`}>
-                          {c}
+                          {aConfirmer.has(`${ligne[0]}|${colonnes[i]}`) ? <span className="text-[13.5px] second whitespace-nowrap">{L.aConfirmer[lang]}</span> : c}
                         </td>
                       ),
                     )}
@@ -395,6 +401,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
           </div>
           <p className="mt-3 mb-0 text-[14px] second">
             {l.tableau.note ? `${l.tableau.note} ` : ''}
+            {aConfirmer.size ? `${L.noteConfirmer[lang]} ` : ''}
             {L.source[lang]}.
           </p>
         </section>

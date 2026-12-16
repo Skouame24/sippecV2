@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { useScene } from './useScene'
+import Repli from './Repli'
 
 export type CotesTube = {
   diametre: string
@@ -21,6 +22,8 @@ export default function TubeMarque({
   encre,
   cadrage = 'hero',
   rejouer,
+  repli,
+  repliPrioritaire = false,
   className = '',
 }: {
   texte?: string
@@ -30,6 +33,9 @@ export default function TubeMarque({
   encre?: string
   cadrage?: 'hero' | 'centre'
   rejouer?: string
+  /** Nom de l'image fixe affichée sans 3D (public/media/repli) */
+  repli?: string
+  repliPrioritaire?: boolean
   className?: string
 }) {
   const { zone, instance } = useScene((el, m) => m.monterOuverture(el, { texte, couleur, encre, cadrage }))
@@ -40,6 +46,7 @@ export default function TubeMarque({
 
   return (
     <div ref={zone} className={`scene-tube ${className}`} role="img" aria-label={label}>
+      {repli && <Repli nom={repli} prioritaire={repliPrioritaire} />}
       <canvas aria-hidden="true" />
       <div className="calque" aria-hidden="true">
         <svg>

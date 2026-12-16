@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useScene } from './useScene'
+import Repli from './Repli'
 import { usePause, useMouvementReduit, useVisible } from '@/components/site/pause'
 
 export type Couche = { nom: string; texte: string; href?: string }
@@ -57,6 +58,7 @@ export default function MurEclate({
   return (
     <div className="grille items-start">
       <div ref={zone} className="scene-mur lg:col-span-7 max-lg:-mx-[var(--marge)]" role="img" aria-label={textes.label}>
+        <Repli nom="mur" />
         <canvas aria-hidden="true" />
         <div data-reperes="" className="absolute inset-0 pointer-events-none" />
       </div>

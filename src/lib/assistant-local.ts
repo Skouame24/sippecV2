@@ -74,10 +74,10 @@ const index = produits.map((p) => {
   }
 })
 
-function chercher(question: string) {
-  const mots = vers(question)
+function chercher(question: string, exclus: Set<string> = new Set()) {
+  const mots = vers(question).filter((m) => !exclus.has(m) && !/^\d+$/.test(m))
   if (!mots.length) return []
-  return index
+  const notes = index
     .map(({ p, nom, famille, corps }) => {
       let score = 0
       for (const m of mots) {
@@ -90,8 +90,59 @@ function chercher(question: string) {
     })
     .filter((r) => r.score >= 2)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
+  // Seules les fiches proches de la meilleure : pas de liste « au cas où »
+  const seuil = Math.max(2, (notes[0]?.score ?? 0) * 0.6)
+  return notes
+    .filter((r) => r.score >= seuil)
+    .slice(0, 3)
     .map((r) => r.p)
+}
+
+/* Épaisseur d'un tube PVC-U pression lue dans le tableau de la fiche : « tube 225 PN25 », « Ø110 en PN 16 » */
+const pression = produits.find((p) => p.slug === 'pvc-u-pression')
+const MOTS_TUBE = new Set(['tube', 'tubes', 'tuyau', 'tuyaux', 'pvc', 'pression', 'epaisseur', 'paroi', 'thickness', 'wall', 'pipe', 'pipes', 'diametre', 'diameter', 'mm', 'bar', 'bars'])
+
+function epaisseur(q: string, lang: Locale): string | null {
+  const t = pression?.tableau
+  if (!t) return null
+  const m = q.match(/\bpn\s*(\d+)(\s5\b)?/)
+  const pn = m ? `PN${m[1]}${m[2] ? ',5' : ''}` : null
+  const demande = pn || /\b(epaisseur|paroi|thickness|wall)\b/.test(q)
+  if (!demande) return null
+  const nombres: string[] = q.replace(/\bpn\s*\d+(\s5\b)?/g, ' ').match(/\b\d{2,3}\b/g) ?? []
+  const ligne = t.lignes.find((l) => nombres.includes(l[0]))
+  if (!ligne) return null
+  const fiche = `/${lang}/produits/pvc-u-pression`
+  const pns = t.colonnes.slice(1)
+  const fr = lang === 'fr'
+  const valeur = (k: number) => (t.aConfirmer?.includes(`${ligne[0]}|${pns[k]}`) ? null : ligne[k + 1])
+  const k = pn ? pns.indexOf(pn) : -1
+  if (pn && k >= 0) {
+    const v = valeur(k)
+    if (v === null)
+      return fr
+        ? `Tube PVC-U pression Ø${ligne[0]} en ${pn} : l’épaisseur est en cours de vérification avec SIPPEC. Le service commercial vous la confirme au ${commercial}, ou dans une [demande de devis](/fr/devis?produit=pvc-u-pression).`
+        : `PVC-U pressure pipe Ø${ligne[0]} ${pn}: the wall thickness is being checked with SIPPEC. The sales team will confirm it on ${commercial}, or in a [quote request](/en/devis?produit=pvc-u-pression).`
+    if (v === '–')
+      return fr
+        ? `Le tube PVC-U pression Ø${ligne[0]} n’est pas fabriqué en ${pn}. Les pressions disponibles sont sur la [fiche technique](${fiche}).`
+        : `The PVC-U pressure pipe Ø${ligne[0]} is not made in ${pn}. Available pressures are on the [data sheet](${fiche}).`
+    return fr
+      ? `Tube PVC-U pression Ø${ligne[0]} en ${pn} : paroi de ${v} mm, d’après la [fiche technique](${fiche}).`
+      : `PVC-U pressure pipe Ø${ligne[0]} ${pn}: ${v.replace(',', '.')} mm wall, from the [data sheet](${fiche}).`
+  }
+  // Diamètre sans pression : toutes les épaisseurs de la ligne
+  const liste = pns
+    .map((p, j) => {
+      const v = valeur(j)
+      if (v === '–') return null
+      return `${p} ${v === null ? (fr ? 'à confirmer' : 'to be confirmed') : `${fr ? v : v.replace(',', '.')} mm`}`
+    })
+    .filter(Boolean)
+    .join(', ')
+  return fr
+    ? `Tube PVC-U pression Ø${ligne[0]}, épaisseur de paroi selon la pression : ${liste}. Détail sur la [fiche technique](${fiche}).`
+    : `PVC-U pressure pipe Ø${ligne[0]}, wall thickness by pressure: ${liste}. Details on the [data sheet](${fiche}).`
 }
 
 const commercial = servicesContact.find((s) => s.id === 'commercial')?.tel ?? contact.commercial
@@ -105,12 +156,12 @@ const TEXTES = {
     reclamation: `Gardez un échantillon du produit, relevez son numéro de lot (BN) et remplissez le formulaire de réclamation avec vos photos : [Garanties et réclamations](/fr/garanties#reclamation). Le service qualité répond sous 72 heures ouvrées.`,
     emploi: `Les offres en cours et la candidature spontanée sont sur la page [Carrières](/fr/carrieres).`,
     academie: `La SIPPEC Académie forme gratuitement peintres et plombiers, en Côte d’Ivoire et au Burkina Faso : [SIPPEC Académie](/fr/academie).`,
-    fiches: `Toutes les fiches techniques et les certificats sont téléchargeables en PDF, sans inscription : [Fiches et certificats](/fr/documents).`,
+    fiches: `Les fiches techniques disponibles se téléchargent en PDF, sans inscription ; les certificats s’obtiennent sur demande : [Fiches et certificats](/fr/documents).`,
     couleur: `Essayez les teintes sur un mur ou une façade et téléchargez la fiche couleur avec le [simulateur de couleurs](/fr/simulateur). La référence Pantone exacte est communiquée par le service commercial.`,
     quantite: `La [calculette peinture](/fr/calculette) donne les quantités de fixateur, d’enduit et de peinture à partir des dimensions de vos murs.`,
     trouve: 'Voici ce que je trouve dans le catalogue SIPPEC :',
     suite: 'Chaque page produit donne la fiche technique. Pour les quantités et un prix, [demandez un devis](/fr/devis).',
-    rien: `Je n’ai pas trouvé de produit correspondant. Essayez avec un usage (« eau potable », « façade », « carrelage ») ou un nom de produit (« Royal », « PEHD », « Starcol »). Vous pouvez aussi [choisir votre produit en quatre questions](/fr/trouver) ou appeler le service commercial au ${commercial}.`,
+    rien: `Je n’ai pas trouvé de produit correspondant. Essayez avec un usage (« eau potable », « façade », « carrelage ») ou un nom de produit (« Royal », « PEHD », « Starcol »). Vous pouvez aussi [choisir votre produit en quelques questions](/fr/trouver) ou appeler le service commercial au ${commercial}.`,
     bonjour: 'Bonjour. Je réponds aux questions sur les produits SIPPEC : usages, caractéristiques, fiches techniques, mise en œuvre. Que préparez-vous ?',
   },
   en: {
@@ -121,12 +172,12 @@ const TEXTES = {
     reclamation: `Keep a sample of the product, note its batch number (BN) and fill in the claim form with your photos: [Guarantees and claims](/en/garanties#reclamation). The quality team answers within 72 working hours.`,
     emploi: `Current openings and unsolicited applications are on the [Careers](/en/carrieres) page.`,
     academie: `The SIPPEC Academy trains painters and plumbers for free, in Côte d’Ivoire and Burkina Faso: [SIPPEC Academy](/en/academie).`,
-    fiches: `Every data sheet and certificate can be downloaded as a PDF, no sign-up: [Data sheets and certificates](/en/documents).`,
+    fiches: `Available data sheets download as PDFs, no sign-up; certificates are sent on request: [Data sheets and certificates](/en/documents).`,
     couleur: `Try colours on a wall or a façade and download the colour card with the [colour simulator](/en/simulateur). The exact Pantone reference comes from the sales team.`,
     quantite: `The [paint calculator](/en/calculette) gives the quantities of primer, filler and paint from your wall dimensions.`,
     trouve: 'Here is what I found in the SIPPEC catalogue:',
     suite: 'Each product page has the data sheet. For quantities and a price, [request a quote](/en/devis).',
-    rien: `I could not find a matching product. Try a use (“drinking water”, “façade”, “tiling”) or a product name (“Royal”, “HDPE”, “Starcol”). You can also [find your product in four questions](/en/trouver) or call the sales team on ${commercial}.`,
+    rien: `I could not find a matching product. Try a use (“drinking water”, “façade”, “tiling”) or a product name (“Royal”, “HDPE”, “Starcol”). You can also [find your product in a few questions](/en/trouver) or call the sales team on ${commercial}.`,
     bonjour: 'Hello. I answer questions about SIPPEC products: uses, specifications, data sheets, application. What are you working on?',
   },
 }
@@ -152,8 +203,13 @@ export function reponseLocale(question: string, lang: Locale): string {
   if (!q.trim() || salutation) return t.bonjour
 
   const intentions = INTENTIONS.filter(([, re]) => re.test(q)).map(([k]) => k)
-  const trouves = chercher(question)
   const parties: string[] = []
+  // Le prix d'abord s'il est demandé : jamais de chiffre, le devis
+  if (intentions.includes('prix')) parties.push(t.prix)
+  const cote = epaisseur(q, lang)
+  if (cote) parties.push(cote)
+  // Une épaisseur trouvée : les mots du tube ne servent plus à chercher des fiches
+  const trouves = chercher(question, cote ? MOTS_TUBE : undefined)
 
   if (trouves.length && !intentions.includes('emploi')) {
     parties.push(t.trouve)
@@ -167,10 +223,10 @@ export function reponseLocale(question: string, lang: Locale): string {
         .join('\n'),
     )
   }
-  // Le prix d'abord s'il est demandé, puis au plus une autre réponse fixe
-  const fixes = intentions.includes('prix') ? ['prix' as const] : intentions.slice(0, trouves.length ? 1 : 2)
+  // Au plus une autre réponse fixe (deux sans fiche trouvée)
+  const fixes = intentions.includes('prix') || cote ? [] : intentions.slice(0, trouves.length ? 1 : 2)
   for (const k of fixes) parties.push(t[k])
-  if (trouves.length && !fixes.length) parties.push(t.suite)
+  if (trouves.length && !fixes.length && !intentions.includes('prix')) parties.push(t.suite)
   if (!parties.length) parties.push(t.rien)
   return parties.join('\n\n')
 }

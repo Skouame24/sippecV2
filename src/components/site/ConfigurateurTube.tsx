@@ -17,6 +17,8 @@ const L = {
   marquage: { fr: 'Marquage imprimé sur ce tube', en: 'Marking printed on this pipe' },
   devis: { fr: 'Demander un devis pour ce tube', en: 'Request a quote for this pipe' },
   indispo: { fr: 'non fabriqué dans ce diamètre', en: 'not made in this diameter' },
+  aConfirmer: { fr: 'épaisseur à confirmer par SIPPEC', en: 'wall thickness to be confirmed by SIPPEC' },
+  noteConfirmer: { fr: 'en Ø', en: 'in Ø' },
   label: { fr: 'Tube PVC-U pression en 3D, marqué selon le choix', en: '3D PVC-U pressure pipe, marked as selected' },
   ext: { fr: 'diamètre extérieur', en: 'outside diameter' },
   paroiEn: { fr: 'paroi en', en: 'wall in' },
@@ -36,7 +38,9 @@ export default function ConfigurateurTube({ tableau, lang, lienDevis }: { tablea
   const lignes = tableau.lignes
   const [iD, setID] = useState(Math.max(0, lignes.findIndex((l) => l[0] === '110')))
   const ligne = lignes[iD]
-  const dispo = pns.map((_, j) => ligne[j + 1] !== '–')
+  // Une case « à confirmer » n'est pas proposée : ni épaisseur, ni marquage, ni devis sur une valeur douteuse
+  const douteux = pns.map((p) => !!tableau.aConfirmer?.includes(`${ligne[0]}|${p}`))
+  const dispo = pns.map((_, j) => ligne[j + 1] !== '–' && !douteux[j])
   const [iPN, setIPN] = useState(Math.max(0, pns.indexOf('PN16')))
   const j = dispo[iPN] ? iPN : dispo.lastIndexOf(true)
 
@@ -68,14 +72,19 @@ export default function ConfigurateurTube({ tableau, lang, lienDevis }: { tablea
           <legend className="t-titre mb-3">{L.pression[lang]}</legend>
           <div className="flex flex-wrap gap-1.5">
             {pns.map((p, k) => (
-              <label key={p} className={dispo[k] ? 'cursor-pointer' : 'cursor-not-allowed'} title={dispo[k] ? undefined : L.indispo[lang]}>
+              <label key={p} className={dispo[k] ? 'cursor-pointer' : 'cursor-not-allowed'} title={dispo[k] ? undefined : douteux[k] ? L.aConfirmer[lang] : L.indispo[lang]}>
                 <input type="radio" name="pn" className="peer sr-only" checked={k === j} disabled={!dispo[k]} onChange={() => setIPN(k)} />
-                <span className="pastille peer-checked:bg-encre peer-checked:text-platre peer-checked:shadow-none peer-disabled:text-anthracite/45 peer-disabled:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-encre peer-focus-visible:outline-offset-2">
+                <span data-douteux={douteux[k] || undefined} className="pastille peer-checked:bg-encre peer-checked:text-platre peer-checked:shadow-none peer-disabled:text-anthracite/45 data-[douteux]:peer-disabled:no-underline peer-disabled:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-encre peer-focus-visible:outline-offset-2">
                   {p}
                 </span>
               </label>
             ))}
           </div>
+          {douteux.some(Boolean) && (
+            <p className="m-0 mt-2.5 text-[13.5px] second">
+              {pns.filter((_, k) => douteux[k]).join(', ')} {L.noteConfirmer[lang]}{ligne[0]} : {L.aConfirmer[lang]}.
+            </p>
+          )}
         </fieldset>
 
         <dl className="mt-9 grid grid-cols-3 m-0 border-y border-trait divide-x divide-trait" aria-live="polite">
@@ -104,6 +113,7 @@ export default function ConfigurateurTube({ tableau, lang, lienDevis }: { tablea
       <TubeMarque
         className="lg:col-span-7 lg:row-start-1 h-[clamp(300px,36vw,540px)] max-lg:-mx-[var(--marge)] max-lg:order-first"
         cadrage="centre"
+        repli="tube-configurateur"
         label={`${L.label[lang]} : Ø ${ligne[0]} mm, ${e} mm, ${pn}`}
         texte={marquage}
         cotes={{

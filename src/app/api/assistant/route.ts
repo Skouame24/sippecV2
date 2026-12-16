@@ -103,7 +103,8 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  if (Date.now() < horsLigneJusqua) return texte(reponseLocale(question, lang))
+  // En ligne sans clé API (Vercel) : directement la recherche dans le catalogue, signalée comme telle à l'interface
+  if (Date.now() < horsLigneJusqua || (process.env.VERCEL && !process.env.ANTHROPIC_API_KEY)) return texte(reponseLocale(question, lang))
 
   client ??= new Anthropic({ maxRetries: 1, timeout: 45_000 })
 

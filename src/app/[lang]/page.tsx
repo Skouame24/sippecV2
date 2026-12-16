@@ -246,6 +246,8 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
         <div className="relative">
           <TubeMarque
             className="h-[clamp(320px,40vw,600px)]"
+            repli="tube-accueil"
+            repliPrioritaire
             label={t('tubeLabel')}
             rejouer={t('rejouer')}
             cotes={{

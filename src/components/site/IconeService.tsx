@@ -101,7 +101,7 @@ export default function IconeService({ id, className = 'size-6' }: { id: string;
       c = <circle cx="12" cy="12" r="8" {...p} />
   }
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" className={className} aria-hidden="true">
       {c}
     </svg>
   )

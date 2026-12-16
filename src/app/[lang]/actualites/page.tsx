@@ -43,9 +43,12 @@ export default async function PageActualites({ params }: PageProps<'/[lang]/actu
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         actions={
-          <a href={whatsapp.chaine} target="_blank" rel="noopener noreferrer" className="btn btn-plein">
-            {L.suivre[lang]}
-          </a>
+          // Lien de la chaîne WhatsApp à fournir par SIPPEC : pas de bouton vers une adresse générique
+          whatsapp.aConfirmer ? undefined : (
+            <a href={whatsapp.chaine} target="_blank" rel="noopener noreferrer" className="btn btn-plein">
+              {L.suivre[lang]}
+            </a>
+          )
         }
       />
 
