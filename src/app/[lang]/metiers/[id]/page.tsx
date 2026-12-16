@@ -50,6 +50,7 @@ const OUTILS: Record<UniversId, string[]> = {
 const L = {
   voirGamme: { fr: 'Voir la gamme', en: 'See the range' },
   produits: { fr: 'produits', en: 'products' },
+  produit: { fr: 'produit', en: 'product' },
   fiches: { fr: 'fiches techniques en PDF, sans inscription', en: 'data sheets in PDF, no sign-up' },
   nouveau: { fr: 'Nouveau en 2026', en: 'New in 2026' },
   nouveauTexte: {
@@ -64,14 +65,9 @@ const L = {
   },
   cuveTitre: { fr: 'La cuve en 360°', en: 'The tank in 360°' },
   cuveTexte: {
-    fr: 'Faites-la tourner au doigt ou à la souris. Un seul modèle 3D, deux finitions : Roto Cuve bleue, Roto Pro noire, toutes deux en polyéthylène stabilisé contre les UV.',
-    en: 'Turn it with a finger or the mouse. One 3D model, two finishes: blue Roto Cuve, black Roto Pro, both in UV-stabilised polyethylene.',
+    fr: 'Faites-la tourner au doigt, à la souris ou aux flèches. La Roto Cuve, réservoir d’eau vertical en polyéthylène stabilisé contre les UV.',
+    en: 'Turn it with a finger, the mouse or the arrow keys. The Roto Cuve, a vertical water tank in UV-stabilised polyethylene.',
   },
-  cuveAttente: {
-    fr: 'Capacités et cotes : en attente de la fiche technique Roto.',
-    en: 'Capacities and dimensions: awaiting the Roto data sheet.',
-  },
-  cuveChoix: { fr: 'Choisir le modèle', en: 'Choose the model' },
   cuveIndice: { fr: 'Glissez pour faire tourner', en: 'Drag to turn' },
   cuveGauche: { fr: 'Tourner la cuve vers la gauche', en: 'Turn the tank to the left' },
   cuveDroite: { fr: 'Tourner la cuve vers la droite', en: 'Turn the tank to the right' },
@@ -99,8 +95,8 @@ const L = {
   },
   gamme: { fr: 'La gamme complète', en: 'The full range' },
   gammeIntro: {
-    fr: 'Famille par famille, chaque produit avec sa fiche. Le PDF se télécharge sans inscription.',
-    en: 'Family by family, each product with its data sheet. PDFs download without sign-up.',
+    fr: 'Famille par famille, chaque produit avec sa page. Les fiches PDF disponibles se téléchargent sans inscription.',
+    en: 'Family by family, each product with its page. Available PDF data sheets download without sign-up.',
   },
   catalogue: { fr: 'Dans le catalogue', en: 'In the catalogue' },
   solutions: { fr: 'Par ouvrage', en: 'By application' },
@@ -156,7 +152,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
         <div className="mt-9 flex flex-wrap gap-3">
           <a href="#gamme" className="btn btn-plein">
             <span>
-              {L.voirGamme[lang]}, <span className="num">{nbProduits}</span> {L.produits[lang]}
+              {L.voirGamme[lang]}, <span className="num">{nbProduits}</span> {nbProduits > 1 ? L.produits[lang] : L.produit[lang]}
             </span>
           </a>
           <Link href={chemin(lang, `/devis?metier=${u.id}`)} className="btn btn-trait">
@@ -238,13 +234,12 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
         <Section fond="blanc" bord="courbe" sens={-1} className="bande" aria-labelledby="titre-cuve">
           <div className="conteneur">
             <Cuve360
-              textes={{ cuve: 'Roto Cuve', pro: 'Roto Pro', choix: L.cuveChoix[lang], indice: L.cuveIndice[lang], label: L.cuveLabel[lang], gauche: L.cuveGauche[lang], droite: L.cuveDroite[lang] }}
+              textes={{ indice: L.cuveIndice[lang], label: L.cuveLabel[lang], gauche: L.cuveGauche[lang], droite: L.cuveDroite[lang] }}
             >
               <h2 id="titre-cuve" className="t-section m-0">
                 {L.cuveTitre[lang]}
               </h2>
               <p className="mt-5 mb-0">{L.cuveTexte[lang]}</p>
-              <p className="mt-4 mb-0 petit second">{L.cuveAttente[lang]}</p>
               <ul className="m-0 mt-6 p-0 list-none grid gap-2 font-semibold">
                 <li>
                   <Link href={chemin(lang, '/produits/roto-cuve')} className="lien cible">
@@ -277,7 +272,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
               <div className="lg:col-span-3 max-lg:mb-4">
                 <h3 className="t-bloc m-0">{nomFamille(famille, lang)}</h3>
                 <p className="m-0 mt-3 petit second">
-                  <span className="num text-[1.05rem] text-encre">{liste.length}</span> {L.produits[lang]}
+                  <span className="num text-[1.05rem] text-encre">{liste.length}</span> {liste.length > 1 ? L.produits[lang] : L.produit[lang]}
                 </p>
                 <Link
                   href={chemin(lang, `/produits?metier=${u.id}&famille=${encodeURIComponent(famille)}`)}

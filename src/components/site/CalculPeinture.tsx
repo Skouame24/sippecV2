@@ -11,7 +11,8 @@ const PEINTURES = [
   { slug: 'royal-glycero-brillant', nom: { fr: 'Royal Glycéro Brillant', en: 'Royal Alkyd Gloss' }, min: 8, max: 10, seaux: [20, 10, 4, 1] },
   { slug: 'champion-vinylique-interieur', nom: { fr: 'Champion Vinylique Intérieur', en: 'Champion Vinyl Interior' }, min: 4, max: 6, seaux: [30, 15, 5] },
   { slug: 'champion-glycero-brillant', nom: { fr: 'Champion Glycéro Brillant', en: 'Champion Alkyd Gloss' }, min: 6, max: 8, seaux: [20, 10, 4, 1] },
-  { slug: 'prince-vinylique', nom: { fr: 'Prince Vinylique', en: 'Prince Vinyl' }, min: 3, max: 5, seaux: [30] },
+  // Fiche technique Prince Vinylique : 6 m²/kg par couche (l'ancien site indiquait 3 à 5)
+  { slug: 'prince-vinylique', nom: { fr: 'Prince Vinylique', en: 'Prince Vinyl' }, min: 6, max: 6, seaux: [30] },
 ]
 /** Système complet : Fixoprim 6 à 8 m²/l, enduit P77 0,35 à 0,5 kg/m² par couche (2 couches) */
 const FIXOPRIM = { min: 6, max: 8 }
@@ -101,10 +102,12 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
     }
   }, [surface, couches, p])
 
+  // Un seul rendement (fiche à valeur unique) : une quantité, pas une fourchette « 13–13 »
+  const quantite = r.min === r.max ? fmt(r.min, lang) : `${fmt(r.min, lang)}–${fmt(r.max, lang)}`
   const detail =
     lang === 'fr'
-      ? `${p.nom.fr} : ${fmt(r.min, lang)}–${fmt(r.max, lang)} kg pour ${fmt(surface, lang)} m², ${couches} couche(s)`
-      : `${p.nom.en}: ${fmt(r.min, lang)}–${fmt(r.max, lang)} kg for ${fmt(surface, lang)} m², ${couches} coat(s)`
+      ? `${p.nom.fr} : ${quantite} kg pour ${fmt(surface, lang)} m², ${couches} couche${couches > 1 ? 's' : ''}`
+      : `${p.nom.en}: ${quantite} kg for ${fmt(surface, lang)} m², ${couches} coat${couches > 1 ? 's' : ''}`
 
   return (
     <div className="grille items-start gap-y-10">
@@ -153,7 +156,7 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
             <select id={`${id}-p`} value={slug} onChange={(e) => setSlug(e.target.value)}>
               {PEINTURES.map((x) => (
                 <option key={x.slug} value={x.slug}>
-                  {x.nom[lang]} ({x.min}–{x.max} m²/kg)
+                  {x.nom[lang]} ({x.min === x.max ? x.min : `${x.min}–${x.max}`} m²/kg)
                 </option>
               ))}
             </select>
@@ -181,7 +184,7 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
       <div className="lg:col-span-5 lg:col-start-8 rounded-[2px] bg-encre text-platre p-[clamp(24px,2.6vw,40px)] flex flex-col lg:sticky lg:top-24" aria-live="polite">
         <p className="m-0 text-platre/75">{t.besoin}</p>
         <p className="num text-[clamp(3rem,5.4vw,5.2rem)] leading-[0.85] mt-3 mb-0 whitespace-nowrap">
-          {fmt(r.min, lang)}–{fmt(r.max, lang)}
+          {quantite}
           <span className="text-[0.45em] ml-2 text-platre/75">kg</span>
         </p>
         <p className="mt-3 mb-0 font-semibold">{p.nom[lang]}</p>

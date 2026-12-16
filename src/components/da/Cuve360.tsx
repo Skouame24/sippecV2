@@ -1,24 +1,18 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useState } from 'react'
 import { useScene } from './useScene'
 import Repli from './Repli'
 
-/** Signature 2 : la cuve Roto Cuve ou Roto Pro, à faire tourner du doigt, à la souris, aux boutons ou aux flèches du clavier. */
+/** Signature 2 : la Roto Cuve, à faire tourner du doigt, à la souris, aux boutons ou aux flèches du clavier. */
 export default function Cuve360({
   children,
   textes,
 }: {
   children: ReactNode
-  textes: { cuve: string; pro: string; choix: string; indice: string; label: string; gauche: string; droite: string }
+  textes: { indice: string; label: string; gauche: string; droite: string }
 }) {
-  const [modele, setModele] = useState<'cuve' | 'pro'>('cuve')
   const { zone, instance } = useScene((el, m) => m.monterCuve(el, { modele: 'cuve' }))
-  const choisir = (m: 'cuve' | 'pro') => {
-    setModele(m)
-    instance.current?.changer(m)
-  }
   const tourner = (sens: 1 | -1) => instance.current?.tourner(sens)
   // Flèches gauche et droite : la cuve tourne aussi quand l'un des deux boutons a le focus
   const clavier = (e: React.KeyboardEvent) => {
@@ -31,14 +25,6 @@ export default function Cuve360({
     <div className="grille items-start">
       <div className="lg:col-span-4">
         {children}
-        <div className="flex flex-wrap gap-2.5 mt-7" role="group" aria-label={textes.choix}>
-          <button type="button" className="btn btn-trait btn-petit" aria-pressed={modele === 'cuve'} onClick={() => choisir('cuve')}>
-            {textes.cuve}
-          </button>
-          <button type="button" className="btn btn-trait btn-petit" aria-pressed={modele === 'pro'} onClick={() => choisir('pro')}>
-            {textes.pro}
-          </button>
-        </div>
       </div>
       <div ref={zone} className="scene-cuve lg:col-span-8 max-lg:mt-6 max-lg:-mx-[var(--marge)]">
         <Repli nom="cuve" />

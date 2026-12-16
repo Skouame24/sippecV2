@@ -34,7 +34,8 @@ const L = {
     fr: 'La recherche ne répond pas pour le moment. Le catalogue reste accessible, avec ses filtres.',
     en: 'Search is not responding right now. The catalogue is still available, with its filters.',
   },
-  n: { fr: '{n} résultat(s)', en: '{n} result(s)' },
+  n: { fr: '{n} résultats', en: '{n} results' },
+  n1: { fr: '1 résultat', en: '1 result' },
 }
 
 /** Proposés avant toute saisie : un produit par métier, puis trois outils */
@@ -65,16 +66,45 @@ function chargerIndex(lang: Locale) {
   return caches[lang]
 }
 
-/** Chaque mot tapé doit apparaître ; le titre qui commence par le premier mot passe devant */
+/** Mots vides : « peinture à huile » cherche « peinture » et « huile » */
+const VIDES = new Set(['a', 'au', 'aux', 'de', 'du', 'des', 'd', 'l', 'la', 'le', 'les', 'un', 'une', 'en', 'et', 'pour', 'par', 'sur', 'avec', 'the', 'of', 'for', 'and', 'to', 'with', 'an'])
+
+/** Mots du chantier → mots du catalogue (formes sans accents) */
+const SYNONYMES: Record<string, string[]> = {
+  tuyau: ['tube'], canalisation: ['tube'], conduite: ['tube'], pipe: ['tube'], plastique: ['pvc', 'pehd', 'ppr'],
+  huile: ['glycero'], laque: ['glycero', 'laque'], oil: ['glycero'], gloss: ['brillant', 'glycero'],
+  plafond: ['plaque', 'plakivoire'], cloison: ['plaque', 'plakivoire'], carreau: ['carrelage'], carrelage: ['carrelage', 'colle'],
+  rouille: ['antirouille', 'rouille'], rust: ['antirouille'], etancheite: ['isoplast', 'etanche'], etanche: ['isoplast', 'etanche'],
+  fosse: ['fosse', 'roto'], septique: ['fosse', 'roto'], citerne: ['cuve'], reservoir: ['cuve'], tank: ['cuve'],
+  puits: ['forage'], cable: ['gaine', 'fourreau'], electrique: ['gaine', 'irl'], egout: ['assainissement'], pluie: ['gouttiere'],
+  chaude: ['ppr'], paint: ['peinture'], plaster: ['platre'], wood: ['vernis', 'bois'], glue: ['colle'],
+}
+// « tubes », « tuyaux » : la forme au singulier compte aussi
+const singulier = (m: string) => (m.length > 3 && /[sx]$/.test(m) ? m.slice(0, -1) : m)
+const variantes = (m: string) => {
+  const s = singulier(m)
+  return [...new Set([m, s, ...(SYNONYMES[m] ?? []), ...(SYNONYMES[s] ?? [])])]
+}
+
+/**
+  Mot par mot, synonymes compris : les fiches qui contiennent le plus de mots tapés passent devant,
+  puis celles dont le titre commence par le premier mot.
+*/
 function chercher(index: Entree[], q: string) {
-  const mots = norm(q).split(/[\s,;]+/).filter(Boolean)
+  const mots = norm(q)
+    .split(/[\s,;'’-]+/)
+    .filter((m) => m && !VIDES.has(m))
   if (!mots.length) return []
-  const [m0] = mots
-  return index
-    .filter((e) => mots.every((m) => e.tout.includes(m)))
-    .map((e) => ({
+  const groupes = mots.map(variantes)
+  const m0 = groupes[0]
+  const notes = index.map((e) => ({ e, n: groupes.filter((g) => g.some((v) => e.tout.includes(v))).length }))
+  const meilleur = Math.max(0, ...notes.map((r) => r.n))
+  if (!meilleur) return []
+  return notes
+    .filter((r) => r.n === meilleur)
+    .map(({ e }) => ({
       e,
-      s: e.titreN.startsWith(m0) ? 0 : e.titreN.split(/[\s'’-]+/).some((w) => w.startsWith(m0)) ? 1 : e.titreN.includes(m0) ? 2 : 3,
+      s: m0.some((v) => e.titreN.startsWith(v)) ? 0 : e.titreN.split(/[\s'’-]+/).some((w) => m0.some((v) => w.startsWith(v))) ? 1 : m0.some((v) => e.titreN.includes(v)) ? 2 : 3,
     }))
     .sort((a, b) => a.s - b.s || a.e.titre.localeCompare(b.e.titre))
     .map((r) => r.e)
@@ -330,7 +360,7 @@ export default function RechercheGlobale({ lang, catalogue, devis, avantOuvertur
             {t('aide')}
           </p>
           <p className="sr-only" aria-live="polite">
-            {index && !vide ? t('n').replace('{n}', String(liste.length)) : ''}
+            {index && !vide ? (liste.length === 1 ? t('n1') : t('n').replace('{n}', String(liste.length))) : ''}
           </p>
         </div>
       </dialog>

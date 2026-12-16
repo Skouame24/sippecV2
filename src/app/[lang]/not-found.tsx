@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import TitreOnglet from '@/components/site/TitreOnglet'
 
 /* Pas d'accès aux paramètres ici : message bilingue, liens vers les deux accueils */
 export default function Introuvable() {
   return (
     <section className="conteneur pt-[clamp(56px,8vw,120px)] pb-[clamp(72px,9vw,140px)]">
+      <TitreOnglet titre="Page introuvable · SIPPEC" />
       <div className="grille items-end">
         <p className="lg:col-span-5 m-0 num text-[clamp(7rem,20vw,19rem)] leading-[0.78] text-encre" aria-hidden="true">
           404

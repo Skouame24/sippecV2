@@ -84,7 +84,8 @@ export default function Trouver({
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2 min-h-[42px]">
-        <span className="text-[14px] font-semibold second mr-2">{textes.etape.replace('{n}', String(Math.min(etape, 3)))}</span>
+        {/* Au résultat, plus de « Question 3 sur 3 » : une famille à une seule réponse saute la troisième question */}
+        {etape < 4 && <span className="text-[14px] font-semibold second mr-2">{textes.etape.replace('{n}', String(etape))}</span>}
         {dest && (
           <button
             type="button"

@@ -140,10 +140,10 @@ export default function NavPrincipale({ lang, t, metiers, solutions, services, t
         <div className="hidden lg:block h-9 bg-platre text-[13.5px] second">
           <div className="conteneur h-full flex items-center justify-between">
             <nav aria-label={t.groupe}>
-              <ul className="flex items-center gap-6 m-0 p-0 list-none">
+              <ul className="flex items-center gap-x-5 xl:gap-x-6 m-0 p-0 list-none">
                 {secondaires.map(([k, href]) => (
                   <li key={k}>
-                    <Link href={href} className="hover:text-encre">
+                    <Link href={href} className="hover:text-encre whitespace-nowrap">
                       {t[k]}
                     </Link>
                   </li>
@@ -151,8 +151,10 @@ export default function NavPrincipale({ lang, t, metiers, solutions, services, t
               </ul>
             </nav>
             <div className="flex items-center gap-5">
-              <a href={`tel:${telephone.replace(/\s/g, '')}`} className="hover:text-encre">
-                {t.appeler} <span className="num text-encre text-[15px]">{telephone}</span>
+              <a href={`tel:${telephone.replace(/\s/g, '')}`} className="hover:text-encre whitespace-nowrap">
+                {/* Sous 1280 px, le numéro seul : la barre tient sur une ligne */}
+                <span className="hidden xl:inline">{t.appeler} </span>
+                <span className="num text-encre text-[15px]">{telephone}</span>
               </a>
               <ul className="flex items-center gap-3 m-0 p-0 list-none" aria-label={t.suivre}>
                 {reseaux.map((r) => (

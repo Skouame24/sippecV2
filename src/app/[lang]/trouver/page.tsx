@@ -18,7 +18,7 @@ const L = {
   },
   parcourir: { fr: 'Vous préférez tout parcourir ?', en: 'Rather browse everything?' },
   catalogue: { fr: 'Le catalogue complet', en: 'The full catalogue' },
-  catalogueTexte: { fr: 'Tous les produits, filtrés par métier, famille et usage.', en: 'Every product, filtered by business line, family and use.' },
+  catalogueTexte: { fr: 'Tous les produits, filtrés par métier et par usage.', en: 'Every product, filtered by business line and use.' },
   produits: { fr: 'produits', en: 'products' },
 }
 

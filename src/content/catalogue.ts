@@ -62,7 +62,7 @@ export type Produit = {
 export const univers: Univers[] = [
   {
     id: 'plasturgie',
-    nom: { fr: 'Plasturgie', en: 'Pipes' },
+    nom: { fr: 'Plasturgie', en: 'Plastics' },
     sousTitre: { fr: 'Tubes et réseaux', en: 'Pipes and networks' },
     resume: {
       fr: 'Tubes PVC, PEHD et PPR pour l’eau potable, l’assainissement, le forage, la plomberie et les réseaux secs.',

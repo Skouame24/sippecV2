@@ -28,6 +28,18 @@ export const paysExport: T[] = [
   { fr: 'RD Congo', en: 'DR Congo' },
 ]
 
+/** Indicatifs téléphoniques internationaux des pays d'export (UIT) */
+export const indicatifsExport: Record<string, string> = {
+  'Burkina Faso': '+226',
+  Mali: '+223',
+  Bénin: '+229',
+  Niger: '+227',
+  Togo: '+228',
+  'Guinée-Bissau': '+245',
+  Congo: '+242',
+  'RD Congo': '+243',
+}
+
 export const certifications: { nom: string; objet: T; organisme: string }[] = [
   { nom: 'ISO 9001:2015', objet: { fr: 'Management de la qualité', en: 'Quality management' }, organisme: 'Bureau Veritas' },
   { nom: 'ACS', objet: { fr: 'Qualité alimentaire des tubes pression', en: 'Food-grade pressure pipes' }, organisme: 'Eurofins' },

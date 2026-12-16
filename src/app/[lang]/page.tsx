@@ -45,8 +45,8 @@ const A = {
   recitPause: { fr: 'Mettre le récit en pause', en: 'Pause the story' },
   recitLecture: { fr: 'Relancer le récit', en: 'Play the story' },
   intro: {
-    fr: 'Tubes PVC, PEHD et PPR, peintures Royal et Champion, plâtres et plaques Plakivoire : {n} produits sortent du complexe de Yopougon, chacun avec sa fiche technique.',
-    en: 'PVC, HDPE and PPR pipes, Royal and Champion paints, plasters and Plakivoire boards: {n} products leave the Yopougon complex, each with its data sheet.',
+    fr: 'Tubes PVC, PEHD et PPR, peintures Royal et Champion, plâtres et plaques Plakivoire : {n} produits sortent du complexe de Yopougon.',
+    en: 'PVC, HDPE and PPR pipes, Royal and Champion paints, plasters and Plakivoire boards: {n} products leave the Yopougon complex.',
   },
   devis: { fr: 'Demander un devis', en: 'Request a quote' },
   trouver: { fr: 'Trouver mon produit', en: 'Find my product' },

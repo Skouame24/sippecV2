@@ -75,6 +75,14 @@ const REGLES = {
     exemple: '07 00 00 00 00',
     aide: { fr: 'Le service commercial Côte d’Ivoire vous rappelle sous 24 h.', en: 'The Côte d’Ivoire sales team calls you back within 24 h.' },
   },
+  // Pays de la liste : l'indicatif s'affiche devant le champ, on tape le numéro national
+  exportPays: {
+    prefixe: '',
+    min: 8,
+    max: 10,
+    exemple: '70 00 00 00',
+    aide: { fr: 'Le service export vous rappelle sous 24 h.', en: 'The export team calls you back within 24 h.' },
+  },
   export: {
     prefixe: '+',
     min: 8,
@@ -121,12 +129,15 @@ export default function FormulaireDevis({
   destinationInitiale,
   pays,
   rendement,
+  surfaceUtile = true,
 }: {
   lang: Locale
   produits: string
   destinationInitiale: 'local' | 'export'
-  pays: string[]
+  pays: { nom: string; indicatif?: string }[]
   rendement?: Rendement
+  /** Surface à traiter : utile pour une peinture ou un enduit, pas pour un tube */
+  surfaceUtile?: boolean
 }) {
   const [etat, action, enCours] = useActionState(envoyerDevis, initial)
   const [cle, setCle] = useState(0)
@@ -141,7 +152,13 @@ export default function FormulaireDevis({
   const choisir = useRef<HTMLInputElement>(null)
   const conf = useRef<HTMLDivElement>(null)
   const m = MSG[lang]
-  const regle = REGLES[destination]
+  const [paysChoisi, setPaysChoisi] = useState(pays[0]?.nom ?? '')
+  const regleDe = (dest: 'local' | 'export', nomPays: string) => {
+    if (dest === 'local') return REGLES.local
+    const indicatif = pays.find((p) => p.nom === nomPays)?.indicatif
+    return indicatif ? { ...REGLES.exportPays, prefixe: indicatif } : REGLES.export
+  }
+  const regle = regleDe(destination, paysChoisi)
   const serveur = etat.ok ? {} : etat.erreurs
   const nombre = (n: number) => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB')
 
@@ -271,7 +288,7 @@ export default function FormulaireDevis({
                 checked={destination === v}
                 onChange={() => {
                   setDestination(v)
-                  if (tel) verifTel(tel, true, REGLES[v])
+                  if (tel) verifTel(tel, true, regleDe(v, paysChoisi))
                 }}
               />
               <span>{v === 'local' ? L.ci[lang] : L.export[lang]}</span>
@@ -282,10 +299,22 @@ export default function FormulaireDevis({
           <div className="champ max-w-sm">
             <label htmlFor="pays">{L.pays[lang]}</label>
             <span className="saisie">
-              <select id="pays" name="pays">
+              <select
+                id="pays"
+                name="pays"
+                value={paysChoisi}
+                onChange={(e) => {
+                  const v = e.currentTarget.value
+                  setPaysChoisi(v)
+                  if (tel) verifTel(tel, true, regleDe('export', v))
+                }}
+              >
                 {pays.map((p) => (
-                  <option key={p}>{p}</option>
+                  <option key={p.nom} value={p.nom}>
+                    {p.nom}
+                  </option>
                 ))}
+                <option value={lang === 'fr' ? 'Autre pays' : 'Other country'}>{lang === 'fr' ? 'Autre pays' : 'Other country'}</option>
               </select>
             </span>
           </div>
@@ -414,6 +443,7 @@ export default function FormulaireDevis({
             {L.produitsAide[lang]}
           </Aide>
         </div>
+        {surfaceUtile && (
         <div className="champ max-w-xl" data-etat={etatSurface || undefined}>
           <label htmlFor="surface">
             {L.surface[lang]} <span className="facultatif">({L.facultatif[lang]})</span>
@@ -438,6 +468,7 @@ export default function FormulaireDevis({
             {etatSurface === 'erreur' ? m.surface : (estimation ?? L.surfaceAide[lang])}
           </Aide>
         </div>
+        )}
         <div className="champ" data-etat={etatDe('besoin') || undefined}>
           <label htmlFor="besoin">{L.besoin[lang]}</label>
           <span className="saisie">

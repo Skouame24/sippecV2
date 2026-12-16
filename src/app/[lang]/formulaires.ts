@@ -60,7 +60,6 @@ export async function envoyerReclamation(_p: EtatFormulaire, fd: FormData): Prom
   if (!emailValide(v('email'))) e.email = m.email
   if (!telValide(v('telephone'))) e.telephone = m.telephone
   if (!v('produit')) e.produit = m.requis
-  if (!v('lot')) e.lot = m.lot
   if (!v('motif')) e.motif = m.requis
   if (v('message').length < 10) e.message = m.message
   if (!fd.get('consentement')) e.consentement = m.consentement
@@ -80,7 +79,7 @@ export async function envoyerReclamation(_p: EtatFormulaire, fd: FormData): Prom
       objet: v('produit'),
       message: v('message'),
       champs: {
-        'Numéro de lot (BN)': v('lot'),
+        'Numéro de lot (BN)': v('lot') || 'non communiqué',
         'Date de fabrication': v('fabrication'),
         'Date d’achat': v('achat'),
         'Lieu d’achat': v('lieu'),

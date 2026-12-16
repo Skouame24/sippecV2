@@ -16,8 +16,8 @@ const L = {
   fil: { fr: 'Documents', en: 'Documents' },
   pdfFr: { fr: '', en: 'Data sheets are published in French.' },
   intro: {
-    fr: 'Fiches techniques et certificats, en accès libre. Les fiches sont celles que reçoivent nos distributeurs.',
-    en: 'Data sheets and certificates, freely available. These are the same sheets our distributors receive.',
+    fr: 'Les fiches techniques se téléchargent sans inscription ; les certificats sont envoyés sur demande. Les fiches sont celles que reçoivent nos distributeurs.',
+    en: 'Data sheets download without sign-up; certificates are sent on request. These are the same sheets our distributors receive.',
   },
   fiches: { fr: 'Les fiches de la gamme', en: 'Data sheets for the range' },
   unites: {

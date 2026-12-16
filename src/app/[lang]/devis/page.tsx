@@ -4,7 +4,7 @@ import { hasLocale, chemin, tr } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { produits, univers } from '@/content/catalogue'
 import { localiser } from '@/content/traductions'
-import { contact, paysExport } from '@/content/entreprise'
+import { contact, indicatifsExport, paysExport } from '@/content/entreprise'
 import { COTES } from '@/content/cotes'
 import Fil from '@/components/site/Fil'
 import FormulaireDevis, { type Rendement } from './FormulaireDevis'
@@ -103,8 +103,9 @@ export default async function Devis({ params, searchParams }: PageProps<'/[lang]
             lang={lang}
             produits={prerempli}
             destinationInitiale={un(sp.destination) === 'export' ? 'export' : 'local'}
-            pays={paysExport.map((x) => tr(x, lang))}
+            pays={paysExport.map((x) => ({ nom: tr(x, lang), indicatif: indicatifsExport[x.fr] }))}
             rendement={rendement}
+            surfaceUtile={p ? p.univers !== 'plasturgie' : u ? u.id !== 'plasturgie' : true}
           />
         </div>
       </div>

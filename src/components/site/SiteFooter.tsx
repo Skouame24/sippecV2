@@ -71,14 +71,14 @@ export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
         <div className="grille items-end pb-14 border-b border-platre/14">
           <p className="t-section m-0 lg:col-span-7 max-w-[17ch]">{t.appel}</p>
           <div className="lg:col-span-5 max-lg:mt-10 grid gap-5">
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
               <a href={`tel:${contact.standard.replace(/\s/g, '')}`} className="group">
                 <span className="block text-[13.5px] text-platre/65">{t.standard}</span>
-                <span className="num block text-[1.7rem] leading-tight group-hover:text-orange">{contact.standard}</span>
+                <span className="num block text-[1.7rem] leading-tight whitespace-nowrap group-hover:text-orange">{contact.standard}</span>
               </a>
               <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="group">
                 <span className="block text-[13.5px] text-platre/65">{t.commercialTel}</span>
-                <span className="num block text-[1.7rem] leading-tight group-hover:text-orange">{contact.commercial}</span>
+                <span className="num block text-[1.7rem] leading-tight whitespace-nowrap group-hover:text-orange">{contact.commercial}</span>
               </a>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

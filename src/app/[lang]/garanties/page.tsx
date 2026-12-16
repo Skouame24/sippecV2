@@ -77,7 +77,7 @@ function champs(lang: Locale): Champ[] {
     { nom: 'pays', label: fr ? 'Pays' : 'Country', type: 'select', options: optionsPays(lang), defaut: 'Côte d’Ivoire' },
     { nom: 'ville', label: fr ? 'Ville' : 'City', autoComplete: 'address-level2' },
     { nom: 'produit', label: fr ? 'Produit concerné' : 'Product concerned', type: 'select', requis: true, options: [...options, { valeur: 'Autre', label: fr ? 'Autre produit' : 'Other product' }] },
-    { nom: 'lot', label: fr ? 'Numéro de lot (BN)' : 'Batch number (BN)', requis: true, placeholder: 'BN…', aide: fr ? 'Imprimé sur le couvercle, l’étiquette ou le marquage du tube.' : 'Printed on the lid, the label or the pipe marking.' },
+    { nom: 'lot', label: fr ? 'Numéro de lot (BN), si vous l’avez' : 'Batch number (BN), if you have it', placeholder: 'BN…', aide: fr ? 'Imprimé sur le couvercle, l’étiquette ou le marquage du tube. Sans numéro, décrivez où et quand vous avez acheté le produit.' : 'Printed on the lid, the label or the pipe marking. Without it, say where and when you bought the product.' },
     { nom: 'motif', label: fr ? 'Motif' : 'Reason', type: 'select', requis: true, options: MOTIFS.map((m) => ({ valeur: m.valeur, label: m[lang] })) },
     { nom: 'fabrication', label: fr ? 'Date de fabrication' : 'Production date', type: 'date' },
     { nom: 'achat', label: fr ? 'Date d’achat' : 'Purchase date', type: 'date' },

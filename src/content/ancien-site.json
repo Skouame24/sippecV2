@@ -1405,7 +1405,7 @@
    "nom": "Tube d’arrosage",
    "univers": "plasturgie",
    "famille": "Aménagement extérieur",
-   "resume": "Les Tuyau d’arrosage Sippec sont conseillés pour l’irrigation de votre culture afin d’éviter le vrillage sous pression, ce tuyau d’arrosage est équipé d’un système anti-torsion. D’une résistance accrue, ce tuyau jaune dispose de plusieurs couches de PVC et peut résister à des températures extrêmes allant de -15° + 60°C.",
+   "resume": "Les tuyaux d’arrosage SIPPEC sont conseillés pour l’irrigation de votre culture afin d’éviter le vrillage sous pression, ce tuyau d’arrosage est équipé d’un système anti-torsion. D’une résistance accrue, ce tuyau jaune dispose de plusieurs couches de PVC et peut résister à des températures extrêmes allant de −15 °C à +60 °C.",
    "zones": [
     "adduction"
    ],
@@ -1432,7 +1432,7 @@
    "nom": "Casque de sécurité",
    "univers": "plasturgie",
    "famille": "Équipements de protection",
-   "resume": "Les casque de sécurité Sippec sont essentiellement destinés à protéger la partie supérieure de la tête du porteur contre les chocs provoqués : - par des chutes d’objets d’un niveau supérieur (principalement sur les chantiers ou lors de manutentions). - par des heurts avec des installations ou sur le sol lors d’une chute de plain-pied ou lors de travaux en hauteur. - par des impacts avec des éclats solides ou des liquides projetés.",
+   "resume": "Les casques de sécurité SIPPEC sont essentiellement destinés à protéger la partie supérieure de la tête du porteur contre les chocs provoqués : - par des chutes d’objets d’un niveau supérieur (principalement sur les chantiers ou lors de manutentions). - par des heurts avec des installations ou sur le sol lors d’une chute de plain-pied ou lors de travaux en hauteur. - par des impacts avec des éclats solides ou des liquides projetés.",
    "zones": [],
    "images": [
     "/media/catalogue/plasturgie/77/casque-de-protection.webp"
@@ -1456,7 +1456,7 @@
    "nom": "Roto Cuve",
    "univers": "plasturgie",
    "famille": "Stockage d’eau",
-   "resume": "Les ROTO CUVE SIPPEC sont des réservoirs d’eau verticaux en polyéthylène de haute qualité et fiables. Les couleurs sont stabilisées contre les UV qui empêchent l’influence de la lumière du soleil et inhibent la croissance des micro-organismes. De cette façon, il n’y a pas de décoloration, de rouille, de saleté, ou de puanteur et d’algues.",
+   "resume": "Les ROTO CUVE SIPPEC sont des réservoirs d’eau verticaux en polyéthylène de haute qualité et fiables. Les couleurs sont stabilisées contre les UV qui empêchent l’influence de la lumière du soleil et inhibent la croissance des micro-organismes. Résultat : ni décoloration, ni saleté, ni odeur, ni algues.",
    "zones": [
     "adduction"
    ],
@@ -1512,7 +1512,7 @@
    "nom": "Roto FS",
    "univers": "plasturgie",
    "famille": "Évacuation et assainissement",
-   "resume": "La ROTO FS (FOSSE SCEPTIQUE) SIPPEC est une solution de recueillement et de traitement des eaux usées domestiques, c’est-à-dire les eaux-vannes (provenant des WC) et les eaux ménagères (cuisine et salle de bain). Cet équipement fonctionne en réalisant un prétraitement des eaux ménagères usées: il liquéfie les graisses et retient les matières solides pour les empêcher de remonter à la surface.",
+   "resume": "La ROTO FS (FOSSE SEPTIQUE) SIPPEC est une solution de collecte et de traitement des eaux usées domestiques, c’est-à-dire les eaux-vannes (provenant des WC) et les eaux ménagères (cuisine et salle de bain). Cet équipement fonctionne en réalisant un prétraitement des eaux ménagères usées: il liquéfie les graisses et retient les matières solides pour les empêcher de remonter à la surface.",
    "zones": [
     "assainissement"
    ],
@@ -1625,7 +1625,7 @@
    "nom": "Tube Orange",
    "univers": "plasturgie",
    "famille": "Électricité",
-   "resume": "Le tube orange est fabriqué à base de polyéthylène qui lui donne une bonne résistance aux acides, bases et sels. Il permet la conduite et la protection des câbles électriques rigides et souples de basse tension ou toutes sortes de réseaux câblés et répond aux conditions d’isolement électrique et de résistance mécanique. Il est utilisé en installation encastrée dans les bâtiments ou les réseaux de cablages électriques.",
+   "resume": "Le tube orange est fabriqué à base de polyéthylène qui lui donne une bonne résistance aux acides, bases et sels. Il permet la conduite et la protection des câbles électriques rigides et souples de basse tension ou toutes sortes de réseaux câblés et répond aux conditions d’isolement électrique et de résistance mécanique. Il est utilisé en installation encastrée dans les bâtiments ou les réseaux de câblages électriques.",
    "zones": [
     "reseaux-secs"
    ],

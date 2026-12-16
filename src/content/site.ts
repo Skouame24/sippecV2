@@ -39,7 +39,7 @@ export const services: Service[] = [
   {
     id: 'documents',
     nom: { fr: 'Fiches et certificats', en: 'Data sheets and certificates' },
-    texte: { fr: 'Fiches techniques et certificats en PDF, sans inscription.', en: 'Data sheets and certificates as PDFs, no sign-up.' },
+    texte: { fr: 'Fiches techniques en PDF sans inscription, certificats sur demande.', en: 'PDF data sheets without sign-up, certificates on request.' },
     href: '/documents',
   },
   {
@@ -51,7 +51,7 @@ export const services: Service[] = [
   {
     id: 'garanties',
     nom: { fr: 'Garanties et réclamations', en: 'Guarantees and claims' },
-    texte: { fr: 'Nos engagements qualité et le suivi d’une réclamation en ligne.', en: 'Our quality commitments and online claim tracking.' },
+    texte: { fr: 'Nos engagements qualité et la réclamation en ligne, avec un numéro de dossier.', en: 'Our quality commitments and online claims, with a case number.' },
     href: '/garanties',
   },
 ]
@@ -183,7 +183,7 @@ export const engagements: { nom: T; texte: T }[] = [
   },
   {
     nom: { fr: 'Services', en: 'Service' },
-    texte: { fr: 'Un interlocuteur commercial, une fiche technique par produit, une réponse sous 24 heures.', en: 'A sales contact, a data sheet for each product, an answer within 24 hours.' },
+    texte: { fr: 'Un interlocuteur commercial, les fiches techniques en ligne, une réponse sous 24 heures.', en: 'A sales contact, data sheets online, an answer within 24 hours.' },
   },
 ]
 
