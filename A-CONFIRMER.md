@@ -45,8 +45,15 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Prince Vinylique** : la fiche PDF donne 6 m²/kg par couche, l’ancien site 3 à 5 m²/kg. Le site suit la fiche.
 - **Distinctions de la page Groupe** : Prix ivoirien de la qualité (questionnaire 1.1), Label des consommateurs africains et Sponsor diamant des 20 ans de l’ONEP (ancien site) : années et intitulés exacts.
 - **Fiches PDF** : 54 fiches pour 69 produits. Manquent notamment Roto Cuve, Casque, Gouttière, Tube Orange et Granipro.
-- **Actualités** : la plus récente date de juillet 2024. Des actualités 2025-2026 à publier ?
+- **Actualités** : la plus récente date de novembre 2024 (SIA). Des actualités 2025-2026 à publier ?
 - **Photos à remplacer** : « Je choisis mon produit » et la calculette utilisent des photos de banque d’images ; la vidéo « Extruder » est pixelisée. (L’en-tête de la page Groupe montre désormais le camion de livraison devant le site, à la place de la salle de réunion.) Photos et vidéos d’usine à fournir.
 - **Simulateur de couleurs** : les codes (SP-0218…) sont des exemples marqués « démo » à l’écran et sur la fiche téléchargée, en attendant le nuancier.
 - **Code d’accès de l’Espace SIPPEC** : à définir avant la mise en ligne (variable ESPACE_SIPPEC_CODE côté hébergement). Le code de démonstration est donné au comité à part.
 - **Adresses corrigées** : marmorex, vernis-marin-concentre, royal-vinylique-veloute, email-laque-brillant (les anciennes redirigent).
+
+## Relecture du 17/12/2026
+- **Attestation de conformité sanitaire (Eurofins)** : l’ancien site la rattache aux tubes PEHD (attestation de 2019). Les fiches techniques transmises l’annoncent pour les deux : « Nos tubes PRESSION sont certifiés de qualité alimentaire par … EUROFINS » (fiche PVC-U) et « Nos tubes PEHD sont certifiés… » (fiche PEHD), ACS sur demande. Le site suit les fiches et affiche les deux. À confirmer : produits couverts, date et validité de l’attestation, et son PDF pour la page Documents.
+- **Actualités** : le SIA 2024 est daté du 12 novembre sur la liste de sippec.ci ; il passe à la une, devant les Assises de l’AAEA (juillet 2024). Année 2024 déduite du titre, à confirmer avec le texte de l’article.
+- **Brochures de l’ancien site** : Peinture et revêtement, Gestion de l’eau, Stockage d’eau (Roto) et Graffiato se téléchargent sur sippec.ci ; le nouveau site ne les propose pas encore (seul un extrait du catalogue se feuillette).
+- **Pages légales** : l’ancien site a des conditions de vente et une politique de confidentialité ; le nouveau n’a pas encore de mentions légales, de politique de confidentialité ni de conditions de vente, alors que ses formulaires collectent des données personnelles. Textes de SIPPEC à reprendre avant la mise en ligne.
+- **Carrières** : les deux offres reprises de sippec.ci (contrôleur de gestion, développeur web) y datent de 2024 d’après la relecture. Sont-elles encore ouvertes ?

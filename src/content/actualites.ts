@@ -1,7 +1,7 @@
 /*
   Actualités reprises de sippec.ci (rubrique « Actualités »).
-  Trois articles renvoient une erreur 503 sur l'ancien site : titres seulement, textes et dates à fournir
-  (voir A-CONFIRMER.md). En production : contenu géré dans Payload CMS, relayé sur la chaîne WhatsApp SIPPEC.
+  Trois articles renvoient une erreur 503 sur l'ancien site : titres seulement, textes à fournir (voir A-CONFIRMER.md).
+  La date du SIA 2024 (12 novembre) est celle de la liste des actualités de sippec.ci, relevée en relecture le 17/12. En production : contenu géré dans Payload CMS, relayé sur la chaîne WhatsApp SIPPEC.
 */
 import type { T } from '@/i18n/config'
 
@@ -14,7 +14,7 @@ export type Actualite = {
   theme: T
 }
 
-export const actualites: Actualite[] = [
+const liste: Actualite[] = [
   {
     slug: 'assises-aaea-2024',
     titre: {
@@ -53,6 +53,7 @@ export const actualites: Actualite[] = [
       fr: 'Les gammes peinture et plasturgie présentées aux professionnels du bâtiment.',
       en: 'The paint and pipe ranges, presented to building professionals.',
     },
+    date: '2024-11-12',
     image: '/media/videos/sippec-bu-peinture.jpg',
     theme: { fr: 'Événement', en: 'Event' },
   },
@@ -83,3 +84,7 @@ export const actualites: Actualite[] = [
     theme: { fr: 'Entreprise', en: 'Company' },
   },
 ]
+
+/** La plus récente d'abord : elle passe « à la une » de la page Actualités et en tête de l'accueil.
+    Les articles sans date suivent, dans l'ordre de la liste. */
+export const actualites: Actualite[] = [...liste].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))

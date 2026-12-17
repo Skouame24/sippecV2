@@ -20,7 +20,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
       ['Diameters', '20 to 400 mm'],
       ['Lengths', '5.8 m or 6 m, others on request'],
       ['Jointing', 'Solvent cement or Anger ring seal'],
-      ['Food contact', 'Certificate of sanitary compliance (Eurofins)'],
+      ['Food contact', 'Food grade certified by Eurofins, certificate of sanitary compliance on request'],
     ],
     usages: ['Drinking water distribution networks', 'Pressurised connections and installations', 'Conveying food-grade liquids'],
     tableau: {
@@ -38,6 +38,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
       ['Coils', '50 m, 100 m, 300 m, 500 m'],
       ['Identification', 'Blue stripes: drinking water. Green stripes: telecoms. No stripe: irrigation'],
       ['Abrasion', 'Six times lower than steel'],
+      ['Food contact', 'Food grade certified by Eurofins, certificate of sanitary compliance on request'],
     ],
     usages: ['Buried drinking water supply networks', 'Building service connections', 'Irrigation', 'Cable and optical fibre ducting (silicone-lined)'],
   },

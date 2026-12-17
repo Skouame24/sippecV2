@@ -42,7 +42,9 @@ export const indicatifsExport: Record<string, string> = {
 
 export const certifications: { nom: string; objet: T; organisme: string }[] = [
   { nom: 'ISO 9001:2015', objet: { fr: 'Management de la qualité', en: 'Quality management' }, organisme: 'Bureau Veritas' },
-  { nom: 'ACS', objet: { fr: 'Qualité alimentaire des tubes pression', en: 'Food-grade pressure pipes' }, organisme: 'Eurofins' },
+  // Fiches techniques PVC-U pression et PEHD : « certifiés de qualité alimentaire par … EUROFINS », ACS sur demande.
+  // L'ancien site rattache l'attestation (2019) aux seuls tubes PEHD : périmètre et validité à confirmer (A-CONFIRMER.md).
+  { nom: 'ACS', objet: { fr: 'Qualité alimentaire des tubes PVC-U pression et PEHD', en: 'Food-grade PVC-U pressure and HDPE pipes' }, organisme: 'Eurofins' },
   { nom: 'Agrément ONEP', objet: { fr: 'Tubes PVC pression pour l’eau potable', en: 'PVC pressure pipes for drinking water' }, organisme: 'ONEP' },
   { nom: 'NI 8501:2017', objet: { fr: 'Peinture Royal Vinylique Mat', en: 'Royal Vinyl Matt paint' }, organisme: 'CODINORM' },
 ]

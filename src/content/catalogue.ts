@@ -123,7 +123,8 @@ const P: Produit[] = [
       ['Diamètres', '20 à 400 mm'],
       ['Longueurs', '5,8 m ou 6 m, autres sur demande'],
       ['Assemblage', 'À coller ou à joint (Anger)'],
-      ['Alimentarité', 'Attestation de conformité sanitaire (Eurofins)'],
+      // Fiche PVC-U : « Nos tubes PRESSION sont certifiés de qualité alimentaire par … EUROFINS », ACS sur demande
+      ['Alimentarité', 'Qualité alimentaire certifiée par Eurofins, attestation de conformité sanitaire sur demande'],
     ],
     usages: [
       "Réseaux de distribution d'eau potable",
@@ -176,6 +177,8 @@ const P: Produit[] = [
       ['Couronnes', '50 m, 100 m, 300 m, 500 m'],
       ['Repérage', 'Bandes bleues : eau potable. Bandes vertes : télécom. Sans bande : irrigation'],
       ['Abrasion', 'Six fois plus faible que l’acier'],
+      // Fiche PEHD (même mention que la fiche PVC-U) ; l'ancien site cite l'attestation Eurofins pour le PEHD
+      ['Alimentarité', 'Qualité alimentaire certifiée par Eurofins, attestation de conformité sanitaire sur demande'],
     ],
     usages: [
       "Réseaux enterrés d'adduction d'eau potable",
