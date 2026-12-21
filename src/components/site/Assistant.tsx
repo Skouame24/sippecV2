@@ -10,7 +10,7 @@ const CLE = 'sippec-assistant'
 
 const TEXTES = {
   fr: {
-    ouvrir: 'Une question ?',
+    ouvrir: 'Une question ?',
     ouvrirLong: 'Poser une question à l’assistant SIPPEC',
     titre: 'Assistant SIPPEC',
     sousTitre: 'Produits, fiches, mise en œuvre. Les prix se demandent par devis.',
@@ -20,12 +20,12 @@ const TEXTES = {
     envoyer: 'Envoyer',
     arreter: 'Arrêter',
     accueil:
-      'Bonjour. Je connais les produits SIPPEC, leurs fiches techniques et leur mise en œuvre. Dites-moi ce que vous préparez : je vous indique les bons produits et la page où les trouver.',
+      'Bonjour. Je connais les produits SIPPEC, leurs fiches techniques et leur mise en œuvre. Dites-moi ce que vous préparez : je vous indique les bons produits et la page où les trouver.',
     suggestions: [
-      'Quel tube pour un réseau d’eau potable ?',
-      'Comment préparer un mur avant de peindre ?',
-      'Quelle peinture pour une façade exposée à la pluie ?',
-      'Livrez-vous au Burkina Faso ?',
+      'Quel tube pour un réseau d’eau potable ?',
+      'Comment préparer un mur avant de peindre ?',
+      'Quelle peinture pour une façade exposée à la pluie ?',
+      'Livrez-vous au Burkina Faso ?',
     ],
     mention: 'Réponses générées à partir du catalogue SIPPEC. La fiche technique fait foi.',
     mentionLocale: 'Réponses tirées d’une recherche dans le catalogue SIPPEC. La fiche technique fait foi.',
@@ -125,17 +125,8 @@ export default function Assistant({ lang }: { lang: Locale }) {
   const [saisie, setSaisie] = useState('')
   const [enCours, setEnCours] = useState(false)
   const [locale, setLocale] = useState(false)
-  // Après le premier écran, le lanceur se replie sur son icône : il ne couvre plus le texte (libellé au survol)
-  const [replie, setReplie] = useState(false)
-  useEffect(() => {
-    const maj = () => setReplie(window.scrollY > 480)
-    maj()
-    addEventListener('scroll', maj, { passive: true })
-    return () => removeEventListener('scroll', maj)
-  }, [])
   const journal = useRef<HTMLDivElement>(null)
   const champ = useRef<HTMLTextAreaElement>(null)
-  const bouton = useRef<HTMLButtonElement>(null)
   const arret = useRef<AbortController | null>(null)
   const messagesRef = useRef<Message[]>([])
   messagesRef.current = messages
@@ -247,10 +238,21 @@ export default function Assistant({ lang }: { lang: Locale }) {
     }
   }, [ouvert])
 
-  const fermer = () => {
+  const fermer = useCallback(() => {
     setOuvert(false)
-    requestAnimationFrame(() => bouton.current?.focus({ preventScroll: true }))
-  }
+    // Le bouton flottant (ContactFlottant) reprend le focus
+    window.dispatchEvent(new CustomEvent('sippec:assistant-ferme'))
+  }, [])
+
+  // Le bouton flottant suit l'état du panneau et peut le refermer
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('sippec:assistant-etat', { detail: { ouvert } }))
+  }, [ouvert])
+  useEffect(() => {
+    const ecoute = () => fermer()
+    window.addEventListener('sippec:assistant-fermer', ecoute)
+    return () => window.removeEventListener('sippec:assistant-fermer', ecoute)
+  }, [fermer])
 
   const nouvelle = () => {
     arret.current?.abort()
@@ -266,31 +268,6 @@ export default function Assistant({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <button
-        ref={bouton}
-        type="button"
-        onClick={() => (ouvert ? fermer() : setOuvert(true))}
-        aria-expanded={ouvert}
-        aria-controls="assistant-panneau"
-        aria-label={t.ouvrirLong}
-        className={`assistant-lanceur group fixed z-40 bottom-4 right-4 sm:bottom-6 sm:right-6 inline-flex items-center gap-2.5 h-[52px] pl-4 pr-4 ${replie && !ouvert ? '' : 'sm:pr-5'} rounded-[4px] bg-encre text-platre shadow-[0_0_0_1.5px_rgba(237,239,236,0.35)] ${ouvert ? 'max-sm:hidden' : ''}`}
-      >
-        <span className="relative grid place-items-center size-6" aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-6">
-            <path
-              d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6.5a3 3 0 0 1-3 3H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16a3 3 0 0 1-1-2.2Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
-          <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-[1px] bg-orange ring-2 ring-encre" />
-        </span>
-        <span className={`max-sm:sr-only text-[15px] font-semibold ${replie && !ouvert ? 'sr-only group-hover:not-sr-only group-focus-visible:not-sr-only' : ''}`}>{ouvert ? t.fermer : t.ouvrir}</span>
-      </button>
-
       <section
         id="assistant-panneau"
         role="dialog"
@@ -300,27 +277,27 @@ export default function Assistant({ lang }: { lang: Locale }) {
         data-lenis-prevent
         hidden={!ouvert}
         onKeyDown={(e) => e.key === 'Escape' && fermer()}
-        className="assistant-panneau fixed z-[55] inset-0 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[25.5rem] sm:h-[min(40rem,calc(100dvh-8rem))] flex flex-col bg-blanc sm:rounded-[3px] sm:shadow-[0_0_0_1px_#1a1c1f] overflow-hidden"
+        className="assistant-panneau fixed z-[55] inset-0 sm:inset-auto sm:bottom-[6.5rem] sm:right-6 sm:w-[25.5rem] sm:h-[min(40rem,calc(100dvh-9rem))] flex flex-col bg-blanc sm:rounded-[24px] sm:shadow-[0_30px_80px_-20px_rgb(14_26_43/0.35),0_0_0_1px_rgb(14_26_43/0.06)] overflow-hidden"
       >
-        <header className="flex items-start gap-3 px-5 pt-5 pb-4 border-b border-encre bg-platre">
-          <span className="grid place-items-center size-10 shrink-0 rounded-[2px] bg-blanc" aria-hidden="true">
+        <header className="flex items-start gap-3 px-5 pt-5 pb-4 bg-[linear-gradient(135deg,#0a5195,#008cc8)] text-white">
+          <span className="grid place-items-center size-10 shrink-0 rounded-full bg-blanc" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/marque/logo-sippec.svg" alt="" className="w-7" />
           </span>
           <div className="flex-1 min-w-0">
-            <h2 id="assistant-titre" className="t-titre m-0">
+            <h2 id="assistant-titre" className="m-0 text-[1.15rem] font-medium tracking-[-0.01em] text-white">
               {t.titre}
             </h2>
-            <p className="m-0 mt-1 text-[13.5px] leading-snug second">{t.sousTitre}</p>
+            <p className="m-0 mt-1 text-[13.5px] leading-snug text-white/75">{t.sousTitre}</p>
           </div>
           {messages.length > 0 && (
-            <button type="button" onClick={nouvelle} className="assistant-icone" aria-label={t.effacer} title={t.effacer}>
+            <button type="button" onClick={nouvelle} className="assistant-icone sur-bleu" aria-label={t.effacer} title={t.effacer}>
               <svg viewBox="0 0 20 20" className="size-[1.125rem]" aria-hidden="true">
                 <path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5V6h2.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           )}
-          <button type="button" onClick={fermer} className="assistant-icone" aria-label={t.fermer}>
+          <button type="button" onClick={fermer} className="assistant-icone sur-bleu" aria-label={t.fermer}>
             <svg viewBox="0 0 20 20" className="size-[1.125rem]" aria-hidden="true">
               <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
@@ -372,7 +349,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
             envoyer(saisie)
           }}
         >
-          <div className="flex items-end gap-2 rounded-t-[3px] bg-platre shadow-[inset_0_-2px_0_#1a1c1f] focus-within:shadow-[inset_0_-4px_0_#e87a00] transition-shadow p-1.5 pl-4">
+          <div className="flex items-end gap-2 rounded-[22px] bg-nuage shadow-[inset_0_0_0_1px_rgb(14_26_43/0.08)] focus-within:shadow-[inset_0_0_0_2px_#008cc8] transition-shadow p-1.5 pl-4">
             <label className="flex-1 min-w-0">
               <span className="sr-only">{t.placeholder}</span>
               <textarea

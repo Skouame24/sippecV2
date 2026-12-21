@@ -16,7 +16,7 @@ const L = {
   fil: { fr: 'Documents', en: 'Documents' },
   pdfFr: { fr: '', en: 'Data sheets are published in French.' },
   intro: {
-    fr: 'Les fiches techniques se téléchargent sans inscription ; les certificats sont envoyés sur demande. Les fiches sont celles que reçoivent nos distributeurs.',
+    fr: 'Les fiches techniques se téléchargent sans inscription ; les certificats sont envoyés sur demande. Les fiches sont celles que reçoivent nos distributeurs.',
     en: 'Data sheets download without sign-up; certificates are sent on request. These are the same sheets our distributors receive.',
   },
   fiches: { fr: 'Les fiches de la gamme', en: 'Data sheets for the range' },
@@ -38,6 +38,8 @@ const L = {
   delivre: { fr: 'Délivré par', en: 'Issued by' },
   demander: { fr: 'Demander une copie', en: 'Request a copy' },
   prec: { fr: 'Page précédente', en: 'Previous page' },
+  sur: { fr: 'Documentation · Téléchargement libre', en: 'Documentation · Free download' },
+  railCatalogue: { fr: 'Le catalogue', en: 'The catalogue' },
   suiv: { fr: 'Page suivante', en: 'Next page' },
   livreLabel: { fr: 'Extrait du catalogue, utilisez les flèches gauche et droite', en: 'Catalogue extract, use the left and right arrow keys' },
 }
@@ -56,10 +58,10 @@ export default async function Documents({ params }: PageProps<'/[lang]/documents
 
   return (
     <>
-      <EnTete fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]} filLabel={d.nav.fil} titre={L.titre[lang]} intro={L.intro[lang]} />
+      <EnTete fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
 
       {/* ── Les fiches ──────────────────────────────────────────────── */}
-      <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-labelledby="fiches-titre">
+      <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-labelledby="fiches-titre" data-rail={L.fiches[lang]} data-ton="clair">
         <div className="grille items-start">
           <div className="lg:col-span-3 max-lg:mb-8 lg:sticky lg:top-24">
             <h2 id="fiches-titre" className="t-bloc m-0">
@@ -75,7 +77,7 @@ export default async function Documents({ params }: PageProps<'/[lang]/documents
       </section>
 
       {/* ── Le catalogue feuilletable ───────────────────────────────── */}
-      <Section fond="ivoire" bord="dents" className="bande" aria-labelledby="titre-catalogue">
+      <Section fond="voile" className="bande" aria-labelledby="titre-catalogue" data-rail={L.railCatalogue[lang]} data-ton="clair">
         <div className="conteneur grille items-center">
           <div className="lg:col-span-4">
             <h2 id="titre-catalogue" className="t-section m-0 text-[clamp(2.2rem,4vw,4rem)]">
@@ -98,7 +100,7 @@ export default async function Documents({ params }: PageProps<'/[lang]/documents
       </Section>
 
       {/* ── Les certificats ─────────────────────────────────────────── */}
-      <Section id="certificats" fond="platre" bord="courbe" className="bande scroll-mt-24" aria-labelledby="certif-titre">
+      <Section id="certificats" fond="platre" className="bande scroll-mt-24" aria-labelledby="certif-titre" data-rail={L.certificats[lang]} data-ton="clair">
         <div className="conteneur">
         <div className="grille items-end">
           <h2 id="certif-titre" className="t-section m-0 lg:col-span-7">
@@ -108,7 +110,7 @@ export default async function Documents({ params }: PageProps<'/[lang]/documents
         </div>
         <ul className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none border-t border-encre">
           {certifications.map((c) => (
-            <li key={c.nom} className="grid gap-2 py-5 border-b border-trait md:grid-cols-[16rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8">
+            <li key={c.nom} data-revele="" className="grid gap-2 py-5 border-b border-trait md:grid-cols-[16rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8">
               <span className="t-bloc">{c.nom}</span>
               <span>
                 {tr(c.objet, lang)}

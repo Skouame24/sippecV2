@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '@/i18n/config'
 
 /*
@@ -64,6 +64,18 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
   const [teinte, setTeinte] = useState(TEINTES[6])
   const [surface, setSurface] = useState<'mur' | 'facade'>('mur')
   const [aspect, setAspect] = useState<'mat' | 'satin' | 'brillant'>('mat')
+  // Lien depuis la page Peintures : ?teinte=SP-0218&aspect=satin&surface=facade
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const x = TEINTES.find((y) => y.code === q.get('teinte'))
+    const a = q.get('aspect')
+    const s = q.get('surface')
+    /* eslint-disable react-hooks/set-state-in-effect -- lecture unique de l'adresse au montage */
+    if (x) setTeinte(x)
+    if (a === 'mat' || a === 'satin' || a === 'brillant') setAspect(a)
+    if (s === 'mur' || s === 'facade') setSurface(s)
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [])
   const rgb = useMemo(() => {
     const n = parseInt(teinte.hex.slice(1), 16)
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(', ')
@@ -88,10 +100,10 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
     ctx.fillStyle = '#45494b'
     ctx.fillText(`${teinte.code} (${lang === 'fr' ? 'démonstration' : 'demo'})     HEX ${teinte.hex.toUpperCase()}     RVB ${rgb}`, 60, 1210)
     ctx.fillText(`${t.produit} : ${PRODUIT[surface][aspect]} (${t[aspect].toLowerCase()})`, 60, 1270)
-    ctx.fillText(lang === 'fr' ? 'Référence Pantone : communiquée par SIPPEC' : 'Pantone reference: supplied by SIPPEC', 60, 1330)
+    ctx.fillText(lang === 'fr' ? 'Référence Pantone : communiquée par SIPPEC' : 'Pantone reference: supplied by SIPPEC', 60, 1330)
     // Nuancier de démonstration : la mention figure sur la fiche, pas seulement en bas de page
     ctx.fillStyle = '#a65500'
-    ctx.fillText(lang === 'fr' ? 'Teinte de démonstration : le nuancier SIPPEC reste à intégrer.' : 'Demo colour: the SIPPEC colour chart is still to be added.', 60, 1385)
+    ctx.fillText(lang === 'fr' ? 'Teinte de démonstration : le nuancier SIPPEC reste à intégrer.' : 'Demo colour: the SIPPEC colour chart is still to be added.', 60, 1385)
     ctx.fillStyle = '#1a1c1f'
     ctx.font = `600 40px ${titre}`
     ctx.fillText('SIPPEC   sippec.ci', 60, 1440)

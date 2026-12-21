@@ -306,7 +306,7 @@ export default function NavPrincipale({ lang, t, metiers, solutions, services, t
             <Link href={liens.devis} className="btn flex-1">
               {t.devis}
             </Link>
-            <ChangerLangue lang={lang} court={langue.court} label={langue.label} />
+            <ChangerLangue lang={lang} court={langue.court} label={langue.label} haut />
           </div>
           <a href={`tel:${telephone.replace(/\s/g, '')}`} className="mt-6 block second">
             {t.appeler} <span className="num text-encre text-[1.2rem]">{telephone}</span>

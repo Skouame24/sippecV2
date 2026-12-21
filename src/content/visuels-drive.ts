@@ -5,4 +5,6 @@ export const VISUELS_DRIVE: Record<string, string[]> = {
   'champion-vinylique-exterieur': ['/produits/champion-vinylique-exterieur.webp'],
   'star-enduit-ciment': ['/produits/star-enduit-ciment.webp'],
   'peinture-routiere': ['/produits/peinture-routiere.webp'],
+  // Détouré le 19/12/2026 à partir du visuel de l'ancien site (fond gris retiré)
+  'prince-vinylique': ['/produits/prince-vinylique.webp'],
 }

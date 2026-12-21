@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { produit } from '@/lib/vues'
+import { cartesChantierDe } from '@/lib/peinture'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import SimulateurCouleurs from '@/components/site/SimulateurCouleurs'
-import ListeProduits from '@/components/site/ListeProduits'
+import GrilleProduits from '@/components/peinture/GrilleProduits'
 import BandeDevis from '@/components/site/BandeDevis'
 
 const L = {
@@ -17,7 +17,7 @@ const L = {
     en: 'Pick a colour and a finish, see it on an interior wall or a façade, then download its card. The colours shown are examples until the SIPPEC colour chart is added.',
   },
   ecran: {
-    fr: 'Un écran ne restitue jamais exactement une peinture. Avant un grand chantier, demandez un échantillon : la teinte se juge sur le mur, à la lumière du jour.',
+    fr: 'Un écran ne restitue jamais exactement une peinture. Avant un grand chantier, demandez un échantillon : la teinte se juge sur le mur, à la lumière du jour.',
     en: 'A screen never shows a paint exactly. Before a large job, ask for a sample: judge the colour on the wall, in daylight.',
   },
   peintures: { fr: 'Les peintures à teinter', en: 'Paints that can be tinted' },
@@ -26,8 +26,12 @@ const L = {
     en: 'Vinyl paints for walls, alkyd paints for woodwork and metal, universal tint to adjust a colour.',
   },
   calculette: { fr: 'Calculer la quantité', en: 'Work out the quantity' },
+  sur: { fr: 'Outil gratuit · Teintes SIPPEC', en: 'Free tool · SIPPEC colours' },
+  outil: { fr: 'Le simulateur', en: 'The simulator' },
+  rendement: { fr: 'Rendement', en: 'Coverage' },
+  fiche: { fr: 'Fiche PDF', en: 'PDF sheet' },
   demo: {
-    fr: 'Nuancier de démonstration : les teintes, codes et références Pantone SIPPEC sont en attente.',
+    fr: 'Nuancier de démonstration : les teintes, codes et références Pantone SIPPEC sont en attente.',
     en: 'Demonstration palette: SIPPEC colours, codes and Pantone references are pending.',
   },
 }
@@ -44,19 +48,21 @@ export default async function PageSimulateur({ params }: PageProps<'/[lang]/simu
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const d = await getDictionary(lang)
-  const peintures = PEINTURES.map(produit).filter((p) => p !== undefined)
+  const peintures = cartesChantierDe(PEINTURES, lang)
 
   return (
     <>
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         image="/media/covers/choix-peinture-cover.webp"
+        format="cote"
       />
-      <section className="conteneur pb-[clamp(72px,9vw,140px)]">
-        <div className="border-t border-encre pt-[clamp(28px,3vw,44px)]">
+      <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.outil[lang]} data-rail={L.outil[lang]} data-ton="clair">
+        <div className="pt-[clamp(28px,3vw,44px)]">
           <SimulateurCouleurs lang={lang} />
         </div>
         <div className="mt-6 grid gap-2 max-w-[72ch]">
@@ -66,9 +72,9 @@ export default async function PageSimulateur({ params }: PageProps<'/[lang]/simu
       </section>
 
       {/* ── Les peintures à teinter ─────────────────────────────────── */}
-      <Section aria-labelledby="peintures" fond="voile" bord="courbe" className="bande">
+      <Section aria-labelledby="peintures" fond="blanc" className="bande" data-rail={L.peintures[lang]} data-ton="clair">
         <div className="conteneur grille items-start">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3" data-revele="">
             <h2 id="peintures" className="t-section m-0">
               {L.peintures[lang]}
             </h2>
@@ -77,8 +83,8 @@ export default async function PageSimulateur({ params }: PageProps<'/[lang]/simu
               {lang === 'fr' ? 'Toute la peinture' : 'All paints'}
             </Link>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6 max-lg:mt-10 min-w-0">
-            <ListeProduits liste={peintures} lang={lang} famille={false} />
+          <div className="lg:col-span-9 max-lg:mt-10 min-w-0">
+            <GrilleProduits cartes={peintures.map((c) => ({ ...c, libelle: L.rendement[lang] }))} t={{ fiche: L.fiche[lang] }} />
           </div>
         </div>
       </Section>

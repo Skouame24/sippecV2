@@ -16,7 +16,7 @@ const L = {
   partager: { fr: 'Partager sur WhatsApp', en: 'Share on WhatsApp' },
   autres: { fr: 'À lire aussi', en: 'Read next' },
   toutes: { fr: 'Toutes les actualités', en: 'All news' },
-  attente: { fr: 'Texte intégral : en attente du contenu SIPPEC.', en: 'Full text: awaiting SIPPEC copy.' },
+  attente: { fr: 'Texte intégral : en attente du contenu SIPPEC.', en: 'Full text: awaiting SIPPEC copy.' },
 }
 
 export function generateStaticParams() {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/actualites
   const { lang, slug } = await params
   const a = actualites.find((x) => x.slug === slug)
   if (!hasLocale(lang) || !a) return {}
-  return { title: tr(a.titre, lang), description: tr(a.chapo, lang), openGraph: { images: [a.image] } }
+  return { title: tr(a.titre, lang), description: tr(a.chapo, lang), openGraph: { siteName: 'SIPPEC', type: 'article', locale: lang === 'fr' ? 'fr_CI' : 'en_GB', images: [a.image] } }
 }
 
 export default async function PageActualite({ params }: PageProps<'/[lang]/actualites/[slug]'>) {
@@ -45,7 +45,10 @@ export default async function PageActualite({ params }: PageProps<'/[lang]/actua
       <article className="conteneur pt-8 lg:pt-10 pb-[clamp(72px,9vw,140px)]">
         <Fil label={d.nav.fil} etapes={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { href: chemin(lang, '/actualites'), nom: L.actualites[lang] }, { nom: tr(a.titre, lang) }]} />
         <header className="mt-[clamp(32px,4.5vw,72px)] grille items-end">
-          <h1 className="lg:col-span-9 m-0 font-titre font-bold text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.92] text-balance">{tr(a.titre, lang)}</h1>
+          <div className="lg:col-span-9">
+            <p className="sur-page">{L.actualites[lang]} · {tr(a.theme, lang)}</p>
+            <h1 className="m-0 font-titre font-medium text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.96] tracking-[-0.04em] text-balance">{tr(a.titre, lang)}</h1>
+          </div>
           <p className="lg:col-span-3 m-0 max-lg:mt-5 text-[15px] second lg:text-right">
             {tr(a.theme, lang)}
             {date && (
@@ -57,9 +60,9 @@ export default async function PageActualite({ params }: PageProps<'/[lang]/actua
             )}
           </p>
         </header>
-        <div className="mt-[clamp(28px,3.5vw,56px)] relative aspect-[16/9] overflow-hidden rounded-[18px] bg-voile">
+        <div className="entete-page__visuel mt-[clamp(28px,3.5vw,56px)] !h-auto aspect-[16/9]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={a.image} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <img src={a.image} alt="" fetchPriority="high" />
         </div>
         <div className="mt-[clamp(32px,4vw,64px)] grille items-start">
           <div className="lg:col-span-7">
@@ -81,7 +84,7 @@ export default async function PageActualite({ params }: PageProps<'/[lang]/actua
         </div>
       </article>
 
-      <Section aria-labelledby="autres" fond="voile" bord="courbe" className="bande">
+      <Section aria-labelledby="autres" fond="voile" className="bande">
         <div className="conteneur grille items-start">
           <h2 id="autres" className="lg:col-span-3 t-section m-0 text-[clamp(2rem,3.4vw,3.2rem)]">
             {L.autres[lang]}

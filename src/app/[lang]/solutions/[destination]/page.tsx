@@ -17,13 +17,14 @@ type P = NonNullable<ReturnType<typeof produit>>
 const L = {
   solutions: { fr: 'Solutions', en: 'Solutions' },
   sommaire: { fr: 'Sommaire de la page', en: 'On this page' },
+  sur: { fr: 'Solutions · Par destination du chantier', en: 'Solutions · By type of project' },
   trouver: { fr: 'Je choisis mon produit', en: 'Find my product' },
   metier: { fr: 'Tout le métier', en: 'The whole business line' },
   produits: { fr: 'produits', en: 'products' },
   produit: { fr: 'produit', en: 'product' },
-  devisTitre: { fr: 'Vous ne trouvez pas le bon produit ?', en: 'Can’t find the right product?' },
+  devisTitre: { fr: 'Vous ne trouvez pas le bon produit ?', en: 'Can’t find the right product?' },
   devisTexte: {
-    fr: 'Décrivez votre chantier : un technico-commercial vous oriente et vous envoie un devis sous 24 heures.',
+    fr: 'Décrivez votre chantier : un technico-commercial vous oriente et vous envoie un devis sous 24 heures.',
     en: 'Describe your project: a technical sales advisor will point you to the right products and send a quote within 24 hours.',
   },
 }
@@ -71,6 +72,7 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.solutions[lang] }, { nom: tr(dest.nom, lang) }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={tr(dest.titre, lang)}
         intro={TEXTE_DESTINATION[dest.id][lang]}
         image={IMAGE_DESTINATION[dest.id]}
@@ -87,10 +89,10 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
       />
 
       {/* ── Sommaire : métier, catégorie, sous-catégories (comme le méga-menu de l'ancien site) ── */}
-      <nav aria-label={L.sommaire[lang]} className="bg-blanc">
+      <nav aria-label={L.sommaire[lang]} className="bg-blanc" data-rail={L.sommaire[lang]} data-ton="clair">
         <div className="conteneur py-[clamp(40px,5vw,72px)] grid gap-x-[var(--gouttiere)] gap-y-10 md:grid-cols-3">
           {metiers.map((m) => (
-            <div key={m.id} className="border-t border-encre pt-4">
+            <div key={m.id} className="border-t border-encre pt-4" data-revele="">
               <a href={`#${m.id}`} className="flex items-center gap-3 min-h-11 t-bloc hover:text-orange-fonce">
                 <span aria-hidden="true" className="size-3 shrink-0 rounded-[2px]" style={{ background: COULEUR_UNIVERS[m.id] }} />
                 {m.nom}
@@ -122,7 +124,7 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
       </nav>
 
       {metiers.map((m, im) => (
-        <Section key={m.id} id={m.id} aria-labelledby={`titre-${m.id}`} fond={im % 2 ? 'voile' : 'blanc'} bord={im % 2 ? 'dents' : 'courbe'} sens={im % 4 === 2 ? -1 : 1} className="scroll-mt-24 bande">
+        <Section key={m.id} id={m.id} aria-labelledby={`titre-${m.id}`} fond={im % 2 ? 'voile' : 'blanc'} className="scroll-mt-24 bande" data-rail={m.nom} data-ton="clair">
           <div className="conteneur">
             <header className="flex flex-wrap items-end justify-between gap-6 border-b border-encre pb-6">
               <div>
@@ -139,10 +141,10 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
 
             <div className="mt-[clamp(40px,5vw,72px)] grid gap-[clamp(56px,7vw,104px)]">
               {m.cats.map((c) => (
-                <article key={c.id} id={ancre(m.id, c.id)} className="scroll-mt-24 grille items-start">
+                <article key={c.id} id={ancre(m.id, c.id)} className="scroll-mt-24 grille items-start" data-revele="">
                   <div className="lg:col-span-4 lg:sticky lg:top-24 max-lg:mb-8">
                     {c.image && (
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-voile">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-voile">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={c.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
                       </div>

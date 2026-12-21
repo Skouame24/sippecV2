@@ -9,7 +9,7 @@ const T = {
     un: 'Déposez votre fichier ici',
     ou: 'Ou cliquez pour choisir.',
     retirer: 'Retirer',
-    refus: (max: number, mo: number) => `Fichier refusé : ${max > 1 ? `${max} fichiers` : 'un fichier'} au plus, ${mo} Mo chacun, aux formats indiqués.`,
+    refus: (max: number, mo: number) => `Fichier refusé : ${max > 1 ? `${max} fichiers` : 'un fichier'} au plus, ${mo} Mo chacun, aux formats indiqués.`,
   },
   en: {
     plusieurs: 'Drop your files here',

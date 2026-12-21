@@ -33,11 +33,11 @@ const liste: Actualite[] = [
   {
     slug: 'evacuation-eaux-domestiques-afrique',
     titre: {
-      fr: 'Évacuation des eaux domestiques en Afrique : les défis et les solutions SIPPEC',
+      fr: 'Évacuation des eaux domestiques en Afrique : les défis et les solutions SIPPEC',
       en: 'Domestic wastewater in Africa: the challenges and SIPPEC’s answers',
     },
     chapo: {
-      fr: 'Tubes d’évacuation, d’assainissement et fosses Roto FS : comment la plasturgie améliore l’hygiène et protège l’environnement.',
+      fr: 'Tubes d’évacuation, d’assainissement et fosses Roto FS : comment la plasturgie améliore l’hygiène et protège l’environnement.',
       en: 'Drainage and sewer pipes and Roto FS septic tanks: how plastics improve hygiene and protect the environment.',
     },
     image: '/media/blog/175/les-defis-de-levacuation-des-eaux-domestiques-en-afrique-et-les-solutions-innovantes-de-sippec.webp',
@@ -46,7 +46,7 @@ const liste: Actualite[] = [
   {
     slug: 'sia-2024',
     titre: {
-      fr: 'SIPPEC au SIA 2024 : nos solutions peinture et plasturgie pour le BTP',
+      fr: 'SIPPEC au SIA 2024 : nos solutions peinture et plasturgie pour le BTP',
       en: 'SIPPEC at SIA 2024: paint and pipe solutions for construction',
     },
     chapo: {
@@ -64,7 +64,7 @@ const liste: Actualite[] = [
       en: 'Why HDPE pipes suit water supply projects',
     },
     chapo: {
-      fr: 'Souplesse, soudure bout à bout, résistance aux chocs : ce que le PEHD apporte aux réseaux d’eau potable.',
+      fr: 'Souplesse, soudure bout à bout, résistance aux chocs : ce que le PEHD apporte aux réseaux d’eau potable.',
       en: 'Flexibility, butt welding, impact resistance: what HDPE brings to drinking-water networks.',
     },
     image: '/media/videos/sippec-bu-pvc.jpg',

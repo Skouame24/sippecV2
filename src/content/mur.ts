@@ -15,7 +15,7 @@ export const MUR = {
     en: 'A finished wall is four SIPPEC products applied in order. Spread the layers to see them, hover over one to lift it.',
   },
   label: {
-    fr: 'Mur éclaté en 3D : parpaing, Crépi, Enduit pâte P77, Fixoprim et Royal Vinylique Mat, couche par couche.',
+    fr: 'Mur éclaté en 3D : parpaing, Crépi, Enduit pâte P77, Fixoprim et Royal Vinylique Mat, couche par couche.',
     en: 'Exploded 3D wall: concrete block, Crépi, P77 filler paste, Fixoprim and Royal Vinyl Matt, layer by layer.',
   },
   ecart: { fr: 'Écarter les couches', en: 'Spread the layers' },

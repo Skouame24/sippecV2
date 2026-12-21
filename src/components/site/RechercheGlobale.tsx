@@ -20,12 +20,12 @@ const L = {
   produits: { fr: 'Produits', en: 'Products' },
   pages: { fr: 'Pages et outils', en: 'Pages and tools' },
   suggestions: { fr: 'Suggestions', en: 'Suggestions' },
-  aucun: { fr: 'Aucun résultat pour « {q} ».', en: 'No results for “{q}”.' },
+  aucun: { fr: 'Aucun résultat pour « {q} ».', en: 'No results for “{q}”.' },
   essayez: {
-    fr: 'Essayez un nom de gamme ou une famille : tube, enduit, vinylique. Ou décrivez votre besoin dans une demande de devis.',
+    fr: 'Essayez un nom de gamme ou une famille : tube, enduit, vinylique. Ou décrivez votre besoin dans une demande de devis.',
     en: 'Try a range or a family: pipe, filler, vinyl. Or describe what you need in a quote request.',
   },
-  dansCatalogue: { fr: 'Chercher « {q} » dans le catalogue', en: 'Search “{q}” in the catalogue' },
+  dansCatalogue: { fr: 'Chercher « {q} » dans le catalogue', en: 'Search “{q}” in the catalogue' },
   catalogue: { fr: 'Ouvrir le catalogue', en: 'Open the catalogue' },
   devis: { fr: 'Demander un devis', en: 'Request a quote' },
   fermer: { fr: 'Fermer', en: 'Close' },
@@ -78,6 +78,11 @@ const SYNONYMES: Record<string, string[]> = {
   fosse: ['fosse', 'roto'], septique: ['fosse', 'roto'], citerne: ['cuve'], reservoir: ['cuve'], tank: ['cuve'],
   puits: ['forage'], cable: ['gaine', 'fourreau'], electrique: ['gaine', 'irl'], egout: ['assainissement'], pluie: ['gouttiere'],
   chaude: ['ppr'], paint: ['peinture'], plaster: ['platre'], wood: ['vernis', 'bois'], glue: ['colle'],
+  // Vocabulaire du chantier pour la Finition (brief) : « placo », « BA13 », « faïence », « crépissage »…
+  placo: ['plakivoire', 'plaque'], placoplatre: ['plakivoire', 'plaque'], ba13: ['plakivoire'], plaque: ['plakivoire', 'plaque'],
+  faience: ['carrelage', 'colle'], carreaux: ['carrelage'], tile: ['carrelage', 'colle'], tiles: ['carrelage', 'colle'], drywall: ['plakivoire'], plasterboard: ['plakivoire'],
+  crepissage: ['crepi'], enduit: ['enduit', 'crepi', 'p77'], mortier: ['crepi', 'mortier'], mortar: ['crepi'], render: ['crepi'],
+  ciment: ['crepi', 'colle'], staff: ['platre'], moulure: ['platre'], gypsum: ['platre', 'plakivoire'],
 }
 // « tubes », « tuyaux » : la forme au singulier compte aussi
 const singulier = (m: string) => (m.length > 3 && /[sx]$/.test(m) ? m.slice(0, -1) : m)
@@ -214,6 +219,10 @@ export default function RechercheGlobale({ lang, catalogue, devis, avantOuvertur
       const cible = liste[actif]
       if (cible) aller(cible.href)
       else if (!vide) aller(dansCatalogue)
+    } else if (e.key === 'Escape') {
+      // Un champ « search » non vide avale le premier Échap pour s'effacer : on ferme d'un seul coup
+      e.preventDefault()
+      fermer()
     }
   }
 
@@ -266,7 +275,7 @@ export default function RechercheGlobale({ lang, catalogue, devis, avantOuvertur
         onClick={ouvrir}
         onPointerEnter={charger}
         onFocus={charger}
-        className="grid place-items-center size-11 rounded-[4px] hover:bg-blanc"
+        className="grid place-items-center size-11 rounded-full hover:bg-nuage transition-colors"
       >
         <Loupe className="size-[19px]" />
       </button>

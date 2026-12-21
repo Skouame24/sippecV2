@@ -4,35 +4,40 @@ import type { ReactNode } from 'react'
 import { chemin, type Locale } from '@/i18n/config'
 
 const T = {
-  titre: { fr: 'Un chantier, une quantité ?', en: 'A project, a quantity?' },
+  titre: { fr: 'Un chantier, une quantité\u00a0?', en: 'A project, a quantity?' },
   texte: {
-    fr: 'Décrivez votre besoin, joignez vos plans : le service commercial vous répond sous 24 heures, en Côte d’Ivoire comme à l’export.',
+    fr: 'Décrivez votre besoin, joignez vos plans : le service commercial vous répond sous 24 heures, en Côte d’Ivoire comme à l’export.',
     en: 'Describe what you need and attach your plans: our sales team answers within 24 hours, in Côte d’Ivoire and for export.',
   },
   devis: { fr: 'Demander un devis', en: 'Request a quote' },
+  sur: { fr: 'Devis gratuit · Réponse sous 24\u00a0h', en: 'Free quote · Answer within 24 h' },
+  rail: { fr: 'Devis', en: 'Quote' },
 }
 
 /**
   Clôture de page : la demande de devis, seule porte d'entrée commerciale (aucun prix sur le site).
-  Un panneau orange arrondi, distinct de la bande sombre du pied de page : texte et bouton principal à l'encre.
-  Le bouton secondaire passé en prop est un .btn-trait.
+  Refonte du 20/12/2026 : plus de panneau orange, une clôture blanche et épurée comme les pages métier :
+  filet encre, sur-titre orange, grand titre, texte et boutons. Le bouton secondaire passé en prop est un .btn-trait.
 */
 export default function BandeDevis({ lang, titre, texte, devisHref, secondaire }: { lang: Locale; titre?: string; texte?: string; devisHref?: string; secondaire?: ReactNode }) {
   return (
-    <Section fond="platre" bord="courbe" sens={-1} className="pt-[clamp(72px,8vw,128px)] pb-[clamp(72px,9vw,140px)]">
+    <Section fond="blanc" className="pt-[clamp(72px,8vw,128px)] pb-[clamp(72px,9vw,140px)]" data-rail={T.rail[lang]} data-ton="clair">
       <div className="conteneur">
-      <div className="grille items-end rounded-[26px] bg-orange px-[clamp(24px,4vw,64px)] py-[clamp(32px,4.4vw,72px)]">
-        <h2 className="lg:col-span-6 t-section m-0 text-[clamp(2rem,3.6vw,3.4rem)]">{titre ?? T.titre[lang]}</h2>
-        <div className="lg:col-span-5 lg:col-start-8 max-lg:mt-5">
-          <p className="m-0 max-w-[52ch]">{texte ?? T.texte[lang]}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={devisHref ?? chemin(lang, '/devis')} className="btn btn-plein">
-              {T.devis[lang]}
-            </Link>
-            {secondaire}
+        <div className="grille items-end border-t border-encre pt-[clamp(28px,3.4vw,48px)]" data-revele="">
+          <div className="lg:col-span-7">
+            <p className="sur-page">{T.sur[lang]}</p>
+            <h2 className="t-section m-0 text-[clamp(2.2rem,4.4vw,4.2rem)] max-w-[16ch]">{titre ?? T.titre[lang]}</h2>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9 max-lg:mt-6">
+            <p className="m-0 max-w-[52ch] second">{texte ?? T.texte[lang]}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={devisHref ?? chemin(lang, '/devis')} className="btn btn-orange">
+                {T.devis[lang]}
+              </Link>
+              {secondaire}
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </Section>
   )

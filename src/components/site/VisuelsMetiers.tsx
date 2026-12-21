@@ -24,7 +24,7 @@ export function VisuelPlasturgie() {
     return { ...t, r, ri: ((t.d - 2 * t.e) / 2) * k, cx, cy: base - r }
   })
   return (
-    <svg viewBox={`0 0 ${x + 10} 350`} role="img" aria-label="Tubes SIPPEC vus en bout, à l’échelle : forage Ø160, PVC-U pression Ø110, PEHD Ø63, PPR Ø32" className="w-full h-auto">
+    <svg viewBox={`0 0 ${x + 10} 350`} role="img" aria-label="Tubes SIPPEC vus en bout, à l’échelle : forage Ø160, PVC-U pression Ø110, PEHD Ø63, PPR Ø32" className="w-full h-auto">
       <path d={`M0 ${base}H${x + 10}`} stroke="#cdd6dd" strokeWidth="2" />
       {pos.map((t) => (
         <g key={t.nom}>
@@ -57,7 +57,7 @@ const PLAQUES = [
 export function VisuelFinition() {
   // Plaques BA13 en perspective cavalière : 1 200 × 2 400 mm, 12,5 mm d'épaisseur
   return (
-    <svg viewBox="0 0 600 320" role="img" aria-label="Trois plaques de plâtre Plakivoire BA13 : Standard à parement ivoire, Hydro à parement vert, Anti-feu à parement rose" className="w-full h-auto">
+    <svg viewBox="0 0 600 320" role="img" aria-label="Trois plaques de plâtre Plakivoire BA13 : Standard à parement ivoire, Hydro à parement vert, Anti-feu à parement rose" className="w-full h-auto">
       {PLAQUES.map((p, i) => {
         // Chaque plaque est posée un peu plus bas et plus à gauche : l'étiquette reste dégagée à droite
         const dx = 60 - i * 30

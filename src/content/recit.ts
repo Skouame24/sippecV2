@@ -1,5 +1,5 @@
 import { tr, type Locale } from '@/i18n/config'
-import { certifications, chiffres, paysExport, jalons } from '@/content/entreprise'
+import { certifications, chiffres, milliers, paysExport, jalons } from '@/content/entreprise'
 import type { EtapeRecit } from '@/components/site/RecitComplexe'
 
 /*
@@ -25,7 +25,7 @@ export function etapesComplexe(lang: Locale): EtapeRecit[] {
       verbe: L('Formuler', 'Formulate'),
       titre: L('Les peintures sont fabriquées sur place.', 'Paints are made on site.'),
       texte: L(
-        'Royal, Champion, enduits, vernis et colles : la fabrication des peintures fait partie du complexe de Yopougon.',
+        'Royal, Champion, enduits, vernis et colles : la fabrication des peintures fait partie du complexe de Yopougon.',
         'Royal, Champion, fillers, varnishes and adhesives: paint production is part of the Yopougon complex.',
       ),
       chiffre: { valeur: 2018, annee: true },
@@ -56,7 +56,7 @@ export function etapesComplexe(lang: Locale): EtapeRecit[] {
     },
     {
       verbe: L('Livrer', 'Deliver'),
-      titre: L(`Plus de ${chiffres.distributeurs} distributeurs.`, `More than ${chiffres.distributeurs.replace(' ', ',')} dealers.`),
+      titre: L(`Plus de ${chiffres.distributeurs} distributeurs.`, `More than ${milliers(chiffres.distributeurs, 'en')} dealers.`),
       texte: L(
         `Une flotte de ${chiffres.vehicules} véhicules part de Yopougon pour livrer le réseau.`,
         `A fleet of ${chiffres.vehicules} vehicles leaves Yopougon to supply the network.`,

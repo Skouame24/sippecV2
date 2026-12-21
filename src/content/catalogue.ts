@@ -26,7 +26,8 @@ export type ZoneId =
 
 export type Univers = {
   id: UniversId
-  /** Nom court du métier, tel que SIPPEC le nomme (questionnaire : « Plasturgie, peinture et finition ») */
+  /** Nom commercial de l'univers, le même partout sur le site (refonte du 19/12/2026).
+      En interne, SIPPEC parle de plasturgie, peinture et finition (questionnaire) : les identifiants le gardent. */
   nom: T
   /** Ce que couvre le métier */
   sousTitre: T
@@ -62,7 +63,7 @@ export type Produit = {
 export const univers: Univers[] = [
   {
     id: 'plasturgie',
-    nom: { fr: 'Plasturgie', en: 'Plastics' },
+    nom: { fr: 'Tubes et cuves', en: 'Pipes and tanks' },
     sousTitre: { fr: 'Tubes et réseaux', en: 'Pipes and networks' },
     resume: {
       fr: 'Tubes PVC, PEHD et PPR pour l’eau potable, l’assainissement, le forage, la plomberie et les réseaux secs.',
@@ -72,7 +73,7 @@ export const univers: Univers[] = [
   },
   {
     id: 'peinture',
-    nom: { fr: 'Peinture', en: 'Paint' },
+    nom: { fr: 'Peintures', en: 'Paints' },
     sousTitre: { fr: 'Peintures et chimie', en: 'Paints and chemicals' },
     resume: {
       fr: 'Peintures murales, laques, revêtements de façade, vernis et produits de préparation, formulés pour le climat ivoirien.',
@@ -82,7 +83,7 @@ export const univers: Univers[] = [
   },
   {
     id: 'finition',
-    nom: { fr: 'Finition', en: 'Finishing' },
+    nom: { fr: 'Plâtres et colles', en: 'Plasters and adhesives' },
     sousTitre: { fr: 'Plâtres, plaques et colles', en: 'Plasters, boards and adhesives' },
     resume: {
       fr: 'Plâtres, plaques de plâtre BA13, colles à carrelage et mortiers de crépissage pour le second œuvre.',
@@ -158,7 +159,7 @@ const P: Produit[] = [
         ['355', '8,7', '10,9', '13,6', '16,9', '21,1', '26,1', '–'],
         ['400', '9,8', '12,3', '15,3', '19,1', '23,7', '29,4', '–'],
       ],
-      note: 'Jusqu’à 125 mm : assemblage à coller. De 140 à 400 mm : à joint ou à coller.',
+      note: 'Jusqu’à 125 mm : assemblage à coller. De 140 à 400 mm : à joint ou à coller.',
       // Ø225 PN25 : la fiche donne 18,2 mm, comme le Ø200 (la norme ISO 1452-2 indique 20,5 mm). Question posée à SIPPEC.
       aConfirmer: ['225|PN25'],
     },
@@ -169,13 +170,13 @@ const P: Produit[] = [
     univers: 'plasturgie',
     famille: "Adduction d'eau",
     resume:
-      'Tube semi-rigide noir en polyéthylène PE100, dont la couleur des bandes indique l’usage : bleu pour l’eau potable, vert pour les télécoms.',
+      'Tube semi-rigide noir en polyéthylène PE100, dont la couleur des bandes indique l’usage : bleu pour l’eau potable, vert pour les télécoms.',
     zones: ['adduction', 'reseaux-secs'],
     caracteristiques: [
       ['Matière', 'Polyéthylène haute densité PE100 (MRS 10 MPa)'],
       ['Barres', '5,8 m, 6 m, 11,8 m, 12 m'],
       ['Couronnes', '50 m, 100 m, 300 m, 500 m'],
-      ['Repérage', 'Bandes bleues : eau potable. Bandes vertes : télécom. Sans bande : irrigation'],
+      ['Repérage', 'Bandes bleues : eau potable. Bandes vertes : télécom. Sans bande : irrigation'],
       ['Abrasion', 'Six fois plus faible que l’acier'],
       // Fiche PEHD (même mention que la fiche PVC-U) ; l'ancien site cite l'attestation Eurofins pour le PEHD
       ['Alimentarité', 'Qualité alimentaire certifiée par Eurofins, attestation de conformité sanitaire sur demande'],
@@ -491,7 +492,7 @@ const P: Produit[] = [
     famille: 'Revêtements de façade',
     resume: 'Revêtement garnissant d’imperméabilisation pour murs et toitures-terrasses.',
     zones: ['facade'],
-    caracteristiques: [['Rendement', 'Murs : 8 m²/kg par couche']],
+    caracteristiques: [['Rendement', 'Murs : 8 m²/kg par couche']],
   },
   {
     slug: 'fixoprim',
@@ -700,7 +701,7 @@ type Ancien = {
 const ancien = ancienSite as unknown as Ancien
 
 const PACKSHOTS = new Set<string>(packshotsListe)
-const RGB_DETOURES = new Set(['/produits/royal-glycero-brillant.webp', '/produits/royal-vinylique-mat.webp'])
+const RGB_DETOURES = new Set(['/produits/royal-glycero-brillant.webp', '/produits/royal-vinylique-mat.webp', '/produits/prince-vinylique.webp'])
 /** Retire les vignettes et place les packshots détourés en tête */
 const sansVignettes = (l: string[]) => {
   const u = [...new Set(l.filter((i) => !i.includes('/_thumb')))]

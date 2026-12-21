@@ -14,12 +14,14 @@ import LigneActualite from '@/components/site/LigneActualite'
 const L = {
   titre: { fr: 'Actualités', en: 'News' },
   intro: {
-    fr: 'Salons, chantiers, conseils techniques et nouveaux produits : les nouvelles du complexe, aussi relayées sur la chaîne WhatsApp SIPPEC.',
+    fr: 'Salons, chantiers, conseils techniques et nouveaux produits : les nouvelles du complexe, aussi relayées sur la chaîne WhatsApp SIPPEC.',
     en: 'Trade fairs, projects, technical advice and new products: news from the complex, also shared on the SIPPEC WhatsApp channel.',
   },
   suivre: { fr: 'Suivre sur WhatsApp', en: 'Follow on WhatsApp' },
   lire: { fr: 'Lire l’article', en: 'Read the article' },
   precedentes: { fr: 'Les précédentes', en: 'Earlier news' },
+  sur: { fr: 'Le journal du complexe · Yopougon', en: 'News from the complex · Yopougon' },
+  une: { fr: 'À la une', en: 'Top story' },
 }
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/actualites'>): Promise<Metadata> {
@@ -40,6 +42,7 @@ export default async function PageActualites({ params }: PageProps<'/[lang]/actu
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         actions={
@@ -53,8 +56,9 @@ export default async function PageActualites({ params }: PageProps<'/[lang]/actu
       />
 
       {/* ── À la une ─────────────────────────────────────────────────── */}
-      <section className="conteneur pb-[clamp(56px,7vw,104px)]">
-        <Link href={chemin(lang, `/actualites/${une.slug}`)} className="group grille items-end">
+      <section className="conteneur py-[clamp(48px,6vw,96px)]" aria-label={L.une[lang]} data-rail={L.une[lang]} data-ton="clair">
+        <p className="sur-page">{L.une[lang]}</p>
+        <Link href={chemin(lang, `/actualites/${une.slug}`)} className="group grille items-end" data-revele="">
           <span className="lg:col-span-7 relative block aspect-[16/10] overflow-hidden rounded-[18px] bg-voile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -82,7 +86,7 @@ export default async function PageActualites({ params }: PageProps<'/[lang]/actu
       </section>
 
       {/* ── Les précédentes, en index ───────────────────────────────── */}
-      <Section aria-labelledby="precedentes" fond="blanc" bord="courbe" className="bande">
+      <Section aria-labelledby="precedentes" fond="blanc" className="bande" data-rail={L.precedentes[lang]} data-ton="clair">
         <div className="conteneur">
         <div className="grille items-start">
           <div className="lg:col-span-8">

@@ -4,13 +4,19 @@ import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { univers, produits, zones, famillesDunUnivers, type UniversId, type ZoneId } from '@/content/catalogue'
-import ListeProduits from '@/components/site/ListeProduits'
+import GrilleProduits from '@/components/peinture/GrilleProduits'
+import { carteProduit } from '@/lib/peinture'
 import EnTete from '@/components/site/EnTete'
 import { localiser, FAMILLES } from '@/content/traductions'
 import { COULEUR_UNIVERS } from '@/components/da/couleurs'
 
 const L = {
   titre: { fr: 'Tous les produits', en: 'All products' },
+  sur: { fr: 'Catalogue · Fabriqué à Yopougon', en: 'Catalogue · Made in Yopougon' },
+  rail: { fr: 'La gamme', en: 'The range' },
+  rendement: { fr: 'Rendement', en: 'Coverage' },
+  cote: { fr: 'À retenir', en: 'Key figure' },
+  fiche: { fr: 'Fiche PDF', en: 'PDF sheet' },
   fil: { fr: 'Produits', en: 'Products' },
   trouver: { fr: 'Je choisis mon produit', en: 'Find my product' },
   fiches: { fr: 'Fiches et certificats', en: 'Data sheets and certificates' },
@@ -111,6 +117,7 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
   return (
     <>
       <EnTete
+        sur={L.sur[lang]}
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
         filLabel={d.nav.fil}
         titre={L.titre[lang]}
@@ -126,8 +133,8 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
           </>
         }
       />
-      <section className="conteneur pb-[clamp(72px,9vw,140px)]">
-        <div className="grille items-start border-t border-encre pt-8">
+      <section className="conteneur pb-[clamp(72px,9vw,140px)]" data-rail={L.rail[lang]} data-ton="clair">
+        <div className="grille items-start pt-2">
           <aside className="lg:col-span-3 grid grid-cols-1 gap-9 lg:sticky lg:top-24">
             <form action={chemin(lang, '/produits')} method="get" role="search" className="champ">
               {metier && <input type="hidden" name="metier" value={metier} />}
@@ -222,7 +229,10 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
               )}
             </div>
             {liste.length ? (
-              <ListeProduits liste={liste} lang={lang} />
+              <GrilleProduits
+                cartes={liste.map((p) => ({ ...carteProduit(p, lang), libelle: p.univers === 'peinture' ? L.rendement[lang] : L.cote[lang] }))}
+                t={{ fiche: L.fiche[lang] }}
+              />
             ) : (
               <div className="border-t border-trait pt-8">
                 <p className="m-0 max-w-[56ch] chapo">{L.vide[lang]}</p>

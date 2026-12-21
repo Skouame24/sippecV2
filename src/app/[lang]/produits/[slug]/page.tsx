@@ -12,7 +12,10 @@ import BoutonAssistant from '@/components/site/BoutonAssistant'
 import FicheCotee from '@/components/da/FicheCotee'
 import TubeMarque from '@/components/da/TubeMarque'
 import { COULEUR_UNIVERS } from '@/components/da/couleurs'
-import ListeProduits from '@/components/site/ListeProduits'
+import GrilleProduits from '@/components/peinture/GrilleProduits'
+import RailSections from '@/components/peinture/RailSections'
+import ScenesPeinture from '@/components/peinture/ScenesPeinture'
+import { carteProduit } from '@/lib/peinture'
 import Section from '@/components/site/Section'
 import Fil from '@/components/site/Fil'
 import DevisCollant from '@/components/site/DevisCollant'
@@ -30,18 +33,24 @@ const L = {
     fr: 'Exemple de référence. Chaque tube porte aussi la date et l’heure de sa production.',
     en: 'Reference example. Every pipe also carries its production date and time.',
   },
-  source: { fr: 'Source : fiche technique SIPPEC', en: 'Source: SIPPEC data sheet' },
+  source: { fr: 'Source : fiche technique SIPPEC', en: 'Source: SIPPEC data sheet' },
   aConfirmer: { fr: 'à confirmer', en: 'to be confirmed' },
-  noteConfirmer: { fr: '« À confirmer » : valeur en cours de vérification avec SIPPEC.', en: '“To be confirmed”: value being checked with SIPPEC.' },
+  noteConfirmer: { fr: '« À confirmer » : valeur en cours de vérification avec SIPPEC.', en: '“To be confirmed”: value being checked with SIPPEC.' },
   memeFamille: { fr: 'Dans la même famille', en: 'In the same family' },
   pdfFr: { fr: '', en: 'The PDF data sheet is in French.' },
   ouUtiliser: { fr: 'Où l’utiliser', en: 'Where to use it' },
   question: { fr: 'Poser une question sur ce produit', en: 'Ask about this product' },
-  questionTexte: { fr: 'Pour quel support convient {p} ? Quel rendement et quelle préparation ?', en: 'Which surfaces is {p} suited to? What coverage and preparation?' },
+  questionTexte: { fr: 'Pour quel support convient {p} ? Quel rendement et quelle préparation ?', en: 'Which surfaces is {p} suited to? What coverage and preparation?' },
   video: { fr: 'Vidéo de démonstration', en: 'Demo video' },
   vue: { fr: 'vue', en: 'view' },
   miseEnOeuvre: { fr: 'Mise en œuvre', en: 'Application' },
   systeme: { fr: 'Le système conseillé', en: 'Recommended system' },
+  railFiche: { fr: 'Le produit', en: 'The product' },
+  railMarquage: { fr: 'Le marquage', en: 'The marking' },
+  railTableau: { fr: 'Les dimensions', en: 'Dimensions' },
+  rendement: { fr: 'Rendement', en: 'Coverage' },
+  cote: { fr: 'À retenir', en: 'Key figure' },
+  fichePdf: { fr: 'Fiche PDF', en: 'PDF sheet' },
   systemeIntro: { fr: 'L’ordre d’application indiqué par SIPPEC pour ce produit.', en: 'The application order SIPPEC gives for this product.' },
   espaces: { interieur: { fr: 'Intérieur', en: 'Interior' }, exterieur: { fr: 'Extérieur', en: 'Exterior' } },
   format: { fr: 'Conditionnement', en: 'Packaging' },
@@ -142,7 +151,9 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
 
   return (
     <>
-      <section className="conteneur pt-7 lg:pt-9 pb-[clamp(56px,7vw,104px)]">
+      <RailSections />
+      <ScenesPeinture />
+      <section className="conteneur pt-7 lg:pt-9 pb-[clamp(56px,7vw,104px)]" data-rail={L.railFiche[lang]} data-ton="clair">
         <Fil
           label={d.nav.fil}
           etapes={[
@@ -157,7 +168,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
             <FicheCotee nom={l.nom} logo={p.logo} cotes={cotes} medias={[...medias, ...videos]} libelles={{ video: L.video[lang], vue: L.vue[lang] }} />
           </div>
           <div className="lg:col-span-5 max-lg:mt-10 lg:pt-2">
-            <p className="m-0 surtitre flex items-center gap-2.5">
+            <p className="m-0 sur-page flex items-center gap-2.5">
               <span aria-hidden="true" className="size-2.5 rounded-[1px]" style={{ background: COULEUR_UNIVERS[u.id] }} />
               {tr(u.nom, lang)}, {l.famille}
             </p>
@@ -215,7 +226,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       </section>
 
       {p.marquage && dims && (
-        <Section fond="blanc" bord="courbe" className="bande" aria-labelledby="titre-marquage">
+        <Section fond="blanc" className="bande" aria-labelledby="titre-marquage" data-rail={L.railMarquage[lang]} data-ton="clair">
           <div className="conteneur">
             <div className="grille items-end">
               <h2 id="titre-marquage" className="t-section m-0 lg:col-span-7">
@@ -249,7 +260,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {p.marquage && !dims && (
-        <Section fond="encre" bord="dents">
+        <Section fond="encre">
           <div className="conteneur py-6 grid gap-2 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:items-baseline">
             <p className="m-0 text-[14px] text-[#c9cccc]">{L.marquage[lang]}</p>
             <div>
@@ -261,7 +272,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {l.systeme.length > 0 && (
-        <Section fond="ivoire" bord="dents" className="bande" aria-labelledby="systeme-titre">
+        <Section fond="voile" className="bande" aria-labelledby="systeme-titre" data-rail={L.systeme[lang]} data-ton="clair">
         <div className="conteneur">
           <div className="grille items-end">
             <h2 id="systeme-titre" className="t-section m-0 lg:col-span-7">
@@ -274,9 +285,9 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
               const cible = produits.find((x) => x.images.includes(e.image))
               const contenu = (
                 <>
-                  <span className="block aspect-[4/3] rounded-[18px] bg-blanc overflow-hidden shadow-[0_18px_34px_-24px_rgb(26_28_31/0.5)] transition-transform duration-500 ease-[var(--ease-rigide)] group-hover:-translate-y-1">
+                  <span className="block aspect-[4/3] bg-blanc overflow-hidden border border-trait transition-colors duration-300 group-hover:border-encre">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={mini(e.image)} alt="" loading="lazy" className="size-full object-contain p-4" />
+                    <img src={mini(e.image)} alt="" loading="lazy" className="size-full object-contain p-5 transition-transform duration-700 ease-[var(--ease-rigide)] group-hover:scale-[1.06] group-hover:-translate-y-1" />
                   </span>
                   <span className="flex items-baseline gap-3 mt-4 border-t border-encre pt-3">
                     <span className="num text-[1.6rem] leading-none text-orange-fonce">{k + 1}</span>
@@ -285,7 +296,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
                 </>
               )
               return (
-                <li key={k}>
+                <li key={k} data-revele="" style={{ ['--i' as string]: k }}>
                   {cible ? (
                     <Link href={chemin(lang, `/produits/${cible.slug}`)} className="group block">
                       {contenu}
@@ -302,14 +313,14 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {infos.length > 0 && (
-        <Section fond="blanc" bord="courbe" sens={-1} className="bande" aria-labelledby="mise-titre">
+        <Section fond="blanc" className="bande" aria-labelledby="mise-titre" data-rail={L.miseEnOeuvre[lang]} data-ton="clair">
           <div className="conteneur">
             <h2 id="mise-titre" className="t-section m-0">
               {L.miseEnOeuvre[lang]}
             </h2>
             <dl className="mt-[clamp(32px,4vw,56px)] m-0 columns-1 md:columns-2 lg:columns-3 gap-x-[var(--gouttiere)]">
               {infos.map((k) => (
-                <div key={k} className="rounded-[18px] bg-platre p-5 mb-[var(--gouttiere)] break-inside-avoid">
+                <div key={k} className="border-t border-encre pt-4 pb-6 mb-[var(--gouttiere)] break-inside-avoid">
                   <dt className="t-titre">{LIBELLES_INFOS[k][lang]}</dt>
                   <dd className="m-0 mt-3 text-[15px] leading-relaxed whitespace-pre-line">{nettoyer(l.infos[k]!)}</dd>
                 </div>
@@ -320,12 +331,12 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {(l.caracteristiques || l.usages || p.normes) && (
-        <Section fond="platre" bord="courbe" className="bande">
-        <div className="conteneur">
+        <Section fond="platre" className="bande" aria-label={L.caracteristiques[lang]} data-rail={L.caracteristiques[lang]} data-ton="clair">
+        <div className="conteneur grille items-start">
           {l.caracteristiques && (
             <div className="lg:col-span-7">
               <h2 className="t-bloc m-0">{L.caracteristiques[lang]}</h2>
-              <dl className="panneau mt-6 m-0 px-[clamp(16px,2vw,28px)] py-1">
+              <dl className="mt-6 m-0 border-t border-encre">
                 {l.caracteristiques.map(([k, v]) => (
                   <div key={k} className="grid gap-1 sm:grid-cols-[15rem_minmax(0,1fr)] py-3.5 border-b border-trait last:border-b-0">
                     <dt className="second text-[15px]">{k}</dt>
@@ -339,9 +350,9 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
             {l.usages && (
               <div>
                 <h2 className="t-bloc m-0">{L.usages[lang]}</h2>
-                <ul className="panneau mt-6 m-0 px-5 py-1 list-none">
+                <ul className="mt-6 m-0 p-0 list-none border-t border-encre">
                   {l.usages.map((x) => (
-                    <li key={x} className="py-3 border-b border-trait last:border-b-0 text-[15px]">
+                    <li key={x} className="py-3 border-b border-trait text-[15px]">
                       {x}
                     </li>
                   ))}
@@ -353,7 +364,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
                 <h2 className="t-bloc m-0">{L.normes[lang]}</h2>
                 <ul className="mt-6 m-0 p-0 list-none flex flex-wrap gap-2">
                   {p.normes.map((x) => (
-                    <li key={x} className="rounded-[12px] bg-encre text-platre px-3.5 py-2 font-titre font-semibold text-[1.15rem] leading-tight">
+                    <li key={x} className="border border-encre px-3.5 py-2 font-titre font-semibold text-[1.1rem] leading-tight">
                       {nomNorme(x, lang)}
                     </li>
                   ))}
@@ -366,11 +377,11 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {l.tableau && (
-        <section className="conteneur pb-[clamp(56px,7vw,104px)]" aria-labelledby="tableau-titre">
+        <section className="conteneur py-[clamp(56px,7vw,104px)]" aria-labelledby="tableau-titre" data-rail={L.railTableau[lang]} data-ton="clair">
           <h2 id="tableau-titre" className="t-bloc m-0">
             {l.tableau.titre}
           </h2>
-          <div className="panneau mt-6 overflow-x-auto px-[clamp(10px,1.6vw,22px)] py-2" tabIndex={0} role="region" aria-labelledby="tableau-titre">
+          <div className="mt-6 overflow-x-auto border-t border-encre" tabIndex={0} role="region" aria-labelledby="tableau-titre">
             <table className="w-full border-collapse text-[15px]">
               <thead>
                 <tr>
@@ -409,11 +420,12 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       )}
 
       {voisins.length > 0 && (
-        <section className="conteneur pb-[clamp(72px,9vw,140px)]">
-          <h2 className="t-bloc m-0 mb-6">{L.memeFamille[lang]}</h2>
-          <div className="panneau px-[clamp(14px,1.8vw,26px)] py-2">
-            <ListeProduits liste={voisins} lang={lang} famille={false} />
-          </div>
+        <section className="conteneur py-[clamp(72px,9vw,140px)]" aria-label={L.memeFamille[lang]} data-rail={L.memeFamille[lang]} data-ton="clair">
+          <h2 className="t-section m-0 mb-[clamp(28px,3vw,44px)]">{L.memeFamille[lang]}</h2>
+          <GrilleProduits
+            cartes={voisins.map((v) => ({ ...carteProduit(v, lang), libelle: v.univers === 'peinture' ? L.rendement[lang] : L.cote[lang] }))}
+            t={{ fiche: L.fichePdf[lang] }}
+          />
         </section>
       )}
       <DevisCollant href={chemin(lang, `/devis?produit=${p.slug}`)} texte={L.devis[lang]} cible="devis-fiche" />

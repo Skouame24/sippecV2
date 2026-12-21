@@ -6,10 +6,10 @@ import Newsletter from './Newsletter'
 const T = {
   fr: {
     titre: 'Les actualités sur WhatsApp',
-    texte: 'Nouveaux produits, salons, conseils de chantier : suivez la chaîne SIPPEC, sans inscription.',
+    texte: 'Nouveaux produits, salons, conseils de chantier : suivez la chaîne SIPPEC, sans inscription.',
     cta: 'Suivre la chaîne',
     titreLettre: 'Les actualités par e-mail',
-    texteLettre: 'Nouveaux produits, salons, conseils de chantier : recevez la lettre SIPPEC.',
+    texteLettre: 'Nouveaux produits, salons, conseils de chantier : recevez la lettre SIPPEC.',
     nl: { label: 'Votre adresse e-mail', placeholder: 'Votre adresse e-mail', envoyer: 'S’inscrire', merci: 'C’est noté, à bientôt.' },
   },
   en: {

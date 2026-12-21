@@ -141,7 +141,7 @@ function epaisseur(q: string, lang: Locale): string | null {
     .filter(Boolean)
     .join(', ')
   return fr
-    ? `Tube PVC-U pression Ø${ligne[0]}, épaisseur de paroi selon la pression : ${liste}. Détail sur la [fiche technique](${fiche}).`
+    ? `Tube PVC-U pression Ø${ligne[0]}, épaisseur de paroi selon la pression : ${liste}. Détail sur la [fiche technique](${fiche}).`
     : `PVC-U pressure pipe Ø${ligne[0]}, wall thickness by pressure: ${liste}. Details on the [data sheet](${fiche}).`
 }
 
@@ -149,20 +149,20 @@ const commercial = servicesContact.find((s) => s.id === 'commercial')?.tel ?? co
 
 const TEXTES = {
   fr: {
-    prix: `Les prix ne sont pas publiés en ligne : ils dépendent des quantités, du conditionnement et du lieu de livraison. Faites une demande de devis, le service commercial vous répond sous 24 heures : [Demander un devis](/fr/devis). Vous pouvez aussi appeler le ${commercial}.`,
-    devis: `Pour un devis, décrivez votre besoin et joignez vos plans ou métrés ici : [Demander un devis](/fr/devis). Réponse sous 24 heures, par le service local ou le service export selon votre pays.`,
-    contact: `SIPPEC, ${contact.adresse.join(', ')}. Standard ${contact.standard}, service commercial ${commercial}, e-mail ${contact.email}. Tous les services : [Contacts](/fr/contact).`,
-    export: `SIPPEC livre aussi ${paysExport.map((p) => p.fr).join(', ')}. Le service export vous répond : [Service commercial et export](/fr/contact#export), ou faites directement une [demande de devis](/fr/devis).`,
-    reclamation: `Gardez un échantillon du produit, relevez son numéro de lot (BN) et remplissez le formulaire de réclamation avec vos photos : [Garanties et réclamations](/fr/garanties#reclamation). Le service qualité répond sous 72 heures ouvrées.`,
+    prix: `Les prix ne sont pas publiés en ligne : ils dépendent des quantités, du conditionnement et du lieu de livraison. Faites une demande de devis, le service commercial vous répond sous 24 heures : [Demander un devis](/fr/devis). Vous pouvez aussi appeler le ${commercial}.`,
+    devis: `Pour un devis, décrivez votre besoin et joignez vos plans ou métrés ici : [Demander un devis](/fr/devis). Réponse sous 24 heures, par le service local ou le service export selon votre pays.`,
+    contact: `SIPPEC, ${contact.adresse.join(', ')}. Standard ${contact.standard}, service commercial ${commercial}, e-mail ${contact.email}. Tous les services : [Contacts](/fr/contact).`,
+    export: `SIPPEC livre aussi ${paysExport.map((p) => p.fr).join(', ')}. Le service export vous répond : [Service commercial et export](/fr/contact#export), ou faites directement une [demande de devis](/fr/devis).`,
+    reclamation: `Gardez un échantillon du produit, relevez son numéro de lot (BN) et remplissez le formulaire de réclamation avec vos photos : [Garanties et réclamations](/fr/garanties#reclamation). Le service qualité répond sous 72 heures ouvrées.`,
     emploi: `Les offres en cours et la candidature spontanée sont sur la page [Carrières](/fr/carrieres).`,
-    academie: `La SIPPEC Académie forme gratuitement peintres et plombiers, en Côte d’Ivoire et au Burkina Faso : [SIPPEC Académie](/fr/academie).`,
-    fiches: `Les fiches techniques disponibles se téléchargent en PDF, sans inscription ; les certificats s’obtiennent sur demande : [Fiches et certificats](/fr/documents).`,
+    academie: `La SIPPEC Académie forme gratuitement peintres et plombiers, en Côte d’Ivoire et au Burkina Faso : [SIPPEC Académie](/fr/academie).`,
+    fiches: `Les fiches techniques disponibles se téléchargent en PDF, sans inscription ; les certificats s’obtiennent sur demande : [Fiches et certificats](/fr/documents).`,
     couleur: `Essayez les teintes sur un mur ou une façade et téléchargez la fiche couleur avec le [simulateur de couleurs](/fr/simulateur). La référence Pantone exacte est communiquée par le service commercial.`,
     quantite: `La [calculette peinture](/fr/calculette) donne les quantités de fixateur, d’enduit et de peinture à partir des dimensions de vos murs.`,
-    trouve: 'Voici ce que je trouve dans le catalogue SIPPEC :',
+    trouve: 'Voici ce que je trouve dans le catalogue SIPPEC :',
     suite: 'Chaque page produit donne la fiche technique. Pour les quantités et un prix, [demandez un devis](/fr/devis).',
-    rien: `Je n’ai pas trouvé de produit correspondant. Essayez avec un usage (« eau potable », « façade », « carrelage ») ou un nom de produit (« Royal », « PEHD », « Starcol »). Vous pouvez aussi [choisir votre produit en quelques questions](/fr/trouver) ou appeler le service commercial au ${commercial}.`,
-    bonjour: 'Bonjour. Je réponds aux questions sur les produits SIPPEC : usages, caractéristiques, fiches techniques, mise en œuvre. Que préparez-vous ?',
+    rien: `Je n’ai pas trouvé de produit correspondant. Essayez avec un usage (« eau potable », « façade », « carrelage ») ou un nom de produit (« Royal », « PEHD », « Starcol »). Vous pouvez aussi [choisir votre produit en quelques questions](/fr/trouver) ou appeler le service commercial au ${commercial}.`,
+    bonjour: 'Bonjour. Je réponds aux questions sur les produits SIPPEC : usages, caractéristiques, fiches techniques, mise en œuvre. Que préparez-vous ?',
   },
   en: {
     prix: `Prices are not published online: they depend on quantities, packaging and delivery location. Request a quote and the sales team answers within 24 hours: [Request a quote](/en/devis). You can also call ${commercial}.`,

@@ -26,7 +26,7 @@ const L = {
   ville: { fr: 'Ville', en: 'City' },
   demande: { fr: 'Votre demande', en: 'Your request' },
   produits: { fr: 'Produits concernés', en: 'Products' },
-  produitsAide: { fr: 'Noms, diamètres, teintes : ce que vous savez déjà.', en: 'Names, diameters, colours: whatever you already know.' },
+  produitsAide: { fr: 'Noms, diamètres, teintes : ce que vous savez déjà.', en: 'Names, diameters, colours: whatever you already know.' },
   surface: { fr: 'Surface à traiter', en: 'Area to cover' },
   surfaceAide: { fr: 'Le service commercial en déduit les quantités.', en: 'Our sales team works out the quantities from it.' },
   besoin: { fr: 'Quantités, chantier, délais', en: 'Quantities, project, timing' },
@@ -47,14 +47,14 @@ const L = {
   serviceLocal: { fr: 'Commercial Côte d’Ivoire', en: 'Côte d’Ivoire sales' },
   serviceExport: { fr: 'Export', en: 'Export' },
   autre: { fr: 'Faire une autre demande', en: 'Make another request' },
-  erreurs: { fr: 'Le formulaire contient des erreurs : corrigez les champs signalés.', en: 'Some fields need fixing: see the messages below.' },
+  erreurs: { fr: 'Le formulaire contient des erreurs : corrigez les champs signalés.', en: 'Some fields need fixing: see the messages below.' },
 }
 
 const MSG = {
   fr: {
     nom: 'Indiquez votre nom.',
     email: 'Indiquez une adresse e-mail valide, par exemple nom@entreprise.ci.',
-    besoin: 'Décrivez votre besoin en quelques mots : produits, quantités, chantier.',
+    besoin: 'Décrivez votre besoin en quelques mots : produits, quantités, chantier.',
     surface: 'La surface s’écrit en chiffres, par exemple 120 ou 85,5.',
     fichiers: 'Joignez au plus 3 fichiers PDF, JPG ou PNG de 4 Mo chacun.',
   },
@@ -150,6 +150,7 @@ export default function FormulaireDevis({
   const [survol, setSurvol] = useState(false)
   const [apercus, setApercus] = useState<string[]>([])
   const choisir = useRef<HTMLInputElement>(null)
+  const formulaire = useRef<HTMLFormElement>(null)
   const conf = useRef<HTMLDivElement>(null)
   const m = MSG[lang]
   const [paysChoisi, setPaysChoisi] = useState(pays[0]?.nom ?? '')
@@ -174,6 +175,12 @@ export default function FormulaireDevis({
     if (confirme) conf.current?.focus()
   }, [confirme])
 
+  // Envoi refusé : le curseur va sur le premier champ à corriger, comme les autres formulaires du site
+  useEffect(() => {
+    if (etat.ok || !Object.keys(etat.erreurs).length) return
+    formulaire.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+  }, [etat])
+
   const marquer = (nom: string, e: Etat, msg?: string) => setLocaux((x) => ({ ...x, [nom]: { etat: e, msg } }))
   const etatDe = (nom: string): Etat => (serveur[nom as keyof typeof serveur] ? 'erreur' : (locaux[nom]?.etat ?? ''))
   const msgDe = (nom: string) => serveur[nom as keyof typeof serveur] ?? locaux[nom]?.msg
@@ -190,10 +197,10 @@ export default function FormulaireDevis({
       const texte =
         r.min === r.max
           ? lang === 'fr'
-            ? `Le numéro compte ${r.min} chiffres, il en manque ${manque}. Exemple : ${r.exemple}.`
+            ? `Le numéro compte ${r.min} chiffres, il en manque ${manque}. Exemple : ${r.exemple}.`
             : `The number has ${r.min} digits, ${manque} missing. Example: ${r.exemple}.`
           : lang === 'fr'
-            ? `Numéro trop court : indicatif du pays compris, par exemple ${r.exemple}.`
+            ? `Numéro trop court : indicatif du pays compris, par exemple ${r.exemple}.`
             : `Number too short: include the country code, for example ${r.exemple}.`
       marquer('telephone', 'erreur', texte)
       return
@@ -257,6 +264,7 @@ export default function FormulaireDevis({
 
   return (
     <form
+      ref={formulaire}
       key={cle}
       noValidate
       className="grid gap-[clamp(40px,5vw,64px)]"

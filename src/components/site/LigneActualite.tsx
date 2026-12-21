@@ -7,7 +7,7 @@ import { dateLongue } from '@/lib/dates'
 export default function LigneActualite({ a, lang }: { a: Actualite; lang: Locale }) {
   const date = dateLongue(a, lang)
   return (
-    <li className="border-b border-trait">
+    <li className="border-b border-trait" data-revele="">
       <Link
         href={chemin(lang, `/actualites/${a.slug}`)}
         className="group grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[9.5rem_minmax(0,1fr)_168px] gap-x-[var(--gouttiere)] py-6 items-start transition-[padding,background-color] duration-300 ease-[var(--ease-rigide)] hover:bg-blanc hover:px-3"

@@ -8,8 +8,22 @@ import SiteHeader from '@/components/site/SiteHeader'
 import SiteFooter from '@/components/site/SiteFooter'
 import DefilementDoux from '@/components/site/DefilementDoux'
 import Assistant from '@/components/site/Assistant'
+import ContactFlottant from '@/components/vitrine/ContactFlottant'
 
-// Direction artistique validée le 16/12/2026 : Khand (titres, chiffres, cotes), Switzer (texte), Doto (marquage).
+// Refonte du 19/12/2026 : Geomanist, la police des brochures et du site sippec.ci (licence web à confirmer, A-CONFIRMER.md).
+const geomanist = localFont({
+  src: [
+    { path: '../../fonts/Geomanist-Light.otf', weight: '300' },
+    { path: '../../fonts/Geomanist-Book.otf', weight: '400' },
+    { path: '../../fonts/Geomanist-Regular.otf', weight: '450 500' },
+    { path: '../../fonts/Geomanist-Medium.otf', weight: '600 800' },
+    { path: '../../fonts/Geomanist-Black.otf', weight: '900' },
+  ],
+  variable: '--font-geomanist',
+  display: 'swap',
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+})
+// Polices de la direction du 16/12/2026, gardées pour les composants qui les emploient encore : Khand, Switzer, Doto (marquage).
 // Khand et Switzer : Fontshare, licence ITF Free Font ; Doto : Google Fonts, licence OFL. Fichiers servis par le site.
 const khand = localFont({
   src: [
@@ -50,8 +64,15 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     metadataBase: new URL('https://www.sippec.ci'),
     title: { default: d.meta.titre, template: '%s | SIPPEC' },
     description: d.meta.description,
-    alternates: { languages: { fr: '/fr', en: '/en' } },
-    openGraph: { siteName: 'SIPPEC', locale: lang === 'fr' ? 'fr_CI' : 'en_GB', type: 'website' },
+    // Les versions FR et EN de chaque page sont déclarées dans le plan du site (sitemap.ts) :
+    // ici, elles auraient renvoyé toutes les pages vers l'accueil.
+    openGraph: {
+      siteName: 'SIPPEC',
+      locale: lang === 'fr' ? 'fr_CI' : 'en_GB',
+      type: 'website',
+      images: [{ url: `/media/og-${lang}.jpg`, width: 1200, height: 630, alt: d.meta.titre }],
+    },
+    twitter: { card: 'summary_large_image' },
     icons: { icon: '/favicon.ico' },
   }
 }
@@ -62,7 +83,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const d = await getDictionary(lang)
 
   return (
-    <html lang={lang} className={`${khand.variable} ${switzer.variable} ${doto.variable}`}>
+    <html lang={lang} className={`${geomanist.variable} ${khand.variable} ${switzer.variable} ${doto.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <a
           href="#contenu"
@@ -76,6 +97,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         </main>
         <SiteFooter lang={lang} d={d} />
         <Assistant lang={lang} />
+        <ContactFlottant lang={lang} />
         <DefilementDoux />
       </body>
     </html>

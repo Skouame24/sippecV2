@@ -1,13 +1,13 @@
 'use client'
 
-import { startTransition, useActionState } from 'react'
+import { startTransition, useActionState, useId } from 'react'
 import { inscrireNewsletter, type EtatFormulaire } from '@/app/[lang]/formulaires'
 
 const initial: EtatFormulaire = { ok: false, erreurs: {} }
 
 export default function Newsletter({ lang, textes, sombre = false }: { lang: 'fr' | 'en'; textes: { label: string; placeholder: string; envoyer: string; merci: string }; sombre?: boolean }) {
   const [etat, envoyer, enCours] = useActionState(inscrireNewsletter, initial)
-  const id = `nl-${sombre ? 's' : 'c'}`
+  const id = `nl${useId().replace(/:/g, '')}`
   if (etat.ok) {
     return (
       <p role="status" className={`m-0 text-[15px] font-semibold ${sombre ? 'text-platre' : ''}`}>

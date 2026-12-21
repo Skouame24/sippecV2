@@ -16,12 +16,14 @@ import Formulaire, { type Champ } from '@/components/site/Formulaire'
 const L = {
   titre: { fr: 'Garanties et réclamations', en: 'Guarantees and claims' },
   intro: {
-    fr: 'Chaque lot est contrôlé au laboratoire avant de quitter le complexe de Yopougon. Si un produit ne vous donne pas satisfaction, signalez-le : le service qualité vous répond sous 72 heures ouvrées.',
+    fr: 'Chaque lot est contrôlé au laboratoire avant de quitter le complexe de Yopougon. Si un produit ne vous donne pas satisfaction, signalez-le : le service qualité vous répond sous 72 heures ouvrées.',
     en: 'Every batch is checked in the lab before it leaves the Yopougon complex. If a product lets you down, tell us: the quality team answers within 72 working hours.',
   },
   reclamer: { fr: 'Faire une réclamation', en: 'Make a claim' },
   documents: { fr: 'Fiches et certificats', en: 'Data sheets and certificates' },
   engagements: { fr: 'Nos engagements', en: 'Our commitments' },
+  sur: { fr: 'Qualité · Réponse sous 72 h ouvrées', en: 'Quality · Answer within 72 working hours' },
+  railReclamation: { fr: 'Réclamation', en: 'Claim' },
   preuves: { fr: 'Ce qui le prouve', en: 'The proof' },
   preuvesTexte: {
     fr: 'Des certifications délivrées par des organismes indépendants, et des laboratoires de contrôle pour chaque métier.',
@@ -40,15 +42,15 @@ const L = {
     fr: 'Trois étapes, et votre dossier arrive directement au service qualité, avec un numéro de suivi.',
     en: 'Three steps, and your claim goes straight to the quality team, with a tracking number.',
   },
-  ouLot: { fr: 'Où trouver le numéro de lot ?', en: 'Where is the batch number?' },
-  lotPeinture: { fr: 'Sur un seau : sur le couvercle ou l’étiquette, à côté des dates.', en: 'On a bucket: on the lid or the label, next to the dates.' },
-  lotTube: { fr: 'Sur un tube : dans le marquage imprimé le long du tube.', en: 'On a pipe: in the marking printed along the pipe.' },
+  ouLot: { fr: 'Où trouver le numéro de lot ?', en: 'Where is the batch number?' },
+  lotPeinture: { fr: 'Sur un seau : sur le couvercle ou l’étiquette, à côté des dates.', en: 'On a bucket: on the lid or the label, next to the dates.' },
+  lotTube: { fr: 'Sur un tube : dans le marquage imprimé le long du tube.', en: 'On a pipe: in the marking printed along the pipe.' },
   formulaire: { fr: 'Votre réclamation', en: 'Your claim' },
   succes: {
     fr: 'Votre réclamation est enregistrée. Le service qualité vous répond sous 72 heures ouvrées. Gardez le produit et votre preuve d’achat.',
     en: 'Your claim is recorded. The quality team will answer within 72 working hours. Keep the product and your proof of purchase.',
   },
-  urgence: { fr: 'Un problème sur un chantier en cours ?', en: 'A problem on a live site?' },
+  urgence: { fr: 'Un problème sur un chantier en cours ?', en: 'A problem on a live site?' },
   urgenceTexte: { fr: 'Appelez le service commercial, qui alerte la qualité.', en: 'Call the sales team, who will alert quality control.' },
 }
 
@@ -110,9 +112,11 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         image="/media/covers/garantie-cover.webp"
+        format="cote"
         actions={
           <>
             <a href="#reclamation" className="btn">
@@ -126,14 +130,14 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
       />
 
       {/* ── Engagements ─────────────────────────────────────────────── */}
-      <section aria-labelledby="engagements" className="conteneur pb-[clamp(72px,9vw,140px)]">
+      <section aria-labelledby="engagements" className="conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.engagements[lang]} data-ton="clair">
         <div className="grille items-start">
           <h2 id="engagements" className="lg:col-span-4 t-section m-0">
             {L.engagements[lang]}
           </h2>
           <ul className="lg:col-span-8 m-0 p-0 list-none grid gap-x-[var(--gouttiere)] sm:grid-cols-2 max-lg:mt-8">
             {engagements.map((e) => (
-              <li key={e.nom.fr} className="border-t border-encre pt-4 pb-8">
+              <li key={e.nom.fr} className="border-t border-encre pt-4 pb-8" data-revele="">
                 <h3 className="t-titre m-0">{tr(e.nom, lang)}</h3>
                 <p className="mt-2.5 mb-0 second max-w-[44ch]">{tr(e.texte, lang)}</p>
               </li>
@@ -143,7 +147,7 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
       </section>
 
       {/* ── Ce qui le prouve : laboratoires et certifications ───────── */}
-      <Section fond="blanc" bord="courbe" aria-labelledby="preuves" className="bande">
+      <Section fond="blanc" aria-labelledby="preuves" className="bande" data-rail={L.preuves[lang]} data-ton="clair">
         <div className="conteneur">
           <div className="grille items-end">
             <h2 id="preuves" className="lg:col-span-6 t-section m-0">
@@ -153,8 +157,8 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
           </div>
           <div className="mt-[clamp(32px,4vw,56px)] grid gap-x-[var(--gouttiere)] gap-y-8 md:grid-cols-2">
             {L.labo.map((l) => (
-              <figure key={l.image} className="m-0">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-platre">
+              <figure key={l.image} className="m-0" data-revele="">
+                <div className="relative aspect-[16/10] overflow-hidden bg-platre">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={l.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
                 </div>
@@ -162,7 +166,7 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
               </figure>
             ))}
           </div>
-          <div className="mt-[clamp(40px,5vw,72px)] overflow-x-auto rounded-[22px] bg-platre px-[clamp(16px,2.2vw,32px)] py-2">
+          <div className="mt-[clamp(40px,5vw,72px)] overflow-x-auto" data-revele="">
             <table className="w-full min-w-[36rem] text-left border-collapse">
               <thead>
                 <tr className="border-b border-encre text-[14px] second">
@@ -203,7 +207,7 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
       </Section>
 
       {/* ── Réclamation : trois étapes, puis le dossier ─────────────── */}
-      <Section id="reclamation" fond="platre" bord="dents" aria-labelledby="reclamation-titre" className="scroll-mt-24 bande">
+      <Section id="reclamation" fond="voile" aria-labelledby="reclamation-titre" className="scroll-mt-24 bande" data-rail={L.railReclamation[lang]} data-ton="clair">
         <div className="conteneur">
         <div className="grille items-end">
           <h2 id="reclamation-titre" className="lg:col-span-7 t-section m-0">
@@ -213,8 +217,8 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
         </div>
         <ol className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grid gap-x-[var(--gouttiere)] gap-y-10 md:grid-cols-3">
           {etapesReclamation.map((e, i) => (
-            <li key={e.image}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-voile">
+            <li key={e.image} data-revele="" style={{ ['--i' as string]: i }}>
+              <div className="relative aspect-[4/3] overflow-hidden bg-platre">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={e.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
               </div>

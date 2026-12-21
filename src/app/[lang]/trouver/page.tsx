@@ -13,13 +13,15 @@ import Trouver from '@/components/site/Trouver'
 const L = {
   titre: { fr: 'Je choisis mon produit', en: 'Find my product' },
   intro: {
-    fr: 'Trois questions sur votre chantier : où, sur quel ouvrage, pour quel usage. Vous obtenez les produits SIPPEC qui conviennent, avec leur fiche technique.',
+    fr: 'Trois questions sur votre chantier : où, sur quel ouvrage, pour quel usage. Vous obtenez les produits SIPPEC qui conviennent, avec leur fiche technique.',
     en: 'Three questions about your project: where, on what, and what for. You get the SIPPEC products that fit, with their data sheets.',
   },
-  parcourir: { fr: 'Vous préférez tout parcourir ?', en: 'Rather browse everything?' },
+  parcourir: { fr: 'Vous préférez tout parcourir ?', en: 'Rather browse everything?' },
   catalogue: { fr: 'Le catalogue complet', en: 'The full catalogue' },
   catalogueTexte: { fr: 'Tous les produits, filtrés par métier et par usage.', en: 'Every product, filtered by business line and use.' },
   produits: { fr: 'produits', en: 'products' },
+  sur: { fr: 'Trois questions · Les bons produits', en: 'Three questions · The right products' },
+  questions: { fr: 'Les questions', en: 'Questions' },
 }
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/trouver'>): Promise<Metadata> {
@@ -35,23 +37,23 @@ export default async function PageTrouver({ params }: PageProps<'/[lang]/trouver
 
   return (
     <>
-      <EnTete fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} titre={L.titre[lang]} intro={L.intro[lang]} />
+      <EnTete fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
 
-      <section className="conteneur pb-[clamp(72px,9vw,140px)]">
+      <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.questions[lang]} data-rail={L.questions[lang]} data-ton="clair">
         <Trouver destinations={donneesTrouver(lang)} metiers={nomsMetiers(lang)} textes={TEXTES_TROUVER[lang]} devisHref={chemin(lang, '/devis')} />
       </section>
 
       {/* ── Parcourir : les deux destinations et le catalogue ───────── */}
-      <Section fond="voile" bord="courbe" className="bande" aria-labelledby="parcourir">
+      <Section fond="voile" className="bande" aria-labelledby="parcourir" data-rail={L.parcourir[lang]} data-ton="clair">
         <div className="conteneur">
           <h2 id="parcourir" className="t-section m-0">
             {L.parcourir[lang]}
           </h2>
           <ul className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grille gap-y-10">
             {destinations.map((x) => (
-              <li key={x.id} className="lg:col-span-4">
+              <li key={x.id} className="lg:col-span-4" data-revele="">
                 <Link href={chemin(lang, `/solutions/${x.id}`)} className="group block">
-                  <span className="block relative aspect-[4/3] overflow-hidden rounded-[18px] bg-platre">
+                  <span className="block relative aspect-[4/3] overflow-hidden bg-platre">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={IMAGE_DESTINATION[x.id]}
@@ -65,7 +67,7 @@ export default async function PageTrouver({ params }: PageProps<'/[lang]/trouver
                 </Link>
               </li>
             ))}
-            <li className="lg:col-span-4">
+            <li className="lg:col-span-4" data-revele="" style={{ ['--i' as string]: 2 }}>
               <Link href={chemin(lang, '/produits')} className="group flex flex-col h-full min-h-[16rem] justify-between bg-encre text-platre rounded-[2px] p-[clamp(24px,2.6vw,40px)]">
                 <span className="flex items-baseline gap-3">
                   <span className="num text-[clamp(4rem,7vw,7rem)] leading-[0.8]">{produits.length}</span>

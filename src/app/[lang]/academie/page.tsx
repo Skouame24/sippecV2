@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { momentsAcademie, imagesAcademie } from '@/content/site'
-import { chiffres } from '@/content/entreprise'
+import { chiffres, milliers } from '@/content/entreprise'
 import { inscrireAcademie } from '../formulaires'
 import { textesFormulaire } from '@/lib/textes-formulaires'
 import EnTete from '@/components/site/EnTete'
@@ -15,13 +15,15 @@ const L = {
   titre: { fr: 'SIPPEC Académie', en: 'SIPPEC Academy' },
   intro: {
     fr: `Depuis 2018, l’Académie forme gratuitement les peintres et les plombiers aux bons gestes et aux bons produits. ${chiffres.academiciens} artisans formés en Côte d’Ivoire et au Burkina Faso.`,
-    en: `Since 2018, the Academy has trained painters and plumbers free of charge in the right techniques and the right products. ${chiffres.academiciens} tradespeople trained in Côte d’Ivoire and Burkina Faso.`,
+    en: `Since 2018, the Academy has trained painters and plumbers free of charge in the right techniques and the right products. ${milliers(chiffres.academiciens, 'en')} tradespeople trained in Côte d’Ivoire and Burkina Faso.`,
   },
   inscrire: { fr: 'S’inscrire à une session', en: 'Sign up for a session' },
   lire: { fr: 'Lire la vidéo', en: 'Play the video' },
   videoLancement: { fr: 'Le lancement de l’Académie', en: 'The Academy launch' },
   videoBurkina: { fr: 'L’Académie au Burkina Faso', en: 'The Academy in Burkina Faso' },
-  pour: { fr: 'Pour qui ?', en: 'Who is it for?' },
+  pour: { fr: 'Pour qui ?', en: 'Who is it for?' },
+  sur: { fr: 'Formation gratuite · Peintres et plombiers', en: 'Free training · Painters and plumbers' },
+  railPour: { fr: 'Pour qui', en: 'Who it is for' },
   publics: [
     {
       nom: { fr: 'Peintres', en: 'Painters' },
@@ -47,7 +49,7 @@ const L = {
   gratuit: { fr: 'Gratuit', en: 'Free' },
   inscription: { fr: 'Inscription', en: 'Sign up' },
   inscriptionTexte: {
-    fr: 'Laissez votre numéro : l’équipe de l’Académie vous appelle pour la prochaine session près de chez vous. La formation est gratuite.',
+    fr: 'Laissez votre numéro : l’équipe de l’Académie vous appelle pour la prochaine session près de chez vous. La formation est gratuite.',
     en: 'Leave your number: the Academy team will call you about the next session near you. Training is free.',
   },
   succes: {
@@ -85,7 +87,7 @@ function champs(lang: Locale): Champ[] {
       ],
     },
     { nom: 'email', label: 'E-mail', type: 'email', autoComplete: 'email', large: true },
-    { nom: 'message', label: fr ? 'Une précision ?' : 'Anything to add?', type: 'textarea' },
+    { nom: 'message', label: fr ? 'Une précision ?' : 'Anything to add?', type: 'textarea' },
   ]
 }
 
@@ -95,13 +97,17 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/academie'>
   return { title: L.titre[lang], description: L.intro[lang] }
 }
 
+/* La photo de l'en-tête ne se répète pas dans la galerie */
+const HERO = '/media/pages/sippec-academie/moments/1.webp'
+const galerie = imagesAcademie.filter((src) => src !== HERO)
+
 export default async function PageAcademie({ params }: PageProps<'/[lang]/academie'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const d = await getDictionary(lang)
   const fiche: [string, string][] = [
     [L.depuis[lang], '2018'],
-    [L.formes[lang], chiffres.academiciens],
+    [L.formes[lang], milliers(chiffres.academiciens, lang)],
     [L.pays[lang], '2'],
     [L.cout[lang], L.gratuit[lang]],
   ]
@@ -111,9 +117,11 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
-        image="/media/covers/cover-sippec-academie.webp"
+        image={HERO}
+        cadrage="50% 38%"
         actions={
           <a href="#inscription" className="btn">
             {L.inscrire[lang]}
@@ -122,7 +130,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
       />
 
       {/* ── Pour qui, et la fiche de l'Académie ─────────────────────── */}
-      <section aria-labelledby="pour-titre" className="conteneur pb-[clamp(72px,9vw,140px)]">
+      <section aria-labelledby="pour-titre" className="conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.railPour[lang]} data-ton="clair">
         <div className="grille items-start">
           <div className="lg:col-span-6">
             <h2 id="pour-titre" className="t-section m-0">
@@ -130,7 +138,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
             </h2>
             <ul className="mt-[clamp(28px,3vw,44px)] m-0 p-0 list-none">
               {L.publics.map((p) => (
-                <li key={p.nom.fr} className="border-t border-encre pt-4 pb-7">
+                <li key={p.nom.fr} className="border-t border-encre pt-4 pb-7" data-revele="">
                   <h3 className="t-bloc m-0">{p.nom[lang]}</h3>
                   <p className="mt-2.5 mb-0 second max-w-[48ch]">{p.texte[lang]}</p>
                 </li>
@@ -139,7 +147,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
           </div>
           <dl className="lg:col-span-4 lg:col-start-9 m-0 max-lg:mt-6 border-t border-encre">
             {fiche.map(([nom, valeur]) => (
-              <div key={nom} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5 border-b border-trait">
+              <div key={nom} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5 border-b border-trait" data-revele="">
                 <dt className="second">{nom}</dt>
                 <dd className="m-0 num text-[1.75rem] leading-none">{valeur}</dd>
               </div>
@@ -149,14 +157,14 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
       </section>
 
       {/* ── Les deux films ──────────────────────────────────────────── */}
-      <Section aria-label={L.films[lang]} fond="blanc" bord="courbe" className="bande">
+      <Section aria-label={L.films[lang]} fond="blanc" className="bande" data-rail={L.films[lang]} data-ton="clair" data-scene="">
         <div className="conteneur grid gap-x-[var(--gouttiere)] gap-y-10 md:grid-cols-2">
           {[
             { src: 'lancement-sippec-academie', titre: L.videoLancement[lang] },
             { src: 'sippec-academy-burkina', titre: L.videoBurkina[lang] },
           ].map((v) => (
-            <figure key={v.src} className="m-0">
-              <div className="relative aspect-video overflow-hidden rounded-[18px] bg-encre">
+            <figure key={v.src} className="m-0" data-revele="">
+              <div className="relative aspect-video overflow-hidden bg-encre">
                 <VideoLecteur src={`/media/videos/${v.src}.mp4`} poster={`/media/videos/${v.src}.jpg`} titre={v.titre} lire={L.lire[lang]} />
               </div>
               <figcaption className="mt-3 text-[14px] second">{v.titre}</figcaption>
@@ -166,7 +174,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
       </Section>
 
       {/* ── Les grandes dates et les images ─────────────────────────── */}
-      <Section aria-labelledby="moments-titre" fond="platre" bord="courbe" sens={-1} className="bande">
+      <Section aria-labelledby="moments-titre" fond="platre" className="bande" data-rail={L.moments[lang]} data-ton="clair">
         <div className="conteneur">
         <div className="grille items-start">
           <div className="lg:col-span-5">
@@ -187,8 +195,8 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
             </ol>
           </div>
           <ul className="lg:col-span-6 lg:col-start-7 max-lg:mt-12 m-0 p-0 list-none grid grid-cols-2 gap-3">
-            {imagesAcademie.map((src, i) => (
-              <li key={src} className={`relative overflow-hidden rounded-[18px] bg-voile ${i === 0 || (i === imagesAcademie.length - 1 && i % 2 === 1) ? 'col-span-2 aspect-[16/9]' : 'aspect-[4/3]'}`}>
+            {galerie.map((src, i) => (
+              <li key={src} data-revele="" style={{ ['--i' as string]: i % 2 }} className={`relative overflow-hidden bg-voile ${i === 0 || (i === galerie.length - 1 && i % 2 === 1) ? 'col-span-2 aspect-[16/9]' : 'aspect-[4/3]'}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
               </li>
@@ -199,7 +207,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
       </Section>
 
       {/* ── Inscription ─────────────────────────────────────────────── */}
-      <Section id="inscription" fond="voile" bord="dents" aria-labelledby="inscription-titre" className="scroll-mt-24 bande">
+      <Section id="inscription" fond="voile" aria-labelledby="inscription-titre" className="scroll-mt-24 bande" data-rail={L.inscription[lang]} data-ton="clair">
         <div className="conteneur grille items-start">
           <div className="lg:col-span-4">
             <h2 id="inscription-titre" className="t-section m-0">

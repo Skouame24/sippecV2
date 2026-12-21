@@ -15,10 +15,11 @@ const L = {
   titre: { fr: 'Travailler chez SIPPEC', en: 'Working at SIPPEC' },
   fil: { fr: 'Carrières', en: 'Careers' },
   intro: {
-    fr: `${chiffres.salaries} personnes font tourner le complexe de Yopougon : production, laboratoires, maintenance, logistique et vente. Consultez nos offres ou envoyez une candidature spontanée.`,
+    fr: `${chiffres.salaries} personnes font tourner le complexe de Yopougon : production, laboratoires, maintenance, logistique et vente. Consultez nos offres ou envoyez une candidature spontanée.`,
     en: `${chiffres.salaries} people run the Yopougon complex: production, laboratories, maintenance, logistics and sales. See our openings or send an unsolicited application.`,
   },
   offres: { fr: 'Nos offres', en: 'Openings' },
+  sur: { fr: `Recrutement · ${chiffres.salaries} salariés à Yopougon`, en: `Careers · ${chiffres.salaries} people in Yopougon` },
   spontanee: { fr: 'Candidature spontanée', en: 'Unsolicited application' },
   metiers: { fr: 'Les métiers du complexe', en: 'Jobs at the complex' },
   metiersTexte: {
@@ -26,7 +27,7 @@ const L = {
     en: 'From the extrusion line to the lab, teams that make, test and deliver every day.',
   },
   postuler: { fr: 'Postuler', en: 'Apply' },
-  aucune: { fr: 'Aucune offre ouverte pour le moment : envoyez une candidature spontanée.', en: 'No openings right now: send an unsolicited application.' },
+  aucune: { fr: 'Aucune offre ouverte pour le moment : envoyez une candidature spontanée.', en: 'No openings right now: send an unsolicited application.' },
   candidature: { fr: 'Votre candidature', en: 'Your application' },
   candidatureTexte: {
     fr: 'Joignez votre CV en PDF. Le service des ressources humaines étudie chaque dossier et revient vers vous si votre profil correspond à un besoin.',
@@ -91,9 +92,11 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
       <EnTete
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
         filLabel={d.nav.fil}
+        sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         image="/media/covers/carriere-cover.webp"
+        cadrage="50% 30%"
         actions={
           <>
             <a href="#offres" className="btn btn-plein">
@@ -109,7 +112,7 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
       />
 
       {/* ── Les offres, en index ────────────────────────────────────── */}
-      <section id="offres" aria-labelledby="offres-titre" className="scroll-mt-24 conteneur pb-[clamp(72px,9vw,140px)]">
+      <section id="offres" aria-labelledby="offres-titre" className="scroll-mt-24 conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.offres[lang]} data-ton="clair">
         <div className="grille items-start">
           <h2 id="offres-titre" className="lg:col-span-4 t-section m-0">
             {L.offres[lang]}
@@ -120,7 +123,7 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
             ) : (
               <ul className="m-0 p-0 list-none border-t border-encre">
                 {offres.map((o) => (
-                  <li key={o.slug} className="border-b border-trait py-6 grid gap-x-8 gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                  <li key={o.slug} data-revele="" className="border-b border-trait py-6 grid gap-x-8 gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                     <div>
                       <h3 className="t-bloc m-0">{tr(o.titre, lang)}</h3>
                       <p className="mt-2 mb-0 text-[14px] font-semibold second">
@@ -140,7 +143,7 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
       </section>
 
       {/* ── Les métiers du complexe ─────────────────────────────────── */}
-      <Section aria-labelledby="metiers-titre" fond="voile" bord="courbe" className="bande">
+      <Section aria-labelledby="metiers-titre" fond="blanc" className="bande" data-rail={L.metiers[lang]} data-ton="clair">
         <div className="conteneur">
           <div className="grille items-end">
             <h2 id="metiers-titre" className="lg:col-span-6 t-section m-0">
@@ -148,16 +151,14 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
             </h2>
             <p className="lg:col-span-5 lg:col-start-8 m-0 max-lg:mt-5 chapo second">{L.metiersTexte[lang]}</p>
           </div>
-          <div className="mt-[clamp(32px,4vw,56px)] relative aspect-[16/9] lg:aspect-[21/9] overflow-hidden rounded-[18px] bg-encre">
+          <div className="mt-[clamp(32px,4vw,56px)] relative aspect-[16/9] lg:aspect-[21/9] overflow-hidden bg-encre" data-revele="">
             <VideoAuto src="/media/videos/carriere_timelipse.mp4" poster="/media/videos/carriere_timelipse.jpg" className="absolute inset-0 size-full object-cover" />
           </div>
-          <ul className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grid gap-x-[var(--gouttiere)] lg:grid-cols-2">
-            {profils.map((p) => (
-              <li key={p.image} className="border-t border-trait py-5 grid grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[148px_minmax(0,1fr)] gap-x-5 items-start">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-[18px] bg-platre">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-                </span>
+          {/* Les métiers en index numéroté : les portraits de l'ancien site étaient des photos de banque d'images */}
+          <ul className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grid gap-x-[var(--gouttiere)] md:grid-cols-2 lg:grid-cols-3">
+            {profils.map((p, k) => (
+              <li key={p.image} data-revele="" style={{ ['--i' as string]: k % 3 }} className="border-t border-encre pt-5 pb-9 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 items-start">
+                <span className="num text-[14px] tracking-[.14em] text-orange-fonce pt-1.5">{String(k + 1).padStart(2, '0')}</span>
                 <span className="min-w-0">
                   <h3 className="t-titre m-0">{tr(p.nom, lang)}</h3>
                   <p className="mt-2 mb-0 text-[15px] second">{tr(p.texte, lang)}</p>
@@ -169,7 +170,7 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
       </Section>
 
       {/* ── Candidature ─────────────────────────────────────────────── */}
-      <Section id="candidature" fond="platre" bord="dents" aria-labelledby="candidature-titre" className="scroll-mt-24 bande">
+      <Section id="candidature" fond="voile" aria-labelledby="candidature-titre" className="scroll-mt-24 bande" data-rail={L.candidature[lang]} data-ton="clair">
         <div className="conteneur">
         <div className="grille items-start">
           <div className="lg:col-span-4">

@@ -60,10 +60,15 @@ export default async function EspaceSippec({ params, searchParams }: PageProps<'
     return (
       <section className="conteneur py-20 lg:py-28">
         <div className="max-w-md">
-          <h1 className="t-section m-0">Espace SIPPEC</h1>
-          <p className="mt-4 mb-8 text-gris">Suivi des demandes reçues par le site : devis, réclamations, contacts, candidatures et inscriptions.</p>
+          <p className="sur-page">{lang === 'fr' ? 'Accès réservé · Équipes SIPPEC' : 'Restricted access · SIPPEC staff'}</p>
+          <h1 className="t-section m-0">{lang === 'fr' ? 'Espace SIPPEC' : 'SIPPEC staff area'}</h1>
+          <p className="mt-4 mb-8 text-gris">
+            {lang === 'fr'
+              ? 'Suivi des demandes reçues par le site\u00a0: devis, réclamations, contacts, candidatures et inscriptions.'
+              : 'Requests received through the website: quotes, complaints, contacts, applications and sign-ups.'}
+          </p>
           <div className="cadre p-6 sm:p-8">
-            <Connexion />
+            <Connexion lang={lang} />
           </div>
         </div>
       </section>
@@ -87,6 +92,7 @@ export default async function EspaceSippec({ params, searchParams }: PageProps<'
     <section className="conteneur pt-10 lg:pt-14 pb-[clamp(72px,9vw,140px)]">
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
+          <p className="sur-page">Accès réservé · Équipes SIPPEC</p>
           <h1 className="t-section m-0">Espace SIPPEC</h1>
           <p className="mt-3 mb-0 text-gris">
             {tout.length} demande{tout.length > 1 ? 's' : ''} reçue{tout.length > 1 ? 's' : ''}, {nouveaux} à traiter
@@ -212,7 +218,7 @@ export default async function EspaceSippec({ params, searchParams }: PageProps<'
           <p className="m-0 t-titre">{tout.length === 0 ? 'Aucune demande reçue pour l’instant.' : 'Aucune demande ne correspond à ces filtres.'}</p>
           <p className="mt-2 mb-0 text-gris">
             {tout.length === 0
-              ? 'Les formulaires du site arrivent ici : devis, réclamations, contacts, candidatures, Académie et lettre d’information.'
+              ? 'Les formulaires du site arrivent ici : devis, réclamations, contacts, candidatures, Académie et lettre d’information.'
               : 'Élargissez la recherche ou retirez un filtre.'}
           </p>
           {tout.length === 0 && (

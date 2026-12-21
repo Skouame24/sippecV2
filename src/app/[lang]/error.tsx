@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 const L = {
   fr: {
     titre: 'Cette page n’a pas pu s’afficher',
-    texte: 'Un incident technique a interrompu son chargement. Réessayez : la plupart du temps, cela suffit. Si le problème continue, le service commercial reste joignable depuis la page Contact.',
+    texte: 'Un incident technique a interrompu son chargement. Réessayez : la plupart du temps, cela suffit. Si le problème continue, le service commercial reste joignable depuis la page Contact.',
     reessayer: 'Réessayer',
     accueil: 'Retour à l’accueil',
     contact: 'Contact',
@@ -36,7 +36,8 @@ export default function Erreur({ error, unstable_retry }: { error: Error & { dig
   return (
     <section className="conteneur pt-[clamp(56px,8vw,120px)] pb-[clamp(72px,9vw,140px)]">
       <div className="max-w-[46rem]">
-        <h1 className="t-page m-0">{t.titre}</h1>
+        <p className="sur-page">SIPPEC · {lang === 'en' ? 'Error' : 'Erreur'}</p>
+        <h1 className="entete-page__titre">{t.titre}</h1>
         <p className="mt-6 mb-0 chapo">{t.texte}</p>
         {error.digest && (
           <p className="mt-5 mb-0 text-[14px] second">

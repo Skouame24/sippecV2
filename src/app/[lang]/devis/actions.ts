@@ -24,7 +24,7 @@ const MSG = {
     nom: 'Indiquez votre nom.',
     email: 'Indiquez une adresse e-mail valide, par exemple nom@entreprise.ci.',
     telephone: 'Indiquez un numéro de téléphone avec l’indicatif, par exemple +225 07 00 00 00 00.',
-    besoin: 'Décrivez votre besoin : produits, quantités, chantier.',
+    besoin: 'Décrivez votre besoin : produits, quantités, chantier.',
     fichiers: 'Joignez au plus 3 fichiers PDF, JPG ou PNG de 4 Mo chacun.',
     consentement: 'Cochez la case pour que nous puissions vous répondre.',
   },

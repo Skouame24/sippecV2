@@ -1,77 +1,109 @@
 import type { ReactNode } from 'react'
 import Fil from './Fil'
+import RailSections from '@/components/peinture/RailSections'
+import ScenesPeinture from '@/components/peinture/ScenesPeinture'
 
 /**
-  En-tête des pages intérieures : fil d'Ariane, titre en Khand, chapeau et actions.
-  Sans visuel, le titre prend huit colonnes et le chapeau se cale en bas à droite ;
-  avec visuel, la photo occupe les cinq colonnes de droite (images d'origine en 600 à 1400 px : jamais en pleine largeur).
-  Un coup de rouleau orange passe sous un mot du titre : le dernier par défaut, ou celui donné dans « souligne ».
+  En-tête des pages intérieures, dans le langage des pages métier (refonte du 20/12/2026) :
+  fond blanc, petit sur-titre orange en capitales espacées, grand titre encre dont les mots montent l'un après l'autre,
+  chapeau et actions calés en bas à droite, filet encre.
+  Avec visuel :
+  - « bande » (défaut) : la photo passe sous le texte, sur toute la largeur du conteneur. Elle s'ouvre à l'arrivée,
+    puis se recadre doucement au défilement (pas en mouvement réduit). Pour les images d'au moins 1 000 px de large.
+  - « cote » : la photo reste à droite, pour les images trop petites pour une bande (moins de 1 000 px).
+  « souligne » est gardé pour compatibilité : le titre n'a plus de mot en couleur (une seule couleur vive par écran).
 */
 
-function Titre({ titre, souligne, className }: { titre: string; souligne?: string | false; className: string }) {
-  const cible = souligne === false ? '' : souligne ?? titre.split(' ').pop() ?? ''
-  const k = cible ? titre.lastIndexOf(cible) : -1
-  if (k < 0) return <h1 className={className}>{titre}</h1>
+function Titre({ titre }: { titre: string }) {
+  const mots = titre.split(' ')
   return (
-    <h1 className={className}>
-      {titre.slice(0, k)}
-      <span className="souligne">
-        <span className="rouleau" aria-hidden="true" />
-        <span>{cible}</span>
-      </span>
-      {titre.slice(k + cible.length)}
+    <h1 className="entete-page__titre">
+      {mots.map((m, k) => (
+        <span key={k}>
+          <span className="entete-page__mot" style={{ ['--m' as string]: k }}>
+            {m}
+          </span>
+          {k < mots.length - 1 ? ' ' : ''}
+        </span>
+      ))}
     </h1>
   )
 }
+
 export default function EnTete({
   fil,
   filLabel,
+  sur,
   titre,
-  souligne,
   intro,
   image,
+  format = 'bande',
+  cadrage,
   actions,
   enfants,
 }: {
   fil: { href?: string; nom: string }[]
   filLabel: string
+  /** Petit sur-titre au-dessus du titre (ex. « Services · Devis gratuit ») */
+  sur?: string
   titre: string
   souligne?: string | false
   intro?: string
   image?: string
+  format?: 'bande' | 'cote'
+  /** object-position de la photo (ex. « 50% 30% ») */
+  cadrage?: string
   actions?: ReactNode
   enfants?: ReactNode
 }) {
+  const cote = Boolean(image) && format === 'cote'
+  const photo = image && (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={image}
+      alt=""
+      fetchPriority="high"
+      style={cadrage ? { objectPosition: cadrage } : undefined}
+    />
+  )
+  const bande = Boolean(image) && !cote
   return (
-    <section className="conteneur pt-7 lg:pt-9 pb-[clamp(48px,6vw,88px)]">
-      <Fil label={filLabel} etapes={fil} />
-      {image ? (
-        <div className="grille items-end mt-[clamp(32px,5vw,80px)]">
-          <div className="lg:col-span-7">
-            <Titre titre={titre} souligne={souligne} className="t-page m-0" />
-            {intro && <p className="chapo m-0 mt-7">{intro}</p>}
-            {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
-            {enfants}
-          </div>
-          <div className="lg:col-span-5 max-lg:mt-10 relative aspect-[4/3] overflow-hidden rounded-[22px] bg-voile">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="grille items-start mt-[clamp(32px,5vw,80px)]">
-            <Titre titre={titre} souligne={souligne} className="t-page m-0 lg:col-span-8" />
+    <>
+      <RailSections />
+      <ScenesPeinture />
+      <section
+        className="entete-page"
+        data-rail={fil[fil.length - 1]?.nom ?? titre}
+        data-ton="clair"
+        data-format={cote ? 'cote' : undefined}
+        /* Avec une bande photo, l'en-tête dépasse l'écran : il s'épingle et s'efface quand la section suivante monte */
+        data-scene={bande ? '' : undefined}
+      >
+        <div className="conteneur">
+          <Fil label={filLabel} etapes={fil} />
+          <div className="entete-page__corps">
+            <div className="entete-page__texte">
+              {sur && <p className="entete-page__sur">{sur}</p>}
+              <Titre titre={titre} />
+            </div>
             {(intro || actions) && (
-              <div className="lg:col-span-4 max-lg:mt-6">
-                {intro && <p className="chapo m-0">{intro}</p>}
-                {actions && <div className="mt-7 flex flex-wrap gap-3">{actions}</div>}
+              <div className="entete-page__cote">
+                {intro && <p className="entete-page__intro">{intro}</p>}
+                {actions && (
+                  <div className="entete-page__actions">{actions}</div>
+                )}
               </div>
             )}
+            {cote && <div className="entete-page__photo">{photo}</div>}
           </div>
           {enfants}
-        </>
-      )}
-    </section>
+        </div>
+        {bande && (
+          <div className="conteneur">
+            <div className="entete-page__visuel">{photo}</div>
+          </div>
+        )}
+      </section>
+    </>
   )
 }

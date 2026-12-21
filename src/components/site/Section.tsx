@@ -9,12 +9,14 @@ import Bord, { type FormeBord } from './Bord'
 const FONDS = {
   platre: { section: '', bord: 'bg-platre grain' },
   blanc: { section: 'bg-blanc', bord: 'bg-blanc' },
-  ivoire: { section: 'bg-ivoire grain', bord: 'bg-ivoire grain' },
-  voile: { section: 'bg-voile', bord: 'bg-voile' },
+  ivoire: { section: 'bg-lin', bord: 'bg-lin' },
+  voile: { section: 'bg-nuage', bord: 'bg-nuage' },
   encre: { section: 'bg-encre text-platre trame', bord: 'bg-encre trame' },
 } as const
 
 export type Fond = keyof typeof FONDS
+
+const AVEC_BORDS = false
 
 export default function Section({
   fond = 'platre',
@@ -27,7 +29,8 @@ export default function Section({
   const f = FONDS[fond]
   return (
     <section {...reste} className={`${f.section} ${className}`.trim()}>
-      {bord && <Bord forme={bord} sens={sens} className={f.bord} />}
+      {/* Refonte du 19/12/2026 : plus de bords découpés (courbe, dents, coulure), les sections se suivent à plat */}
+      {bord && AVEC_BORDS && <Bord forme={bord} sens={sens} className={f.bord} />}
       {children}
     </section>
   )

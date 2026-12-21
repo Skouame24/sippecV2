@@ -4,12 +4,12 @@ import { useActionState } from 'react'
 import { connexion, type EtatConnexion } from './actions'
 import { classeChamp } from '@/components/site/Formulaire'
 
-export default function Connexion() {
+export default function Connexion({ lang }: { lang: 'fr' | 'en' }) {
   const [etat, envoyer, enCours] = useActionState<EtatConnexion, FormData>(connexion, {})
   return (
     <form action={envoyer} className="grid gap-4">
       <label htmlFor="code" className="font-medium text-[0.9375rem]">
-        Code d’accès
+        {lang === 'fr' ? 'Code d’accès' : 'Access code'}
       </label>
       <input id="code" name="code" type="password" autoComplete="current-password" required aria-invalid={!!etat.erreur} aria-describedby={etat.erreur ? 'code-err' : undefined} className={classeChamp} />
       {etat.erreur && (
@@ -18,7 +18,7 @@ export default function Connexion() {
         </p>
       )}
       <button type="submit" className="btn btn-plein justify-self-start" disabled={enCours}>
-        {enCours ? 'Vérification…' : 'Entrer'}
+        {enCours ? (lang === 'fr' ? 'Vérification…' : 'Checking…') : lang === 'fr' ? 'Entrer' : 'Sign in'}
       </button>
     </form>
   )

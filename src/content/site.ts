@@ -32,7 +32,7 @@ export const services: Service[] = [
   {
     id: 'configurateur',
     nom: { fr: 'Configurateur de tube', en: 'Pipe configurator' },
-    texte: { fr: 'Diamètre et pression : l’épaisseur et le marquage du tube PVC.', en: 'Diameter and pressure: wall thickness and marking of the PVC pipe.' },
+    texte: { fr: 'Diamètre et pression : l’épaisseur et le marquage du tube PVC.', en: 'Diameter and pressure: wall thickness and marking of the PVC pipe.' },
     href: '/metiers/plasturgie#configurateur',
     univers: ['plasturgie'],
   },
@@ -62,7 +62,7 @@ export const servicesContact: { id: string; nom: T; texte: T; tel: string; image
     id: 'commercial',
     nom: { fr: 'Service commercial', en: 'Sales' },
     texte: {
-      fr: 'Un projet ou un chantier : prescription technique et devis sur mesure.',
+      fr: 'Un projet ou un chantier : prescription technique et devis sur mesure.',
       en: 'A project or a site: technical advice and a tailored quote.',
     },
     tel: '+225 27 23 50 64 58',
@@ -71,7 +71,7 @@ export const servicesContact: { id: string; nom: T; texte: T; tel: string; image
   {
     id: 'achats',
     nom: { fr: 'Service achats', en: 'Purchasing' },
-    texte: { fr: 'Fournisseurs de matières premières : envoyez-nous vos offres.', en: 'Raw material suppliers: send us your offers.' },
+    texte: { fr: 'Fournisseurs de matières premières : envoyez-nous vos offres.', en: 'Raw material suppliers: send us your offers.' },
     tel: '+225 27 23 50 91 24',
     image: '/media/pages/contacts/cover-service-achats.webp',
   },
@@ -128,7 +128,7 @@ export const profils: { nom: T; texte: T; image: string }[] = [
   {
     nom: { fr: 'Assistant administratif', en: 'Administrative assistant' },
     texte: {
-      fr: 'Seconde un directeur au quotidien : organisation, suivi des dossiers, information.',
+      fr: 'Seconde un directeur au quotidien : organisation, suivi des dossiers, information.',
       en: 'Supports a manager day to day: organisation, follow-up, information.',
     },
     image: '/media/pages/carrieres/assistante-administratif-sippec.webp',
@@ -151,7 +151,7 @@ export const offres: { slug: string; titre: T; lieu: string; contrat: T; texte: 
     lieu: 'Abidjan, Yopougon',
     contrat: { fr: 'CDI', en: 'Permanent' },
     texte: {
-      fr: 'Sous la supervision du chef de service contrôle de gestion : procédures budgétaires, suivi des données et des clôtures.',
+      fr: 'Sous la supervision du chef de service contrôle de gestion : procédures budgétaires, suivi des données et des clôtures.',
       en: 'Reporting to the head of management control: budget procedures, data monitoring and closings.',
     },
   },
@@ -204,7 +204,7 @@ export const etapesReclamation: { titre: T; texte: T; image: string }[] = [
   },
   {
     titre: { fr: 'Remplissez le formulaire', en: 'Fill in the form' },
-    texte: { fr: 'Joignez vos photos : le service qualité vous répond sous 72 heures ouvrées.', en: 'Attach your photos: the quality team answers within 72 working hours.' },
+    texte: { fr: 'Joignez vos photos : le service qualité vous répond sous 72 heures ouvrées.', en: 'Attach your photos: the quality team answers within 72 working hours.' },
     image: '/media/pages/garanties/formulaires.webp',
   },
 ]
@@ -230,7 +230,13 @@ export const imagesAcademie = [
 ]
 
 /** Lien de la chaîne WhatsApp SIPPEC : à fournir par SIPPEC (questionnaire, rubrique Actualités) */
-export const whatsapp = { chaine: 'https://whatsapp.com/channel/', aConfirmer: true }
+export const whatsapp = {
+  chaine: 'https://whatsapp.com/channel/',
+  /** Numéro WhatsApp Business du service commercial, au format international sans « + » (ex. 2250700000000).
+      Vide tant que SIPPEC ne l'a pas communiqué : le bouton flottant l'annonce alors comme « bientôt ». */
+  numero: '',
+  aConfirmer: true,
+}
 
 /** Mot de l'Administrateur général (page Présentation de sippec.ci), extrait */
 export const motAdministrateur = {

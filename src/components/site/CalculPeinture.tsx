@@ -31,13 +31,13 @@ const T = {
     besoin: 'Il vous faut',
     entre: 'entre',
     et: 'et',
-    soit: 'Conditionnement conseillé :',
+    soit: 'Conditionnement conseillé :',
     seau: 'seau',
     seaux: 'seaux',
     de: 'de',
     preparation: 'Préparation',
     devis: 'Demander un devis pour cette quantité',
-    note: 'Estimation d’après les rendements des fiches techniques ; la consommation réelle dépend du support et de l’application.',
+    note: 'Estimation d’après les rendements des fiches techniques ; la consommation réelle dépend du support et de l’application.',
   },
   en: {
     surface: 'Area to paint',
@@ -197,7 +197,7 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
             <div className="py-3 border-b border-platre/25">
               <dt className="text-[14px] text-platre/70">{t.preparation}</dt>
               <dd className="m-0 mt-1">
-                Fixoprim : <span className="num text-[1.1rem]">{fmt(r.fixo[0], lang)}–{fmt(r.fixo[1], lang)} L</span>
+                Fixoprim{lang === 'fr' ? '\u00a0' : ''}: <span className="num text-[1.1rem]">{fmt(r.fixo[0], lang)}–{fmt(r.fixo[1], lang)} L</span>
               </dd>
               <dd className="m-0">
                 {lang === 'fr' ? 'Enduit P77' : 'P77 filler'} : <span className="num text-[1.1rem]">{fmt(r.p77[0], lang)}–{fmt(r.p77[1], lang)} kg</span>

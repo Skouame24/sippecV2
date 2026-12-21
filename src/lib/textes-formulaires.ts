@@ -9,7 +9,7 @@ const COMMUNS = {
     consentement: 'J’accepte que SIPPEC utilise ces informations pour traiter ma demande.',
     succesTitre: 'C’est envoyé.',
     succesTexte: 'Votre demande est enregistrée. Le service concerné vous répond sous 24 heures ouvrées.',
-    reference: 'Votre référence :',
+    reference: 'Votre référence :',
     facultatif: 'Facultatif',
     autre: 'Envoyer une autre demande',
   },

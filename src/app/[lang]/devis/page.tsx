@@ -12,7 +12,7 @@ import FormulaireDevis, { type Rendement } from './FormulaireDevis'
 const L = {
   titre: { fr: 'Demander un devis', en: 'Request a quote' },
   intro: {
-    fr: 'Nos prix dépendent des quantités, du lieu de livraison et du chantier : décrivez votre besoin, un commercial vous répond sous 24 heures ouvrées.',
+    fr: 'Nos prix dépendent des quantités, du lieu de livraison et du chantier : décrivez votre besoin, un commercial vous répond sous 24 heures ouvrées.',
     en: 'Our prices depend on quantities, delivery location and project: describe what you need and a sales representative will reply within 24 working hours.',
   },
   etapes: { fr: 'Ce qui se passe ensuite', en: 'What happens next' },
@@ -25,9 +25,10 @@ const L = {
     en: 'A sales representative calls you back within 24 working hours about quantities and delivery.',
   },
   e3: { fr: 'Vous recevez un devis chiffré, avec les fiches techniques des produits.', en: 'You receive a priced quote, with the data sheets of the products.' },
-  direct: { fr: 'Plutôt par téléphone ?', en: 'Prefer the phone?' },
+  direct: { fr: 'Plutôt par téléphone ?', en: 'Prefer the phone?' },
   commercial: { fr: 'Service commercial', en: 'Sales' },
   standard: { fr: 'Standard', en: 'Switchboard' },
+  sur: { fr: 'Gratuit · Réponse sous 24 h ouvrées', en: 'Free · Answer within 24 working hours' },
 }
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/devis'>): Promise<Metadata> {
@@ -65,6 +66,7 @@ export default async function Devis({ params, searchParams }: PageProps<'/[lang]
       <Fil label={d.nav.fil} etapes={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} />
       <div className="grille items-start mt-[clamp(32px,5vw,80px)]">
         <div className="lg:col-span-4 lg:sticky lg:top-24">
+          <p className="sur-page">{L.sur[lang]}</p>
           <h1 className="t-page m-0">{L.titre[lang]}</h1>
           <p className="chapo m-0 mt-7">{L.intro[lang]}</p>
 

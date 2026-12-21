@@ -1,221 +1,163 @@
 import Link from 'next/link'
-import { univers, famillesDunUnivers } from '@/content/catalogue'
+import { univers } from '@/content/catalogue'
 import { contact } from '@/content/entreprise'
-import { services } from '@/content/site'
-import { FAMILLES } from '@/content/traductions'
 import { chemin, tr, type Locale } from '@/i18n/config'
 import type { Dict } from '@/i18n/dictionaries'
 import Newsletter from './Newsletter'
-import { COULEUR_UNIVERS } from '@/components/da/couleurs'
+import { LIBELLE } from '@/content/vitrine'
 import { IconeReseau } from '@/components/da/Reseaux'
-import Bord from './Bord'
+
+/*
+  Pied de page simple : une marque et la lettre d'information, quatre colonnes courtes
+  (produits, SIPPEC, services, contact), puis la ligne légale.
+*/
 
 const TEXTES = {
   fr: {
-    appel: 'Un chantier, une question : le bon service vous répond sous 24 heures.',
-    devis: 'Demander un devis',
-    tout: 'Tout le métier',
-    services: 'Services',
+    baseline: 'Fabricant ivoirien de tubes, de cuves, de peintures et de plâtres, à Yopougon depuis 2011.',
+    produits: 'Nos produits',
+    catalogue: 'Catalogue complet',
     sippec: 'SIPPEC',
     groupe: 'Le groupe',
-    commercial: 'Service commercial et export',
-    distributeur: 'Devenir distributeur',
-    carrieres: 'Carrières',
     actualites: 'Actualités',
-    contact: 'Contacts',
-    catalogue: 'Catalogue complet',
+    carrieres: 'Carrières',
+    distributeur: 'Devenir distributeur',
+    services: 'Services',
+    trouver: 'Je choisis mon produit',
+    simulateur: 'Simulateur de couleurs',
+    calculette: 'Calculette peinture',
+    fiches: 'Fiches et certificats',
+    academie: 'SIPPEC Académie',
+    garanties: 'Garanties et réclamations',
+    contact: 'Nous contacter',
+    commercial: 'Service commercial',
+    standard: 'Standard',
+    tousContacts: 'Tous les contacts',
     nl: 'La lettre d’information SIPPEC',
     nlPlaceholder: 'votre@email.com',
     nlEnvoyer: 'S’inscrire',
     nlMerci: 'Inscription enregistrée. Merci.',
-    standard: 'Standard',
-    commercialTel: 'Service commercial',
-    suivre: 'Suivre SIPPEC',
     espace: 'Espace SIPPEC',
-    marquage: 'SIPPEC   YOPOUGON   CÔTE D’IVOIRE   DEPUIS 2011   ISO 9001:2015   AGRÉMENT ONEP',
   },
   en: {
-    appel: 'A project, a question: the right team answers within 24 hours.',
-    devis: 'Request a quote',
-    tout: 'The whole line',
-    services: 'Services',
+    baseline: 'Ivorian maker of pipes, tanks, paints and plasters, in Yopougon since 2011.',
+    produits: 'Our products',
+    catalogue: 'Full catalogue',
     sippec: 'SIPPEC',
     groupe: 'The group',
-    commercial: 'Sales and export',
-    distributeur: 'Become a distributor',
-    carrieres: 'Careers',
     actualites: 'News',
-    contact: 'Contacts',
-    catalogue: 'Full catalogue',
+    carrieres: 'Careers',
+    distributeur: 'Become a dealer',
+    services: 'Services',
+    trouver: 'Find my product',
+    simulateur: 'Colour simulator',
+    calculette: 'Paint calculator',
+    fiches: 'Data sheets and certificates',
+    academie: 'SIPPEC Academy',
+    garanties: 'Warranties and claims',
+    contact: 'Contact us',
+    commercial: 'Sales',
+    standard: 'Switchboard',
+    tousContacts: 'All contacts',
     nl: 'The SIPPEC newsletter',
     nlPlaceholder: 'your@email.com',
     nlEnvoyer: 'Sign up',
     nlMerci: 'You are signed up. Thank you.',
-    standard: 'Switchboard',
-    commercialTel: 'Sales',
-    suivre: 'Follow SIPPEC',
     espace: 'SIPPEC staff area',
-    marquage: 'SIPPEC   YOPOUGON   CÔTE D’IVOIRE   SINCE 2011   ISO 9001:2015   ONEP APPROVED',
   },
 }
 
-const lien = 'cible text-platre/72 hover:text-platre hover:underline underline-offset-4 decoration-orange'
-const titre = 'm-0 mb-4 font-titre font-semibold text-[1.3rem] leading-none text-platre flex items-center gap-2.5'
-
 export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
   const t = TEXTES[lang]
+  const colonnes: { titre: string; liens: [string, string][] }[] = [
+    { titre: t.sippec, liens: [[t.groupe, '/groupe'], [t.actualites, '/actualites'], [t.carrieres, '/carrieres'], [t.distributeur, '/contact#distributeur']] },
+    {
+      titre: t.services,
+      liens: [[t.trouver, '/trouver'], [t.simulateur, '/simulateur'], [t.calculette, '/calculette'], [t.fiches, '/documents'], [t.academie, '/academie'], [t.garanties, '/garanties']],
+    },
+  ]
+
   return (
-    <footer className="bg-encre text-platre trame a-bord">
-      <Bord forme="courbe" className="bg-encre trame bord-pied" />
-      <div className="conteneur pt-[clamp(64px,8vw,120px)] pb-12">
-        <div className="grille items-end pb-14 border-b border-platre/14">
-          <p className="t-section m-0 lg:col-span-7 max-w-[17ch]">{t.appel}</p>
-          <div className="lg:col-span-5 max-lg:mt-10 grid gap-5">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
-              <a href={`tel:${contact.standard.replace(/\s/g, '')}`} className="group">
-                <span className="block text-[13.5px] text-platre/65">{t.standard}</span>
-                <span className="num block text-[1.7rem] leading-tight whitespace-nowrap group-hover:text-orange">{contact.standard}</span>
-              </a>
-              <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="group">
-                <span className="block text-[13.5px] text-platre/65">{t.commercialTel}</span>
-                <span className="num block text-[1.7rem] leading-tight whitespace-nowrap group-hover:text-orange">{contact.commercial}</span>
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href={chemin(lang, '/devis')} className="btn">
-                {t.devis}
-              </Link>
-              <a href={`mailto:${contact.email}`} className="cible font-semibold underline underline-offset-4 decoration-platre/40 hover:decoration-orange">
-                {contact.email}
-              </a>
-            </div>
+    <footer className="v-pied">
+      <div className="v-conteneur">
+        <div className="haut">
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marque/logo-sippec.svg" alt="SIPPEC" width={150} height={38} className="logo" />
+            <p className="baseline">{t.baseline}</p>
+          </div>
+          <div className="lettre">
+            <Newsletter lang={lang} sombre textes={{ label: t.nl, placeholder: t.nlPlaceholder, envoyer: t.nlEnvoyer, merci: t.nlMerci }} />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-[var(--gouttiere)] gap-y-12 pt-14 md:grid-cols-3 lg:grid-cols-5">
-          {univers.map((u) => {
-            // Les mêmes familles que le catalogue (et dans le même ordre), les plus fournies d'abord
-            const familles = famillesDunUnivers(u.id)
-              .map(([fam, liste]) => ({ fam, n: liste.length }))
-              .sort((a, b) => b.n - a.n)
-              .slice(0, 6)
-            return (
-              <nav key={u.id} aria-label={tr(u.nom, lang)}>
-                <p className={titre}>
-                  <span aria-hidden="true" className="size-2.5 rounded-[1px]" style={{ background: COULEUR_UNIVERS[u.id] }} />
-                  {tr(u.nom, lang)}
-                </p>
-                <ul className="m-0 p-0 list-none grid gap-2.5 pointer-coarse:gap-0 text-[15px]">
-                  {familles.map(({ fam }) => (
-                    <li key={fam}>
-                      <Link href={chemin(lang, `/produits?metier=${u.id}&famille=${encodeURIComponent(fam)}`)} className={lien}>
-                        {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href={chemin(lang, `/metiers/${u.id}`)} className="cible font-semibold text-platre hover:underline underline-offset-4 decoration-orange">
-                      {t.tout}
-                    </Link>
-                  </li>
-                </ul>
-              </nav>
-            )
-          })}
-          <nav aria-label={t.services}>
-            <p className={titre}>{t.services}</p>
-            <ul className="m-0 p-0 list-none grid gap-2.5 pointer-coarse:gap-0 text-[15px]">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link href={chemin(lang, s.href)} className={lien}>
-                    {tr(s.nom, lang)}
+        <div className="colonnes">
+          <nav aria-label={t.produits}>
+            <h2>{t.produits}</h2>
+            <ul>
+              {univers.map((u) => (
+                <li key={u.id}>
+                  <Link href={chemin(lang, `/metiers/${u.id}`)}>
+                    {tr(LIBELLE[u.id], lang)}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={chemin(lang, '/produits')} className={lien}>
-                  {t.catalogue}
-                </Link>
+                <Link href={chemin(lang, '/produits')}>{t.catalogue}</Link>
               </li>
             </ul>
           </nav>
-          <nav aria-label={t.sippec}>
-            <p className={titre}>{t.sippec}</p>
-            <ul className="m-0 p-0 list-none grid gap-2.5 pointer-coarse:gap-0 text-[15px]">
-              {(
-                [
-                  [t.groupe, '/groupe'],
-                  [t.commercial, '/contact#export'],
-                  [t.distributeur, '/contact#distributeur'],
-                  [t.carrieres, '/carrieres'],
-                  [t.actualites, '/actualites'],
-                  [t.contact, '/contact'],
-                ] as const
-              ).map(([nom, href]) => (
-                <li key={href}>
-                  <Link href={chemin(lang, href)} className={lien}>
-                    {nom}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <address className="not-italic mt-6 text-[14px] leading-relaxed text-platre/65">
-              {contact.adresse.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </address>
-          </nav>
-        </div>
-
-        <div className="grid gap-10 mt-14 pt-10 border-t border-platre/14 lg:grid-cols-12 lg:gap-[var(--gouttiere)] items-end">
-          <div className="lg:col-span-5">
-            <Newsletter
-              lang={lang}
-              sombre
-              textes={{
-                label: t.nl,
-                placeholder: t.nlPlaceholder,
-                envoyer: t.nlEnvoyer,
-                merci: t.nlMerci,
-              }}
-            />
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:justify-self-end">
-            <p className={titre}>{t.suivre}</p>
-            <ul className="m-0 p-0 list-none flex flex-wrap gap-2">
-              {contact.reseaux.map((r) => (
-                <li key={r.nom}>
-                  <a
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 h-11 px-4 rounded-[3px] shadow-[inset_0_0_0_1.5px_rgb(237_239_236/0.4)] hover:bg-platre hover:text-encre font-semibold text-[15px]"
-                  >
-                    <IconeReseau nom={r.nom} className="size-[18px]" />
-                    {r.nom}
-                  </a>
-                </li>
-              ))}
+          {colonnes.map((c) => (
+            <nav key={c.titre} aria-label={c.titre}>
+              <h2>{c.titre}</h2>
+              <ul>
+                {c.liens.map(([nom, href]) => (
+                  <li key={href}>
+                    <Link href={chemin(lang, href)}>{nom}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div>
+            <h2>{t.contact}</h2>
+            <ul className="contacts">
+              <li>
+                <a href={`tel:${contact.commercial.replace(/\s/g, '')}`}>
+                  <small>{t.commercial}</small>
+                  <b>{contact.commercial}</b>
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${contact.standard.replace(/\s/g, '')}`}>
+                  <small>{t.standard}</small>
+                  <b>{contact.standard}</b>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+              <li>
+                <Link href={chemin(lang, '/contact')}>{t.tousContacts}</Link>
+              </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-platre/14">
-        <div className="conteneur pt-6 pb-8 grid gap-4">
-          <p className="marquage m-0 whitespace-pre overflow-hidden text-ellipsis text-[clamp(11px,1.2vw,18px)] text-platre/88" aria-hidden="true">
-            {t.marquage}
-          </p>
-          <div className="flex flex-wrap justify-between gap-3 text-[13.5px] text-platre/62">
-            <span>
-              © {new Date().getFullYear()} SIPPEC. {d.footer.droits}
-            </span>
-            <Link href={chemin(lang, '/espace-sippec')} className="cible hover:text-platre hover:underline underline-offset-4">
-              {t.espace}
-            </Link>
-          </div>
+      <div className="bas">
+        <div className="v-conteneur">
+          <span>
+            © {new Date().getFullYear()} SIPPEC · {contact.adresse.join(', ')}. {d.footer.droits}
+          </span>
+          <span className="liens">
+            {contact.reseaux.map((r) => (
+              <a key={r.nom} href={r.url} target="_blank" rel="noopener" aria-label={r.nom}>
+                <IconeReseau nom={r.nom} className="size-[18px]" />
+              </a>
+            ))}
+            <Link href={chemin(lang, '/espace-sippec')}>{t.espace}</Link>
+          </span>
         </div>
       </div>
     </footer>

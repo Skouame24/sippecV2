@@ -92,16 +92,16 @@ export function donneesTrouver(lang: Locale): DestinationTrouver[] {
 
 export const TEXTES_TROUVER = {
   fr: {
-    q1: 'Où se trouve votre chantier ?',
-    q2: 'Sur quel ouvrage travaillez-vous ?',
-    q3: 'Pour quel usage ?',
+    q1: 'Où se trouve votre chantier ?',
+    q2: 'Sur quel ouvrage travaillez-vous ?',
+    q3: 'Pour quel usage ?',
     resultat: 'Les produits SIPPEC qui conviennent',
     recommencer: 'Recommencer',
     retour: 'Retour',
     voir: 'Voir le produit',
     fiche: 'Fiche PDF',
     devis: 'Demander un devis',
-    devisTexte: 'Quantités, conditionnements, livraison : le service commercial vous répond sous 24 heures.',
+    devisTexte: 'Quantités, conditionnements, livraison : le service commercial vous répond sous 24 heures.',
     produits: 'produits',
     etape: 'Question {n} sur 3',
   },
