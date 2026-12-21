@@ -48,7 +48,7 @@ export const OUVRAGES: Support[] = [
     id: 'cloisons',
     nom: { fr: 'Cloisons et plafonds', en: 'Partitions and ceilings' },
     question: { fr: 'Pièce sèche, salle d’eau, local à protéger', en: 'Dry room, bathroom, fire-rated room' },
-    image: '/media/finition/cloisons.webp',
+    image: '/media/finition/scenes/cloisons.webp',
     texte: {
       fr: 'Une plaque Plakivoire choisie selon la pièce, des joints au plâtre, puis la peinture SIPPEC : la cloison se termine avec une seule marque.',
       en: 'A Plakivoire board chosen for the room, plaster joints, then SIPPEC paint: the partition is finished with a single brand.',
@@ -75,7 +75,7 @@ export const OUVRAGES: Support[] = [
     id: 'murs',
     nom: { fr: 'Murs maçonnés', en: 'Masonry walls' },
     question: { fr: 'Briques, parpaings, béton', en: 'Bricks, blocks, concrete' },
-    image: '/media/finition/macon.webp',
+    image: '/media/finition/scenes/murs.webp',
     texte: {
       fr: 'Le mur du chantier, couche par couche : crépi, enduit de lissage, impression et peinture, tous fabriqués par SIPPEC.',
       en: 'The site wall, coat by coat: render, smoothing filler, primer and paint, all made by SIPPEC.',
@@ -102,7 +102,7 @@ export const OUVRAGES: Support[] = [
     id: 'carrelage',
     nom: { fr: 'Carrelage, murs et sols', en: 'Tiling, walls and floors' },
     question: { fr: 'Cuisine, salle de bain, terrasse, piscine', en: 'Kitchen, bathroom, terrace, pool' },
-    image: '/media/finition/carreleur.webp',
+    image: '/media/finition/scenes/carrelage.webp',
     texte: {
       fr: 'La colle suit le carreau : C1 pour les carreaux courants, C2 améliorée et anti-affaissement pour les marbres et les piscines.',
       en: 'The adhesive follows the tile: C1 for standard tiles, improved slip-resistant C2 for marble and pools.',
@@ -129,7 +129,7 @@ export const OUVRAGES: Support[] = [
     id: 'moulures',
     nom: { fr: 'Rebouchages et moulures', en: 'Filling and mouldings' },
     question: { fr: 'Fissures, trous, corniches, rosaces', en: 'Cracks, holes, cornices, ceiling roses' },
-    image: '/media/finition/moulure.webp',
+    image: '/media/finition/scenes/moulures.webp',
     texte: {
       fr: 'Combler fissures et trous, ou réaliser corniches, rosaces et moulages fins, puis peindre par-dessus.',
       en: 'Fill cracks and holes, or make cornices, ceiling roses and fine mouldings, then paint over them.',

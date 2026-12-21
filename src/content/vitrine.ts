@@ -54,7 +54,7 @@ export const APPLICATIONS_EAU: Application[] = [
     nom: { fr: 'Forage', en: 'Boreholes' },
     texte: { fr: 'Tubes et crépines pour capter les eaux souterraines.', en: 'Casings and screens to tap groundwater.' },
     cote: { fr: 'Ø 110 à Ø 400', en: 'Ø 110 to Ø 400' },
-    image: '/media/catalogue/section/91/forage-tube-sippec.webp',
+    image: '/media/tubes/scenes/forage.webp',
     produit: 'tube-crepine-forage',
   },
   {
@@ -105,7 +105,7 @@ export const RAYONS_PEINTURE: Rayon[] = [
   {
     id: 'eau',
     nom: { fr: 'Peintures à eau', en: 'Water-based paints' },
-    image: '/media/catalogue/section/19/peinture-vinylique.webp',
+    image: '/media/peinture/scenes/murs.webp',
     familles: ['Peintures murales'],
     produitsComplementaires: [],
     produitsExclus: [],
@@ -129,7 +129,7 @@ export const RAYONS_PEINTURE: Rayon[] = [
   {
     id: 'facade-deco',
     nom: { fr: 'Revêtements de façade et déco', en: 'Façade coatings and decorative finishes' },
-    image: '/media/catalogue/section/32/revetement-facade.webp',
+    image: '/media/peinture/scenes/facades.webp',
     familles: ['Revêtements de façade'],
     produitsComplementaires: [],
     produitsExclus: [],
@@ -222,7 +222,7 @@ export const VOYAGE_EAU: Etape[] = [
     titre: { fr: 'Aller chercher l’eau sous terre.', en: 'Reach the water underground.' },
     texte: { fr: 'Tubes et crépines de forage en PVC : l’eau souterraine remonte propre, sans corrosion.', en: 'PVC borehole casings and screens: groundwater comes up clean, with no corrosion.' },
     cote: { fr: 'Ø 110 à Ø 400', en: 'Ø 110 to Ø 400' },
-    image: '/media/catalogue/section/91/forage-tube-sippec.webp',
+    image: '/media/tubes/scenes/forage.webp',
     produit: 'tube-crepine-forage',
   },
   {
@@ -283,7 +283,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Plaques de plâtre', en: 'Plasterboards' },
     bande: '#2A9DAA',
     texte: { fr: 'Créer les cloisons, plafonds et doublages selon les contraintes de chaque local.', en: 'Build partitions, ceilings and linings to suit the demands of each room.' },
-    photo: '/media/finition/cloisons.webp',
+    photo: '/media/finition/scenes/cloisons.webp',
     produits: [
       {
         nom: 'Plakivoire Standard BA13',
@@ -328,7 +328,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
       fr: 'Combler fissures et trous, ou réaliser corniches, rosaces et moulages fins.',
       en: 'Fill cracks and holes, or make cornices, ceiling roses and fine mouldings.',
     },
-    photo: '/media/finition/moulure.webp',
+    photo: '/media/finition/scenes/moulures.webp',
     produits: [
       { nom: 'Plâtre d’Ivoire', detail: { fr: 'Plâtre de construction, en intérieur.', en: 'Building plaster, for interiors.' }, produit: 'platre-d-ivoire', couleur: '#F3D9CB', image: '/media/finition/sacs/sac-ivoire.webp' },
       { nom: 'Plâtre Force', detail: { fr: 'Extra fin, facile à appliquer. Sac de 40 kg.', en: 'Extra fine, easy to apply. 40 kg bag.' }, produit: 'platre-force', couleur: '#F6DDBE', image: '/media/finition/sacs/sac-force.webp' },
@@ -339,7 +339,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Colles à carreaux', en: 'Tile adhesives' },
     bande: '#9E2A35',
     texte: { fr: 'Des solutions pensées pour une pose régulière, durable et adaptée à chaque besoin.', en: 'Solutions designed for even, lasting tiling suited to every need.' },
-    photo: '/media/finition/carreleur.webp',
+    photo: '/media/finition/scenes/carrelage.webp',
     produits: [
       { nom: 'Isocol C2', detail: { fr: 'Améliorée, anti-affaissement : carrelage, marbre, piscine.', en: 'Improved, slip-resistant: tiles, marble, pools.' }, produit: 'isocol', couleur: '#F6D3D0', image: '/media/finition/sacs/sac-isocol.webp' },
       { nom: 'Champion Colle C1 T', detail: { fr: 'Résistante au glissement, murs et sols.', en: 'Slip-resistant, for walls and floors.' }, produit: 'champion-colle', couleur: '#D5EBCF', image: '/media/finition/sacs/sac-champion.webp' },
@@ -351,7 +351,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Crépissage et montage', en: 'Render and masonry mortar' },
     bande: '#A4773C',
     texte: { fr: 'Crépi, mortier prêt à l’emploi pour crépir et monter les murs, en intérieur comme en extérieur.', en: 'Crépi, a ready-to-use mortar to render and build walls, indoors and out.' },
-    photo: '/media/finition/macon.webp',
+    photo: '/media/finition/scenes/crepi.webp',
     produits: [
       {
         nom: 'Crépi 25 kg',

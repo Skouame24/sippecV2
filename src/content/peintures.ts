@@ -87,7 +87,7 @@ export const SUPPORTS: Support[] = [
     id: 'murs',
     nom: { fr: 'Murs et plafonds intérieurs', en: 'Interior walls and ceilings' },
     question: { fr: 'Salon, chambre, bureau, couloir', en: 'Living room, bedroom, office, hallway' },
-    image: '/media/catalogue/section/19/peinture-vinylique.webp',
+    image: '/media/peinture/scenes/murs.webp',
     texte: {
       fr: 'Un mur lisse, une impression, puis deux couches de vinylique : mat pour masquer les défauts, satiné pour lessiver.',
       en: 'A smooth wall, a primer, then two coats of vinyl paint: matt to hide flaws, satin to wash.',
@@ -114,7 +114,7 @@ export const SUPPORTS: Support[] = [
     id: 'facades',
     nom: { fr: 'Façades et murs extérieurs', en: 'Façades and exterior walls' },
     question: { fr: 'Soleil, pluie, poussière', en: 'Sun, rain, dust' },
-    image: '/media/catalogue/section/32/revetement-facade.webp',
+    image: '/media/peinture/scenes/facades.webp',
     texte: {
       fr: 'Sur un fond brut, un enduit ciment puis l’impression. En finition, une peinture lisse ou un revêtement épais qui décore et protège.',
       en: 'On raw render, a cement coat then the primer. To finish, a smooth paint or a thick coating that decorates and protects.',
@@ -168,7 +168,7 @@ export const SUPPORTS: Support[] = [
     id: 'metal',
     nom: { fr: 'Métal : portails, grilles, ferronnerie', en: 'Metal: gates, grilles, ironwork' },
     question: { fr: 'Arrêter la rouille, puis laquer', en: 'Stop rust, then lacquer' },
-    image: '/media/catalogue/section/39/sippec-antirouille.webp',
+    image: '/media/peinture/scenes/metal.webp',
     texte: {
       fr: 'Sur l’acier, toujours un primaire antirouille d’abord. Il se recouvre ensuite de toutes les laques glycéro.',
       en: 'On steel, always a rust-inhibiting primer first. Any alkyd lacquer can then go over it.',
@@ -331,7 +331,7 @@ export const VITRINES: Vitrine[] = [
       fr: 'Des laques aux résines alkydes, d’aspect tendu, pour les portes, les fenêtres, les grilles et les boiseries.',
       en: 'Alkyd resin lacquers with a smooth finish, for doors, windows, grilles and woodwork.',
     },
-    produits: ['royal-glycero-brillant', 'champion-glycero-brillant', 'email-laque-brillant'],
+    produits: ['royal-glycero-brillant', 'prince-glycero-brillant', 'champion-glycero-brillant', 'email-laque-brillant'],
     focus: { produit: 'royal-glycero-brillant', marque: 'ROYAL', ton: 'encre' },
   },
   {
@@ -342,8 +342,8 @@ export const VITRINES: Vitrine[] = [
       fr: 'Des revêtements épais, grésés ou garnissants, qui habillent la façade et la protègent du soleil et des pluies.',
       en: 'Thick, textured or filling coatings that dress the façade and shield it from sun and rain.',
     },
-    // Marmorex, Aquaflex et Granipro n'ont pas encore de photo de pot : ils restent dans la gamme complète
-    produits: ['graffiato', 'isoplast'],
+    // Granipro et Marmorex : visuels de pot transmis par SIPPEC le 21/12 ; Aquaflex n'a pas encore de photo
+    produits: ['graffiato', 'granipro', 'marmorex', 'isoplast'],
   },
   {
     rayon: 'vernis',

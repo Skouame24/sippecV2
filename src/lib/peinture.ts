@@ -34,7 +34,7 @@ const DETOURES: Record<string, string> = {
 const detoure = (src?: string) => (src && DETOURES[src]) || src
 
 /** Pots recadrés au ras du produit (public/media/peinture/pots), pour qu'ils aient tous la même taille en vitrine */
-const potRecadre = (slug: string) => {
+export const potRecadre = (slug: string) => {
   const src = `/media/peinture/pots/${slug}.webp`
   return existsSync(join(process.cwd(), 'public', src)) ? src : undefined
 }

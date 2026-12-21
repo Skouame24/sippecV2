@@ -197,3 +197,29 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Plan du site** (`/sitemap.xml`, 92 pages × 2 langues = 184 adresses) et `/robots.txt` ajoutés. L'Espace SIPPEC n'est pas indexé. Le domaine annoncé est `https://www.sippec.ci` : il faut le confirmer avant la mise en ligne.
 - **Typographie** : espaces insécables ajoutées dans les données reprises de l'ancien site (fiches, séchage, rendements : 92 textes) et dans 47 textes de l'interface.
 - **Espace SIPPEC** : l'écran de connexion est maintenant traduit en anglais.
+
+## Visuels et films transmis le 21/12/2026 (SwissTransfer)
+
+- **48 visuels de gamme** : la plupart sont générés par IA (fichiers « ChatGPT Image »).
+  - Intégrés :
+    - **les pots Granipro, Marmorex, Prince Glycéro Brillant et Peinture routière** (détourés, `public/media/peinture/pots/`). Granipro et Marmorex entrent dans la vitrine « Façade et déco », Prince Glycéro dans « Laques glycéro » ;
+    - **9 scènes de chantier** recadrées (`public/media/{finition,peinture,tubes}/scenes/`). Elles remplacent les petites photos de l'ancien site dans les guides « Quel ouvrage », « Quel support » et « Quel réseau », et dans les rayons de l'accueil ;
+    - **le placo en cuisine** pour la bande catalogue Finition.
+  - **À vérifier** : l'emballage des rendus IA diffère parfois des pots du Drive. Par exemple, le Royal velouté apparaît orange « 25 kg » dans le visuel, mais bleu foncé « Peinture veloutée » dans la fiche, et l'emballage des glycéros n'est pas le même non plus. Les pots du Drive sont gardés là où ils existent. Il faut dire à SIPPEC quel emballage est l'actuel.
+  - Les visuels doivent être validés par SIPPEC pour un usage sur le site, comme tout visuel généré par IA.
+  - **Non intégrés** :
+    - les infographies ISO 9001 / **ISO 14001** / **ISO 45001** (voir plus bas) ;
+    - la mascotte Crépi en pleine page. Elle n'apparaît que dans la photo « Crépissage » de l'accueil ;
+    - le flacon « Vernis prêt à l'emploi rouge », car le produit exact n'est pas identifié (Vernis PAE rouge ?).
+- **7 films « catalogue plasturgie »** (kakemonos 2160 × 3840) : réduits en 720 × 1280 (environ 4 Mo chacun, `public/media/tubes/kakemono/`). Ils s'affichent sur les fiches PVC-U Assainissement, PVC-U Évacuation, PEHD, PVC-U Pression, Forage, Roto Cuve et Roto FS, dans la section « Le produit en une minute ». Rien ne se télécharge avant le clic.
+  - **Écarts avec les fiches techniques** :
+    - le film **PVC-U Pression** annonce « PN 6 à PN 16 », alors que la fiche donne les colonnes jusqu'à **PN 25** ;
+    - le film **PEHD** annonce Ø 25 à Ø 630 ;
+    - le film **Forage** montre Ø 110 ;
+    - le film **Évacuation** annonce Ø 20 à Ø 200 ;
+    - le film **Assainissement** annonce Ø 110 à Ø 400, CR 2 à CR 8.
+    - Il faut aligner ces valeurs sur les fiches. Le site précise sous chaque film : « Les valeurs de la fiche technique font foi ».
+  - **Film « 3× certifiée » (P08), non publié** : il annonce **trois certifications ISO 9001, ISO 14001 et ISO 45001** (Bureau Veritas), alors que le site affiche ISO 9001:2015, ACS, ONEP et NI 8501:2017. Il montre aussi :
+    - des distinctions : « Prix ivoirien de la Qualité » 2020, 2021, 2022 et 2023, « 1er Prix d'excellence » 2023, et « Tube PVC SIPPEC, élu Produit de l'année 2021-2022 » ;
+    - des références clients : SODECI, ONAD, BNETD, OHEA…
+    - Une fois confirmés, ces éléments (certificats PDF, intitulés et années) iront sur Le groupe et Documents, et le film pourra être publié.

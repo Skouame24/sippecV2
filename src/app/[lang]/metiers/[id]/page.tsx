@@ -408,7 +408,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
             )
           })}
           <BandeCatalogue
-            image="/media/finition/cloisons.webp"
+            image="/media/finition/scenes/bande-placo.webp"
             sur={L.finitionCatalogueSur[lang]}
             titre={L.finitionCatalogueTitre[lang]}
             action={L.catalogueAction[lang]}

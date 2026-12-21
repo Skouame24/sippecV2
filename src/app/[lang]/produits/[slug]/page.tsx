@@ -15,7 +15,9 @@ import { COULEUR_UNIVERS } from '@/components/da/couleurs'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
 import RailSections from '@/components/peinture/RailSections'
 import ScenesPeinture from '@/components/peinture/ScenesPeinture'
-import { carteProduit } from '@/lib/peinture'
+import { carteProduit, potRecadre } from '@/lib/peinture'
+import { KAKEMONOS } from '@/content/kakemonos'
+import VideoLecteur from '@/components/site/VideoLecteur'
 import Section from '@/components/site/Section'
 import Fil from '@/components/site/Fil'
 import DevisCollant from '@/components/site/DevisCollant'
@@ -60,6 +62,16 @@ const L = {
   emboiture: { fr: 'Emboîture', en: 'Socket' },
   emboitureTexte: { fr: 'pour l’assemblage', en: 'for jointing' },
   rejouer: { fr: 'Rejouer l’impression', en: 'Replay the printing' },
+  filmSur: { fr: 'Le produit en une minute', en: 'The product in one minute' },
+  filmTitre: { fr: 'L’usage, les points clés, la gamme.', en: 'The use, the key points, the range.' },
+  filmTexte: {
+    fr: 'Le film du catalogue plasturgie SIPPEC\u00a0: où le produit se pose, ce qui le distingue et la gamme fabriquée à Yopougon.',
+    en: 'The SIPPEC pipe catalogue film: where the product goes, what sets it apart and the range made in Yopougon.',
+  },
+  filmLire: { fr: 'Voir le film', en: 'Watch the film' },
+  filmDuree: { fr: 'Durée', en: 'Length' },
+  railFilm: { fr: 'En vidéo', en: 'On video' },
+  filmNote: { fr: 'Les valeurs de la fiche technique font foi.', en: 'The data sheet values prevail.' },
   marquageTitre: { fr: 'Le marquage, imprimé en sortie d’extrudeuse.', en: 'The marking, printed as the pipe leaves the extruder.' },
 }
 
@@ -142,8 +154,11 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
       ),
     ),
   )
+  // Sans packshot, le pot recadré de la vitrine Peintures sert de première vue
+  const pot = p.packshot ? undefined : potRecadre(p.slug)
+  const film = KAKEMONOS[p.slug]
   const medias = [
-    ...(p.packshot ? [p.packshot] : []),
+    ...(p.packshot ? [p.packshot] : pot ? [pot] : []),
     ...p.images.filter((src) => src !== p.packshot),
   ].map((src) => ({ type: 'image' as const, src }))
   const videos = p.videos.map((src) => ({ type: 'video' as const, src, poster: src.replace(/\.mp4$/, '.jpg') }))
@@ -224,6 +239,28 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
           </div>
         </div>
       </section>
+
+      {film && (
+        <Section fond="blanc" className="bande" aria-labelledby="titre-film" data-rail={L.railFilm[lang]} data-ton="clair">
+          <div className="conteneur grille items-center">
+            <div className="lg:col-span-5" data-revele>
+              <p className="sur-page m-0">{L.filmSur[lang]}</p>
+              <h2 id="titre-film" className="t-section m-0 mt-4">
+                {L.filmTitre[lang]}
+              </h2>
+              <p className="chapo m-0 mt-6">{L.filmTexte[lang]}</p>
+              <p className="m-0 mt-6 text-[14px] second">
+                {L.filmDuree[lang]} <span className="num">{film.duree}</span> · {L.filmNote[lang]}
+              </p>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8 max-lg:mt-10" data-revele style={{ ['--i' as string]: 1 }}>
+              <div className="film-kakemono">
+                <VideoLecteur src={film.src} poster={film.poster} titre={`${l.nom} · ${L.filmSur[lang]}`} lire={L.filmLire[lang]} />
+              </div>
+            </div>
+          </div>
+        </Section>
+      )}
 
       {p.marquage && dims && (
         <Section fond="blanc" className="bande" aria-labelledby="titre-marquage" data-rail={L.railMarquage[lang]} data-ton="clair">

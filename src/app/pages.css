@@ -138,4 +138,9 @@
   @media (prefers-reduced-motion: reduce) {
     .portes-contact a, .portes-contact__fleche, .reclamation-contact__photo img, .ligne-service { transition: none; }
   }
+
+  /* Film catalogue vertical (kakemono 9:16) sur les fiches Tubes */
+  .film-kakemono { position: relative; width: min(100%, 380px); margin-inline: auto; aspect-ratio: 9 / 16; overflow: hidden; background: var(--color-encre); border-radius: 4px; }
+  .film-kakemono video { object-fit: cover; }
+  @media (max-width: 1023px) { .film-kakemono { width: min(100%, 340px); } }
 }
