@@ -223,3 +223,10 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
     - des distinctions : « Prix ivoirien de la Qualité » 2020, 2021, 2022 et 2023, « 1er Prix d'excellence » 2023, et « Tube PVC SIPPEC, élu Produit de l'année 2021-2022 » ;
     - des références clients : SODECI, ONAD, BNETD, OHEA…
     - Une fois confirmés, ces éléments (certificats PDF, intitulés et années) iront sur Le groupe et Documents, et le film pourra être publié.
+- **Galeries « Sur le chantier » (pages Peintures, Plâtres et colles, Tubes et cuves)** et vues supplémentaires des fiches produit : 25 scènes tirées des visuels transmis (`public/media/scenes/`). Ce sont des **images générées par IA**, à valider par SIPPEC avant la mise en ligne. Les points à vérifier :
+  - les sacs, seaux et plaques qu'on y voit doivent correspondre aux emballages actuels (couleurs des plaques : ivoire Standard, vert Hydro, rose Anti-feu) ;
+  - les légendes ne décrivent que ce que montre l'image, sans chiffre ajouté ;
+  - le nuancier montré dans une scène annonce « + de 1 500 teintes » : ce chiffre vient de la brochure, il faut le confirmer avant de le reprendre dans un texte.
+  - **Plasturgie** : une seule scène, le forage qui jaillit, est cadrée de trois façons. Aucune image ne montre la pose d'un réseau, d'eau potable ou d'évacuation. Pour enrichir la galerie Tubes, il faudrait des photos de chantiers réels : tranchée, regard, raccordement, château d'eau.
+  - Écartées : une scène « village » où le tube montré est bleu (donc pas du PEHD, qui est noir), une scène de façade en chantier où aucun tube n'apparaît, et deux scènes de façades peintes sans produit identifiable.
+- **Affiches des films** : refaites sur l'image où le titre et la phrase d'accroche sont complets (les premières montraient le titre en train de s'écrire).

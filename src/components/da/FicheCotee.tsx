@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 
-type Media = { type: 'image' | 'video'; src: string; poster?: string }
+/** image : packshot centré ; photo : scène de chantier en plein cadre ; video : en boucle, sans son */
+type Media = { type: 'image' | 'photo' | 'video'; src: string; poster?: string }
 
 // Mêmes positions d'étiquettes que le spécimen de l'accueil, en % du cadre.
 const POS = [
@@ -36,10 +37,18 @@ export default function FicheCotee({
   return (
     <div>
       <figure className="specimen fiche m-0 aspect-square max-md:aspect-[4/5]">
-        <p className="nom-specimen">{nom}</p>
+        {courant?.type !== 'photo' && <p className="nom-specimen">{nom}</p>}
         {!courant ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo ?? '/marque/logo-sippec.svg'} alt="" className="!w-[44%] !h-[30%]" />
+        ) : courant.type === 'photo' ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={courant.src}
+            src={courant.src}
+            alt={`${nom}, ${libelles.vue} ${i + 1}`}
+            className="animate-[fondu_220ms_var(--ease-rigide)_both] !inset-0 !left-0 !top-0 !w-full !h-full !object-cover !transform-none"
+          />
         ) : courant.type === 'video' ? (
           <video key={courant.src} src={courant.src} poster={courant.poster} autoPlay muted loop playsInline controls className="absolute inset-0 size-full object-cover" />
         ) : (
@@ -69,7 +78,7 @@ export default function FicheCotee({
             ))}
           </>
         )}
-        {logo && courant && (
+        {logo && courant && courant.type !== 'photo' && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt="" className="logo-fiche" />
         )}
@@ -89,7 +98,12 @@ export default function FicheCotee({
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.type === 'video' ? m.poster : m.src} alt="" loading="lazy" className="size-full object-contain p-1.5 mix-blend-multiply" />
+                <img
+                  src={m.type === 'video' ? m.poster : m.src}
+                  alt=""
+                  loading="lazy"
+                  className={m.type === 'image' ? 'size-full object-contain p-1.5 mix-blend-multiply' : 'size-full object-cover'}
+                />
                 {m.type === 'video' && (
                   <span className="absolute inset-0 grid place-items-center bg-encre/40">
                     <svg viewBox="0 0 24 24" className="size-6 text-platre" aria-hidden="true">

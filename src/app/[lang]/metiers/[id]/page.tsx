@@ -21,6 +21,9 @@ import HeroPeinture from '@/components/peinture/HeroPeinture'
 import RailSections from '@/components/peinture/RailSections'
 import { VitrineRayon, FocusProduit, BandeCatalogue } from '@/components/peinture/VitrinePeinture'
 import ScenesPeinture from '@/components/peinture/ScenesPeinture'
+import ScenesChantier from '@/components/peinture/ScenesChantier'
+import FilmsCatalogue from '@/components/peinture/FilmsCatalogue'
+import { KAKEMONOS } from '@/content/kakemonos'
 import { Fragment } from 'react'
 import { SUPPORTS, FINITIONS, NOM_ASPECT, VITRINES, HERO_PEINTURE } from '@/content/peintures'
 import { cartesPeinture, cartesDe, rayonsPeinture, cartesTubes, cartesTubesDe, idFamille, cartesFinition, cartesChantierDe } from '@/lib/peinture'
@@ -239,6 +242,14 @@ const L = {
   catalogueAction: { fr: 'Catalogue', en: 'Catalogue' },
   catalogueFiches: { fr: 'Fiches techniques en PDF', en: 'PDF data sheets' },
   catalogueRail: { fr: 'Catalogue', en: 'Catalogue' },
+  chantierRail: { fr: 'Sur le chantier', en: 'On site' },
+  filmsSur: { fr: 'Les films du catalogue', en: 'Catalogue films' },
+  filmsTitre: { fr: 'Chaque gamme, en une minute.', en: 'Each range, in one minute.' },
+  filmsTexte: { fr: 'L’usage, les points clés et la gamme de chaque famille de tubes, et les cuves Roto. Un film à la fois, son compris.', en: 'The use, key points and range of each pipe family, and the Roto tanks. One film at a time, with sound.' },
+  filmsLire: { fr: 'Voir le film', en: 'Watch the film' },
+  filmsFiche: { fr: 'Voir la fiche produit', en: 'View the product sheet' },
+  filmsNote: { fr: 'Les valeurs des fiches techniques font foi.', en: 'The values in the technical data sheets prevail.' },
+  filmsRail: { fr: 'Films', en: 'Films' },
   conseil: { fr: 'Le bon réflexe', en: 'Good practice' },
   conseilTexte: {
     fr: 'Un écran ne restitue jamais exactement une peinture. Avant un grand chantier, demandez un échantillon : la teinte se juge sur le mur, à la lumière du jour.',
@@ -295,6 +306,15 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
   const nbFiches = produits.filter((p) => p.univers === u.id && p.fiche.disponible).length
   const logos = u.marques.filter((m) => LOGOS[m]).map((m) => ({ nom: m, src: `/marques/${LOGOS[m]}.webp` }))
   const pression = produits.find((p) => p.slug === 'pvc-u-pression')
+  // Un film par fichier (Roto Cuve et Roto FS partagent le même)
+  const films = Object.entries(KAKEMONOS)
+    .filter(([, k], i, tous) => tous.findIndex(([, x]) => x.src === k.src) === i)
+    .flatMap(([slug, k]) => {
+      const p = produits.find((x) => x.slug === slug)
+      if (!p) return []
+      const nom = slug === 'roto-cuve' ? 'Roto Cuve · Roto FS' : localiser(p, lang).nom
+      return [{ ...k, nom, href: chemin(lang, `/produits/${slug}`) }]
+    })
   const outils = OUTILS[u.id].map((o) => services.find((s) => s.id === o)).filter((s) => s !== undefined)
   const dests = destinations.filter((dd) => solutions[u.id][dd.id].length > 0)
 
@@ -319,6 +339,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
             compte={`${nbProduits} ${L.produits[lang]} · ${nbFiches} ${L.fiches[lang]}`}
             t={{ pause: L.pause[lang], lecture: L.lecture[lang], defiler: L.heroDefiler[lang] }}
           />
+          <ScenesChantier univers="peinture" lang={lang} rail={L.chantierRail[lang]} />
         </>
       )}
 
@@ -341,6 +362,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
             compte={`${nbProduits} ${L.produits[lang]} · ${nbFiches} ${L.fiches[lang]}`}
             t={{ pause: L.pause[lang], lecture: L.lecture[lang], defiler: L.heroDefiler[lang] }}
           />
+          <ScenesChantier univers="finition" lang={lang} rail={L.chantierRail[lang]} />
           <Section id="guide" fond="blanc" className="bande scroll-mt-24" aria-labelledby="titre-guide" data-rail={L.finitionGuide[lang]} data-ton="clair" data-scene="">
             <div className="conteneur">
               <div className="grille items-end mb-[clamp(32px,4vw,56px)]">
@@ -476,6 +498,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
             compte={`${nbProduits} ${L.produits[lang]} · ${nbFiches} ${L.fiches[lang]}`}
             t={{ pause: L.pause[lang], lecture: L.lecture[lang], defiler: L.heroDefiler[lang] }}
           />
+          <ScenesChantier univers="plasturgie" lang={lang} rail={L.chantierRail[lang]} />
           <Section id="guide" fond="blanc" className="bande scroll-mt-24" aria-labelledby="titre-guide" data-rail={L.tubesGuide[lang]} data-ton="clair" data-scene="">
             <div className="conteneur">
               <div className="grille items-end mb-[clamp(32px,4vw,56px)]">
@@ -498,6 +521,16 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
               />
             </div>
           </Section>
+          <FilmsCatalogue
+            films={films}
+            sur={L.filmsSur[lang]}
+            titre={L.filmsTitre[lang]}
+            texte={L.filmsTexte[lang]}
+            lire={L.filmsLire[lang]}
+            fiche={L.filmsFiche[lang]}
+            note={L.filmsNote[lang]}
+            rail={L.filmsRail[lang]}
+          />
           {VITRINES_TUBES.map((v, i) => {
             const n = produits.filter((p) => p.univers === 'plasturgie' && p.famille === v.famille).length
             return (

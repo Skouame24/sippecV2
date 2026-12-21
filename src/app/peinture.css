@@ -445,3 +445,62 @@
     .marquage-tube__certifs { grid-template-columns: minmax(0, 1fr); }
   }
 }
+
+/* ══ Sur le chantier (21/12/2026) : mosaïque des scènes SIPPEC sur fond blanc, et films du catalogue plasturgie ══ */
+@layer components {
+  .chantier, .films-catalogue { --u: var(--color-orange-fonce); padding-block: clamp(72px, 9vw, 140px); background: var(--color-platre); }
+  .chantier[data-u='plasturgie'], .films-catalogue { --u: #00699a; }
+  .chantier[data-u='finition'] { --u: #8a6230; }
+  .chantier__tete { max-width: 860px; margin: 0 auto; text-align: center; }
+  .chantier__sur { margin: 0; color: var(--u); font: 500 clamp(1rem, 1.3vw, 1.2rem)/1.3 var(--font-titre); }
+  .chantier__tete h2 { margin: 18px 0 0; font: 500 clamp(2.4rem, 4.8vw, 4.4rem)/1.02 var(--font-titre); letter-spacing: -.04em; color: var(--color-encre); text-wrap: balance; }
+  .chantier__texte { max-width: 58ch; margin: 22px auto 0; color: var(--color-anthracite); font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6; }
+
+  .chantier__grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 28px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; list-style: none; }
+  .chantier__tuile { grid-column: span 12; min-width: 0; }
+  .chantier__tuile[data-format='grand'] { grid-column: span 7; }
+  .chantier__tuile[data-format='moyen'] { grid-column: span 5; }
+  .chantier__tuile[data-format='tiers'] { grid-column: span 4; }
+  .chantier__tuile figure { margin: 0; }
+  .chantier__cadre { display: block; overflow: hidden; height: clamp(320px, 38vw, 580px); background: var(--color-nuage); border-radius: 4px; }
+  .chantier__tuile[data-format='bande'] .chantier__cadre { height: clamp(300px, 44vw, 680px); }
+  .chantier__tuile[data-format='tiers'] .chantier__cadre { height: clamp(280px, 30vw, 460px); }
+  .chantier__cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .chantier figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px solid transparent; }
+  .chantier__titre { color: var(--color-encre); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.3 var(--font-titre); letter-spacing: -.01em; }
+  .chantier__liens { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .chantier__liens a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-anthracite); font-size: 15px; text-decoration: underline; text-decoration-color: rgb(14 26 43 / .25); text-underline-offset: 4px; transition: color 180ms var(--ease-rigide), text-decoration-color 180ms var(--ease-rigide); }
+  .chantier__liens a:hover { color: var(--color-encre); text-decoration-color: var(--u); }
+  @media (prefers-reduced-motion: no-preference) {
+    .chantier__cadre img { transition: transform 900ms var(--ease-rigide); }
+    .chantier__tuile:hover .chantier__cadre img, .chantier__tuile:focus-within .chantier__cadre img { transform: scale(1.045); }
+  }
+  @media (max-width: 1023px) {
+    .chantier__tuile[data-format='grand'], .chantier__tuile[data-format='moyen'] { grid-column: span 6; }
+  }
+  @media (max-width: 767px) {
+    .chantier__grille { gap: 32px 12px; }
+    .chantier__tuile, .chantier__tuile[data-format='grand'], .chantier__tuile[data-format='moyen'] { grid-column: span 12; }
+    .chantier__cadre, .chantier__tuile[data-format='bande'] .chantier__cadre { height: auto; aspect-ratio: 4 / 3; }
+    .chantier__tuile[data-format='tiers'] { grid-column: span 6; }
+    .chantier__tuile[data-format='tiers'] .chantier__cadre { height: auto; aspect-ratio: 3 / 4; }
+    .chantier__tuile[data-format='tiers']:last-of-type:nth-child(odd) { grid-column: span 12; }
+    .chantier__tuile[data-format='tiers'] figcaption { display: block; }
+  }
+
+  .films-catalogue { background: var(--color-nuage); }
+  .films-catalogue__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(16px, 2.4vw, 36px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; list-style: none; }
+  .films-catalogue .film-kakemono { width: 100%; }
+  .films-catalogue__nom { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0 0; font: 500 clamp(1.1rem, 1.5vw, 1.3rem)/1.3 var(--font-titre); }
+  .films-catalogue__nom a { color: var(--color-encre); text-decoration: none; }
+  .films-catalogue__nom a:hover { text-decoration: underline; text-decoration-color: var(--u); text-underline-offset: 4px; }
+  .films-catalogue__nom .num { color: var(--color-gris); font: 400 14px/1 var(--font-texte, inherit); }
+  .films-catalogue__fiche { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--u); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .films-catalogue__fiche:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .films-catalogue__note { margin: clamp(32px, 4vw, 48px) 0 0; color: var(--color-gris); font-size: 14px; text-align: center; }
+  @media (max-width: 1023px) { .films-catalogue__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .films-catalogue__liste { display: flex; gap: 14px; margin-inline: calc(var(--marge, 20px) * -1); padding-inline: var(--marge, 20px); scroll-padding-inline: var(--marge, 20px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .films-catalogue__liste > li { flex: 0 0 72%; scroll-snap-align: start; }
+  }
+}

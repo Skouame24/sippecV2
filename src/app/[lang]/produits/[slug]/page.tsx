@@ -16,6 +16,7 @@ import GrilleProduits from '@/components/peinture/GrilleProduits'
 import RailSections from '@/components/peinture/RailSections'
 import ScenesPeinture from '@/components/peinture/ScenesPeinture'
 import { carteProduit, potRecadre } from '@/lib/peinture'
+import { VUES_PRODUIT } from '@/content/scenes'
 import { KAKEMONOS } from '@/content/kakemonos'
 import VideoLecteur from '@/components/site/VideoLecteur'
 import Section from '@/components/site/Section'
@@ -157,10 +158,13 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
   // Sans packshot, le pot recadré de la vitrine Peintures sert de première vue
   const pot = p.packshot ? undefined : potRecadre(p.slug)
   const film = KAKEMONOS[p.slug]
-  const medias = [
+  const images = [
     ...(p.packshot ? [p.packshot] : pot ? [pot] : []),
     ...p.images.filter((src) => src !== p.packshot),
   ].map((src) => ({ type: 'image' as const, src }))
+  // Les scènes de chantier viennent juste après la première vue
+  const photos = (VUES_PRODUIT[p.slug] ?? []).map((src) => ({ type: 'photo' as const, src }))
+  const medias = [...images.slice(0, 1), ...photos, ...images.slice(1)]
   const videos = p.videos.map((src) => ({ type: 'video' as const, src, poster: src.replace(/\.mp4$/, '.jpg') }))
   const infos = (Object.keys(LIBELLES_INFOS) as (keyof Medias['infos'])[]).filter((k) => l.infos[k] && k !== 'format')
 
