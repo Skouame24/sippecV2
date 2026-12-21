@@ -30,7 +30,7 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; scenes: Sce
     sur: { fr: 'Sur le chantier', en: 'On site' },
     titre: { fr: 'Les peintures SIPPEC, à l’œuvre.', en: 'SIPPEC paints at work.' },
     texte: {
-      fr: 'Des pièces de vie aux portails, de la façade au marquage routier : chaque scène renvoie aux produits qu’on y voit.',
+      fr: 'Des pièces de vie aux portails, de la façade au marquage routier : chaque scène renvoie aux produits qu’on y voit.',
       en: 'From living rooms to gates, from façades to road marking: each scene links to the products shown.',
     },
     scenes: [
@@ -54,19 +54,19 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; scenes: Sce
     sur: { fr: 'Sur le chantier', en: 'On site' },
     titre: { fr: 'Plaques, plâtres et colles, posés.', en: 'Boards, plasters and adhesives, in place.' },
     texte: {
-      fr: 'La plaque choisie pour la pièce, le plâtre des plafonds, la colle selon le carreau : chaque scène renvoie à son produit.',
+      fr: 'La plaque choisie pour la pièce, le plâtre des plafonds, la colle selon le carreau : chaque scène renvoie à son produit.',
       en: 'The board chosen for the room, plaster for ceilings, the adhesive for the tile: each scene links to its product.',
     },
     scenes: [
-      { src: s('placo-cuisine'), titre: { fr: 'Cuisine : la plaque rose contre le feu', en: 'Kitchen: the pink fire-rated board' }, produits: ['plakivoire-anti-feu'], format: 'bande', cadrage: '60% 50%' },
+      { src: s('placo-cuisine'), titre: { fr: 'Cuisine : la plaque rose contre le feu', en: 'Kitchen: the pink fire-rated board' }, produits: ['plakivoire-anti-feu'], format: 'bande', cadrage: '60% 50%' },
       { src: s('plaques-standard'), titre: { fr: 'Pièces sèches', en: 'Dry rooms' }, produits: ['plakivoire-standard'], format: 'tiers', cadrage: '50% 60%' },
       { src: s('plaques-hydro'), titre: { fr: 'Pièces humides', en: 'Wet rooms' }, produits: ['plakivoire-hydro'], format: 'tiers', cadrage: '50% 60%' },
       { src: s('plaques-anti-feu'), titre: { fr: 'Protection au feu', en: 'Fire protection' }, produits: ['plakivoire-anti-feu'], format: 'tiers', cadrage: '50% 60%' },
-      { src: s('placo-salle-de-bain'), titre: { fr: 'Salle d’eau : la plaque verte', en: 'Bathroom: the green board' }, produits: ['plakivoire-hydro'], format: 'grand', cadrage: '62% 50%' },
-      { src: s('placo-bureau'), titre: { fr: 'Bureaux : la plaque ivoire', en: 'Offices: the ivory board' }, produits: ['plakivoire-standard'], format: 'moyen', cadrage: '70% 50%' },
+      { src: s('placo-salle-de-bain'), titre: { fr: 'Salle d’eau : la plaque verte', en: 'Bathroom: the green board' }, produits: ['plakivoire-hydro'], format: 'grand', cadrage: '62% 50%' },
+      { src: s('placo-bureau'), titre: { fr: 'Bureaux : la plaque ivoire', en: 'Offices: the ivory board' }, produits: ['plakivoire-standard'], format: 'moyen', cadrage: '70% 50%' },
       { src: s('platre-force'), titre: { fr: 'Plafonds et moulures, au plâtre', en: 'Ceilings and mouldings, in plaster' }, produits: ['platre-force', 'platre-d-ivoire'], format: 'bande', cadrage: '50% 50%' },
-      { src: s('isocol-piscine'), titre: { fr: 'Piscines : Isocol C2', en: 'Pools: Isocol C2' }, produits: ['isocol'], format: 'grand', cadrage: '55% 50%' },
-      { src: s('starcol'), titre: { fr: 'Sols intérieurs : Starcol', en: 'Indoor floors: Starcol' }, produits: ['starcol'], format: 'moyen', cadrage: '35% 50%' },
+      { src: s('isocol-piscine'), titre: { fr: 'Piscines : Isocol C2', en: 'Pools: Isocol C2' }, produits: ['isocol'], format: 'grand', cadrage: '55% 50%' },
+      { src: s('starcol'), titre: { fr: 'Sols intérieurs : Starcol', en: 'Indoor floors: Starcol' }, produits: ['starcol'], format: 'moyen', cadrage: '35% 50%' },
       { src: s('colles-trio'), titre: { fr: 'Trois colles à carreaux, un même chantier', en: 'Three tile adhesives, one site' }, produits: ['starcol', 'isocol', 'champion-colle'], format: 'bande', cadrage: '50% 50%' },
       { src: s('crepi-macons'), titre: { fr: 'Crépir le mur', en: 'Rendering the wall' }, produits: ['crepi'], format: 'grand', cadrage: '55% 50%' },
       { src: s('champion-colle'), titre: { fr: 'Champion Colle carrelage', en: 'Champion tile adhesive' }, produits: ['champion-colle'], format: 'moyen', cadrage: '70% 50%' },
@@ -76,11 +76,11 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; scenes: Sce
     sur: { fr: 'Sur le terrain', en: 'In the field' },
     titre: { fr: 'Là où l’eau commence.', en: 'Where water begins.' },
     texte: {
-      fr: 'Le forage qui fait jaillir l’eau pour tout le village : chaque scène renvoie aux tubes qu’elle met en jeu.',
+      fr: 'Le forage qui fait jaillir l’eau pour tout le village : chaque scène renvoie aux tubes qu’elle met en jeu.',
       en: 'The borehole that brings water to the whole village: each scene links to the pipes involved.',
     },
     scenes: [
-      { src: s('fontaine-village'), titre: { fr: 'Le forage : l’eau jaillit pour tout le village', en: 'The borehole: water for the whole village' }, produits: ['tube-crepine-forage'], format: 'grand', cadrage: '50% 50%' },
+      { src: s('fontaine-village'), titre: { fr: 'Le forage : l’eau jaillit pour tout le village', en: 'The borehole: water for the whole village' }, produits: ['tube-crepine-forage'], format: 'grand', cadrage: '50% 50%' },
       { src: s('forage-jaillissant'), titre: { fr: 'Tubes et crépines de forage', en: 'Borehole pipes and screens' }, produits: ['tube-crepine-forage'], format: 'moyen', cadrage: '50% 45%' },
     ],
   },

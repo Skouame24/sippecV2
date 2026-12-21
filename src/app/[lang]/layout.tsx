@@ -7,6 +7,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import SiteHeader from '@/components/site/SiteHeader'
 import SiteFooter from '@/components/site/SiteFooter'
 import DefilementDoux from '@/components/site/DefilementDoux'
+import AncreInitiale from '@/components/site/AncreInitiale'
 import Assistant from '@/components/site/Assistant'
 import ContactFlottant from '@/components/vitrine/ContactFlottant'
 
@@ -98,6 +99,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <SiteFooter lang={lang} d={d} />
         <Assistant lang={lang} />
         <ContactFlottant lang={lang} />
+        <AncreInitiale />
         <DefilementDoux />
       </body>
     </html>

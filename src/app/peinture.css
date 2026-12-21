@@ -469,7 +469,7 @@
   .chantier figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px solid transparent; }
   .chantier__titre { color: var(--color-encre); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.3 var(--font-titre); letter-spacing: -.01em; }
   .chantier__liens { display: flex; flex-wrap: wrap; gap: 0 18px; }
-  .chantier__liens a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-anthracite); font-size: 15px; text-decoration: underline; text-decoration-color: rgb(14 26 43 / .25); text-underline-offset: 4px; transition: color 180ms var(--ease-rigide), text-decoration-color 180ms var(--ease-rigide); }
+  .chantier__liens a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--color-anthracite); font-size: 15px; text-decoration: underline; text-decoration-color: rgb(14 26 43 / .25); text-underline-offset: 4px; transition: color 180ms var(--ease-rigide), text-decoration-color 180ms var(--ease-rigide); }
   .chantier__liens a:hover { color: var(--color-encre); text-decoration-color: var(--u); }
   @media (prefers-reduced-motion: no-preference) {
     .chantier__cadre img { transition: transform 900ms var(--ease-rigide); }
@@ -482,10 +482,10 @@
     .chantier__grille { gap: 32px 12px; }
     .chantier__tuile, .chantier__tuile[data-format='grand'], .chantier__tuile[data-format='moyen'] { grid-column: span 12; }
     .chantier__cadre, .chantier__tuile[data-format='bande'] .chantier__cadre { height: auto; aspect-ratio: 4 / 3; }
-    .chantier__tuile[data-format='tiers'] { grid-column: span 6; }
-    .chantier__tuile[data-format='tiers'] .chantier__cadre { height: auto; aspect-ratio: 3 / 4; }
-    .chantier__tuile[data-format='tiers']:last-of-type:nth-child(odd) { grid-column: span 12; }
-    .chantier__tuile[data-format='tiers'] figcaption { display: block; }
+    .chantier__tuile[data-format='tiers'] { grid-column: span 12; }
+    .chantier__tuile[data-format='tiers'] .chantier__cadre { height: auto; aspect-ratio: 4 / 3; }
+    .chantier figcaption { display: block; padding-top: 14px; }
+    .chantier__liens { margin-top: 2px; }
   }
 
   .films-catalogue { background: var(--color-nuage); }

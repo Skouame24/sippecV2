@@ -37,7 +37,7 @@ export default function ScenesChantier({ univers, lang, rail }: { univers: Unive
               <li key={s.src + i} className="chantier__tuile" data-format={s.format} data-revele="" style={{ ['--i' as string]: i % 3 }}>
                 <figure>
                   {principal ? (
-                    <Link href={principal} className="chantier__cadre" tabIndex={-1} aria-hidden="true">
+                    <Link href={principal} className="chantier__cadre" tabIndex={-1} aria-hidden="true" aria-label={titre}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={s.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: s.cadrage }} />
                     </Link>
@@ -52,7 +52,7 @@ export default function ScenesChantier({ univers, lang, rail }: { univers: Unive
                     <span className="chantier__liens">
                       {s.lien ? (
                         <Link href={chemin(lang, s.lien.href)} className="cible">
-                          {tr(s.lien.libelle, lang)} <span aria-hidden="true">›</span>
+                          {tr(s.lien.libelle, lang)}
                         </Link>
                       ) : (
                         liens.map((l) => (
