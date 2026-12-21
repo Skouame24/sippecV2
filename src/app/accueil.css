@@ -572,6 +572,8 @@
     .v-maison .cadre { border-radius: 22px; }
     .v-maison .etiquette { font-size: 11px; padding: 5px 9px 5px 7px; }
     .v-maison .chapitres > li, .v-maison .chapitres > li:first-child { min-height: 64svh; justify-content: flex-start; padding-top: 28px; }
+    /* Dernier chapitre : pas de vide sous le texte avant la section suivante */
+    .v-maison .chapitres > li:last-child { min-height: 46svh; padding-bottom: 32px; }
   }
 
   /* ── Campagnes : les bannières SIPPEC en grandes cartes ── */

@@ -100,7 +100,8 @@ function nettoyer(t: string) {
     }, [])
     .map((l, i) => (i === 0 ? l.replace(/^(rendement pratique|rendement|aspect|couleurs?|practical coverage|coverage)\s*:\s*/i, '') : l))
     .join('\n')
-    .replace(/,(?=\S)/g, ', ')
+    // Espace après la virgule, sauf dans un nombre décimal (0,05)
+    .replace(/,(?=\S)/g, (v, i: number, s: string) => (/\d/.test(s[i - 1] ?? '') && /\d/.test(s[i + 1] ?? '') ? v : ', '))
 }
 
 export function generateStaticParams() {

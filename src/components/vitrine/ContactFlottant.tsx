@@ -79,6 +79,8 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
 
   // Bulle d'accueil : une fois par visite, après quelques secondes, retirée seule
   useEffect(() => {
+    // Sur téléphone, la bulle masquerait les boutons du hero : seul le bouton rond reste
+    if (window.matchMedia('(max-width: 767px)').matches) return
     try {
       if (sessionStorage.getItem(CLE)) return
     } catch {}
