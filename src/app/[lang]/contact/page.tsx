@@ -9,6 +9,7 @@ import { envoyerContact, envoyerReclamation } from '../formulaires'
 import { champsReclamation } from '@/lib/reclamation'
 import { SUCCES_RECLAMATION } from '@/content/reclamation'
 import BoutonReclamation from '@/components/site/BoutonReclamation'
+import VisuelEtape from '@/components/site/VisuelEtape'
 import { textesFormulaire, optionsPays } from '@/lib/textes-formulaires'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
@@ -248,8 +249,7 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
             {etapesReclamation.map((e, i) => (
               <li key={e.image} data-revele="" style={{ ['--i' as string]: i }}>
                 <span className="reclamation-contact__photo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.image} alt="" loading="lazy" decoding="async" />
+                  <VisuelEtape e={e} lang={lang} />
                 </span>
                 <span>
                   <span className="reclamation-contact__pas">
@@ -376,10 +376,8 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
       </Section>
 
       {/* ── Le complexe : l'adresse sur la vue aérienne ─────────────── */}
-      <section aria-labelledby="venir-titre" className="venir-contact" data-rail={L.venir[lang]} data-ton="sombre">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/groupe/usine.webp" alt="" loading="lazy" decoding="async" />
-        <div className="conteneur">
+      <section aria-labelledby="venir-titre" className="venir-contact" data-rail={L.venir[lang]} data-ton="clair">
+        <div className="conteneur venir-contact__grille">
           <div className="venir-contact__carte" data-revele="">
             <p className="sur-page">{L.venirSur[lang]}</p>
             <h2 id="venir-titre" className="t-bloc m-0">
@@ -396,6 +394,10 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
             <a href={ITINERAIRE} target="_blank" rel="noopener noreferrer" className="cible lien inline-block mt-5 font-semibold">
               {L.itineraire[lang]}
             </a>
+          </div>
+          <div className="venir-contact__photo" data-revele="">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/groupe/usine.webp" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

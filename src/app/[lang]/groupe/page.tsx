@@ -6,7 +6,7 @@ import { univers, produitsDunUnivers } from '@/content/catalogue'
 import { jalons, certifications, distinctions, enCours, chiffres, paysExport } from '@/content/entreprise'
 import { nomNorme } from '@/content/traductions'
 import { motAdministrateur, servicesContact } from '@/content/site'
-import { USINE, DIFFERENCES, VISUEL_METIER } from '@/content/groupe'
+import { USINE, DIFFERENCES, VISUEL_METIER, IMAGES_JALONS } from '@/content/groupe'
 import Section from '@/components/site/Section'
 import VideoLecteur from '@/components/site/VideoLecteur'
 import Compteur from '@/components/vitrine/Compteur'
@@ -228,10 +228,10 @@ export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {
         </div>
       </section>
 
-      {/* ── 6. Repères : l'année fixe, les jalons qui défilent ─────────── */}
+      {/* ── 6. Repères : la frise des dates, une photo par date ─────────── */}
       <section className="reperes-groupe" aria-labelledby="titre-reperes" data-rail={L.reperesSur[lang]} data-ton="clair">
         <div className="conteneur">
-          <Annees sur={L.reperesSur[lang]} titre={L.reperes[lang]} jalons={jalons.map((j) => ({ annee: j.annee, texte: tr(j.texte, lang) }))} />
+          <Annees sur={L.reperesSur[lang]} titre={L.reperes[lang]} jalons={jalons.map((j) => ({ annee: j.annee, texte: tr(j.texte, lang), image: IMAGES_JALONS[j.annee] }))} />
         </div>
       </section>
 

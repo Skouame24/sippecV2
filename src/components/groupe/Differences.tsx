@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 
 export type DifferenceVue = {
   id: string
@@ -22,26 +22,26 @@ const TRIO = [
 ]
 
 /*
-  « Ce qui nous différencie » : à gauche, le sommaire reste fixe pendant la lecture et s'allume
-  sur la raison en cours ; à droite, chaque raison a son visuel, son texte et ses preuves chiffrées.
-  Le sommaire est une liste de liens (clavier, lecteur d'écran) ; sur téléphone il disparaît.
+  « Ce qui nous différencie » : à gauche, les six raisons en onglets (flèches du clavier, Début, Fin) ;
+  à droite, la raison choisie avec son visuel, son texte, ses preuves chiffrées et son lien.
+  Toutes les raisons restent dans la page (lisibles sans script) ; une seule est affichée.
 */
 export default function Differences({ items, titre, sur, intro, preuve }: { items: DifferenceVue[]; titre: string; sur: string; intro: string; preuve: string }) {
   const [actif, setActif] = useState(0)
-  const refs = useRef<(HTMLElement | null)[]>([])
+  const onglets = useRef<(HTMLButtonElement | null)[]>([])
+  const num = (k: number) => String(k + 1).padStart(2, '0')
 
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entrees) => {
-        entrees.forEach((e) => {
-          if (e.isIntersecting) setActif(Number((e.target as HTMLElement).dataset.k))
-        })
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    refs.current.forEach((el) => el && io.observe(el))
-    return () => io.disconnect()
-  }, [])
+  const aller = (k: number, focus = false) => {
+    const n = (k + items.length) % items.length
+    setActif(n)
+    if (focus) onglets.current[n]?.focus()
+  }
+  const clavier = (e: KeyboardEvent) => {
+    const k = { ArrowDown: actif + 1, ArrowRight: actif + 1, ArrowUp: actif - 1, ArrowLeft: actif - 1, Home: 0, End: items.length - 1 }[e.key]
+    if (k === undefined) return
+    e.preventDefault()
+    aller(k, true)
+  }
 
   return (
     <div className="differences">
@@ -49,32 +49,41 @@ export default function Differences({ items, titre, sur, intro, preuve }: { item
         <p className="differences__sur">{sur}</p>
         <h2 id="titre-differences">{titre}</h2>
         <p className="differences__intro">{intro}</p>
-        <ol>
+        <div role="tablist" aria-orientation="vertical" aria-labelledby="titre-differences" className="differences__onglets" onKeyDown={clavier}>
           {items.map((d, k) => (
-            <li key={d.id}>
-              <a href={`#difference-${d.id}`} aria-current={k === actif ? 'true' : undefined}>
-                <span className="num">{String(k + 1).padStart(2, '0')}</span>
-                {d.court}
-              </a>
-            </li>
+            <button
+              key={d.id}
+              ref={(el) => {
+                onglets.current[k] = el
+              }}
+              type="button"
+              role="tab"
+              id={`onglet-${d.id}`}
+              aria-selected={k === actif}
+              aria-controls={`difference-${d.id}`}
+              tabIndex={k === actif ? 0 : -1}
+              onClick={() => aller(k)}
+            >
+              <span className="num">{num(k)}</span>
+              {d.court}
+            </button>
           ))}
-        </ol>
+        </div>
       </aside>
       <div className="differences__liste">
         {items.map((d, k) => (
           <article
             key={d.id}
             id={`difference-${d.id}`}
-            ref={(el) => {
-              refs.current[k] = el
-            }}
-            data-k={k}
+            role="tabpanel"
+            aria-labelledby={`onglet-${d.id}`}
+            hidden={k !== actif}
+            tabIndex={0}
             className="difference scroll-mt-28"
-            aria-labelledby={`difference-${d.id}-titre`}
           >
-            <div className={`difference__visuel difference__visuel--${d.visuel.type}`} data-revele="">
+            <div className={`difference__visuel difference__visuel--${d.visuel.type}`}>
               <span className="difference__numero" aria-hidden="true">
-                {String(k + 1).padStart(2, '0')}
+                {num(k)} / {num(items.length - 1)}
               </span>
               {d.visuel.type === 'trio' ? (
                 <span className="difference__trio" role="img" aria-label={d.visuel.alt}>
@@ -91,13 +100,9 @@ export default function Differences({ items, titre, sur, intro, preuve }: { item
               )}
             </div>
             <div className="difference__texte">
-              <h3 id={`difference-${d.id}-titre`} data-revele="" style={{ ['--i' as string]: 1 }}>
-                {d.titre}
-              </h3>
-              <p data-revele="" style={{ ['--i' as string]: 2 }}>
-                {d.texte}
-              </p>
-              <dl className="difference__preuves" data-revele="" style={{ ['--i' as string]: 3 }} aria-label={preuve}>
+              <h3>{d.titre}</h3>
+              <p>{d.texte}</p>
+              <dl className="difference__preuves" aria-label={preuve}>
                 {d.preuves.map((p) => (
                   <div key={p.valeur}>
                     <dt className="num">{p.valeur}</dt>
@@ -105,10 +110,13 @@ export default function Differences({ items, titre, sur, intro, preuve }: { item
                   </div>
                 ))}
               </dl>
-              <p data-revele="" style={{ ['--i' as string]: 4 }}>
+              <p className="difference__actions">
                 <Link href={d.lien.href} className="difference__lien">
                   {d.lien.libelle} <span aria-hidden="true">›</span>
                 </Link>
+                <button type="button" className="difference__suivante" onClick={() => aller(k + 1, true)}>
+                  {num((k + 1) % items.length)} · {items[(k + 1) % items.length].court} <span aria-hidden="true">→</span>
+                </button>
               </p>
             </div>
           </article>

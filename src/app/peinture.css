@@ -453,43 +453,81 @@
   .chantier, .films-catalogue { --u: var(--color-orange-fonce); padding-block: clamp(72px, 9vw, 140px); background: var(--color-platre); }
   .chantier[data-u='plasturgie'], .films-catalogue { --u: #00699a; }
   .chantier[data-u='finition'] { --u: #8a6230; }
-  .chantier__tete { max-width: 860px; margin: 0 auto; text-align: center; }
-  .chantier__sur { margin: 0; color: var(--u); font: 500 clamp(1rem, 1.3vw, 1.2rem)/1.3 var(--font-titre); }
-  .chantier__tete h2 { margin: 18px 0 0; font: 500 clamp(2.4rem, 4.8vw, 4.4rem)/1.02 var(--font-titre); letter-spacing: -.04em; color: var(--color-encre); text-wrap: balance; }
-  .chantier__texte { max-width: 58ch; margin: 22px auto 0; color: var(--color-anthracite); font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6; }
+  /* En-tête : le titre à gauche, la consigne à droite */
+  .chantier { background: var(--color-nuage); }
+  .chantier__tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end; }
+  .chantier__sur { margin: 0; color: var(--u); font: 600 13px/1.3 var(--font-texte); letter-spacing: .16em; text-transform: uppercase; }
+  .chantier__tete h2 { margin: 16px 0 0; font: 500 clamp(2.4rem, 4.6vw, 4.2rem)/1.02 var(--font-titre); letter-spacing: -.04em; color: var(--color-encre); text-wrap: balance; }
+  .chantier__texte { max-width: 46ch; margin: 0; color: var(--color-anthracite); font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6; }
 
-  .chantier__grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 28px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; list-style: none; }
-  .chantier__tuile { grid-column: span 12; min-width: 0; }
-  .chantier__tuile[data-format='grand'] { grid-column: span 7; }
-  .chantier__tuile[data-format='moyen'] { grid-column: span 5; }
-  .chantier__tuile[data-format='tiers'] { grid-column: span 4; }
-  .chantier__tuile figure { margin: 0; }
-  .chantier__cadre { display: block; overflow: hidden; height: clamp(320px, 38vw, 580px); background: var(--color-nuage); border-radius: 4px; }
-  .chantier__tuile[data-format='bande'] .chantier__cadre { height: clamp(300px, 44vw, 680px); }
-  .chantier__tuile[data-format='tiers'] .chantier__cadre { height: clamp(280px, 30vw, 460px); }
-  .chantier__cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .chantier figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px solid transparent; }
-  .chantier__titre { color: var(--color-encre); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.3 var(--font-titre); letter-spacing: -.01em; }
-  .chantier__liens { display: flex; flex-wrap: wrap; gap: 0 18px; }
-  .chantier__liens a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--color-anthracite); font-size: 15px; text-decoration: underline; text-decoration-color: rgb(14 26 43 / .25); text-underline-offset: 4px; transition: color 180ms var(--ease-rigide), text-decoration-color 180ms var(--ease-rigide); }
-  .chantier__liens a:hover { color: var(--color-encre); text-decoration-color: var(--u); }
+  /* Les ouvrages, dans l'ordre du chantier */
+  .chantier__onglets { display: flex; gap: clamp(20px, 2.6vw, 40px); margin-top: clamp(40px, 5vw, 72px); border-bottom: 1px solid rgb(14 26 43 / .14); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .chantier__onglets::-webkit-scrollbar { display: none; }
+  .chantier__onglets button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: none; min-height: 64px; padding: 14px 0 16px; border: 0; background: none; color: var(--color-anthracite); font: 500 clamp(1rem, 1.2vw, 1.125rem)/1.25 var(--font-titre); text-align: left; white-space: nowrap; cursor: pointer; scroll-snap-align: start; transition: color 200ms var(--ease-rigide); }
+  .chantier__onglets button::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; content: ''; background: var(--u); transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease-rigide); }
+  .chantier__onglets button:hover { color: var(--color-encre); }
+  .chantier__onglets button[aria-selected='true'] { color: var(--color-encre); }
+  .chantier__onglets button[aria-selected='true']::after { transform: scaleX(1); }
+  .chantier__onglets button:focus-visible { outline: 2px solid var(--u); outline-offset: 2px; }
+  .chantier__num { color: var(--u); font: 600 12px/1 var(--font-texte); letter-spacing: .12em; }
+
+  /* Un chapitre : la photo à gauche, le besoin et les produits à droite */
+  .chantier__chapitre { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(28px, 3.4vw, 48px); }
+  .chantier__chapitre[hidden] { display: none; }
+  .chantier__chapitre:focus-visible { outline: 2px solid var(--u); outline-offset: 8px; }
+  .chantier__photo { position: relative; margin: 0; overflow: hidden; aspect-ratio: 16 / 11; border-radius: 6px; background: var(--color-platre); }
+  .chantier__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .chantier__photo img[data-actif] { opacity: 1; }
+  .chantier__photo figcaption { position: absolute; bottom: 16px; left: 16px; display: flex; flex-direction: column; gap: 2px; max-width: calc(100% - 32px); padding: 10px 14px; border-radius: 4px; background: var(--color-platre); color: var(--color-encre); font: 500 15px/1.35 var(--font-titre); }
+  .chantier__compte { color: var(--u); font: 600 11px/1.3 var(--font-texte); letter-spacing: .12em; text-transform: uppercase; }
+  .chantier__vignettes { display: flex; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .chantier__vignettes button { display: block; width: clamp(76px, 7vw, 104px); aspect-ratio: 3 / 2; min-height: 44px; padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: var(--color-platre); opacity: .55; cursor: pointer; transition: opacity 200ms var(--ease-rigide); }
+  .chantier__vignettes button:hover { opacity: .85; }
+  .chantier__vignettes button[aria-pressed='true'] { opacity: 1; outline: 2px solid var(--u); outline-offset: 2px; }
+  .chantier__vignettes button:focus-visible { outline: 2px solid var(--color-encre); outline-offset: 2px; }
+  .chantier__vignettes img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .chantier__etape { margin: 0; color: var(--color-anthracite); font: 500 14px/1 var(--font-titre); letter-spacing: .04em; }
+  .chantier__etape span { color: var(--u); font-weight: 600; }
+  .chantier__fiche h3 { margin: 14px 0 0; color: var(--color-encre); font: 500 clamp(1.9rem, 2.8vw, 2.7rem)/1.06 var(--font-titre); letter-spacing: -.03em; text-wrap: balance; }
+  .chantier__besoin { margin: 16px 0 0; color: var(--color-anthracite); font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.6; }
+  .chantier__label { margin: clamp(24px, 2.6vw, 36px) 0 0; color: var(--color-encre); font: 600 12px/1.3 var(--font-texte); letter-spacing: .14em; text-transform: uppercase; }
+  .chantier__produits { margin: 10px 0 0; padding: 0; list-style: none; }
+  .chantier__produits li + li { border-top: 1px solid rgb(14 26 43 / .1); }
+  .chantier__produit { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 0; color: inherit; text-decoration: none; }
+  .chantier__pot { display: grid; place-items: center; width: 68px; height: 68px; overflow: hidden; border-radius: 6px; background: var(--color-platre); }
+  .chantier__pot img { width: 86%; height: 86%; object-fit: contain; }
+  .chantier__produit-texte { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .chantier__produit-texte strong { color: var(--color-encre); font: 500 1.05rem/1.25 var(--font-titre); }
+  .chantier__produit-texte span { display: -webkit-box; overflow: hidden; color: var(--color-anthracite); font-size: 14px; line-height: 1.45; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .chantier__fleche { color: var(--u); font-size: 18px; transition: transform 220ms var(--ease-rigide); }
+  .chantier__produit:hover strong { text-decoration: underline; text-decoration-color: var(--u); text-underline-offset: 4px; }
+  .chantier__produit:hover .chantier__fleche { transform: translateX(4px); }
+  .chantier__produit:focus-visible { outline: 2px solid var(--u); outline-offset: 2px; border-radius: 4px; }
+  .chantier__action { margin-top: 28px; }
+  .chantier__suivant { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 44px; margin-top: clamp(24px, 2.6vw, 36px); padding: 12px 0 0; border: 0; border-top: 1px solid rgb(14 26 43 / .14); background: none; color: var(--color-anthracite); font: 500 14px/1.3 var(--font-texte); text-align: left; cursor: pointer; }
+  .chantier__suivant strong { color: var(--color-encre); font: 500 1.05rem/1.3 var(--font-titre); }
+  .chantier__suivant span:last-child { color: var(--u); transition: transform 220ms var(--ease-rigide); }
+  .chantier__suivant:hover strong { text-decoration: underline; text-decoration-color: var(--u); text-underline-offset: 4px; }
+  .chantier__suivant:hover span:last-child { transform: translateX(4px); }
+
   @media (prefers-reduced-motion: no-preference) {
-    .chantier__cadre img { transition: transform 900ms var(--ease-rigide); }
-    .chantier__tuile:hover .chantier__cadre img, .chantier__tuile:focus-within .chantier__cadre img { transform: scale(1.045); }
+    .chantier__photo img { transition: opacity 520ms var(--ease-rigide); }
+    .chantier__chapitre:not([hidden]) .chantier__fiche { animation: chantier-entree 420ms var(--ease-rigide) both; }
+    .chantier__chapitre:not([hidden]) .chantier__visuel { animation: chantier-entree 420ms var(--ease-rigide) both; animation-name: chantier-fondu; }
   }
   @media (max-width: 1023px) {
-    .chantier__tuile[data-format='grand'], .chantier__tuile[data-format='moyen'] { grid-column: span 6; }
+    .chantier__tete, .chantier__chapitre { grid-template-columns: minmax(0, 1fr); }
+    .chantier__photo { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 767px) {
-    .chantier__grille { gap: 32px 12px; }
-    .chantier__tuile, .chantier__tuile[data-format='grand'], .chantier__tuile[data-format='moyen'] { grid-column: span 12; }
-    .chantier__cadre, .chantier__tuile[data-format='bande'] .chantier__cadre { height: auto; aspect-ratio: 4 / 3; }
-    .chantier__tuile[data-format='tiers'] { grid-column: span 12; }
-    .chantier__tuile[data-format='tiers'] .chantier__cadre { height: auto; aspect-ratio: 4 / 3; }
-    .chantier figcaption { display: block; padding-top: 14px; }
-    .chantier__liens { margin-top: 2px; }
+    .chantier__onglets { margin-inline: calc(var(--marge, 20px) * -1); padding-inline: var(--marge, 20px); scroll-padding-inline: var(--marge, 20px); }
+    .chantier__photo figcaption { bottom: 10px; left: 10px; max-width: calc(100% - 20px); font-size: 14px; }
   }
-
+}
+@keyframes chantier-entree { from { opacity: 0; transform: translateY(12px); } }
+@keyframes chantier-fondu { from { opacity: 0; } }
+@layer components {
   .films-catalogue { background: var(--color-nuage); }
   .films-catalogue__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(16px, 2.4vw, 36px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; list-style: none; }
   .films-catalogue .film-kakemono { width: 100%; }

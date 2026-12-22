@@ -188,11 +188,13 @@ export const engagements: { nom: T; texte: T }[] = [
 ]
 
 /** Étapes d'une réclamation (page Réclamations de sippec.ci) */
-export const etapesReclamation: { titre: T; texte: T; image: string }[] = [
+/** visuel : photo de la banque SIPPEC (contenir : produit détouré, montré entier) ; numero : la tuile du numéro R-… */
+export const etapesReclamation: { titre: T; texte: T; image: string; contenir?: boolean; numero?: boolean }[] = [
   {
     titre: { fr: 'Gardez un échantillon', en: 'Keep a sample' },
     texte: { fr: 'Conservez le produit concerné et prenez quelques photos.', en: 'Keep the product concerned and take a few photos.' },
-    image: '/media/pages/garanties/echantillon.webp',
+    image: '/media/peinture/pots/royal-vinylique-mat.webp',
+    contenir: true,
   },
   {
     titre: { fr: 'Relevez le numéro de lot', en: 'Note the batch number' },
@@ -205,7 +207,8 @@ export const etapesReclamation: { titre: T; texte: T; image: string }[] = [
   {
     titre: { fr: 'Remplissez le formulaire', en: 'Fill in the form' },
     texte: { fr: 'Joignez vos photos : le service qualité vous répond sous 72 heures ouvrées.', en: 'Attach your photos: the quality team answers within 72 working hours.' },
-    image: '/media/pages/garanties/formulaires.webp',
+    image: 'numero-r',
+    numero: true,
   },
 ]
 

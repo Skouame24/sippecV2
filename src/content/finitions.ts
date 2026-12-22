@@ -9,9 +9,11 @@ import type { Support, Vitrine } from './peintures'
 
 /** Le hero : déposer une vidéo dans public/media/finition/hero.mp4, elle remplace l'image toute seule */
 export const HERO_FINITION = {
-  image: '/media/finition/batisseur.webp',
-  /** Le bâtisseur est à droite, le visage dans le haut de la photo */
-  cadrage: '70% 18%',
+  image: '/media/finition/batisseurs.webp',
+  /** Chantier SIPPEC de la banque d'images : le chef de chantier est à droite */
+  cadrage: '72% 50%',
+  /** Photo de chantier très détaillée : voile plus fort pour que le texte centré reste lisible */
+  voile: 0.56,
   video: '/media/finition/hero.mp4',
   titre: { fr: 'Plâtres, plaques et colles', en: 'Plasters, boards and adhesives' } as T,
   /** Accroche de la brochure finition (diapositive finition de l'accueil) */

@@ -1,54 +1,25 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
-
 /*
-  Repères du groupe : sur grand écran, l'année en très grand reste fixe à gauche et change
-  pendant que les jalons défilent à droite, sur une règle qui se remplit d'orange.
-  Chaque jalon garde son année écrite dans le texte : sans script, sur téléphone ou en mouvement
-  réduit, la frise se lit telle quelle.
+  Repères du groupe : une frise de dates, chacune avec sa photo et son jalon.
+  Sur grand écran, les dates se lisent de gauche à droite sur une même règle ;
+  sur téléphone, la frise devient verticale. Rien n'est épinglé : tout se lit en un coup d'œil.
 */
-export default function Annees({ jalons, titre, sur }: { jalons: { annee: string; texte: string }[]; titre: string; sur: string }) {
-  const [actif, setActif] = useState(0)
-  const liste = useRef<HTMLOListElement>(null)
-
-  useEffect(() => {
-    const ol = liste.current
-    if (!ol) return
-    const items = Array.from(ol.querySelectorAll('li'))
-    const io = new IntersectionObserver(
-      (entrees) => {
-        entrees.forEach((e) => {
-          if (e.isIntersecting) setActif(items.indexOf(e.target as HTMLLIElement))
-        })
-      },
-      { rootMargin: '-48% 0px -48% 0px' },
-    )
-    items.forEach((li) => io.observe(li))
-    return () => io.disconnect()
-  }, [])
-
-  const p = jalons.length > 1 ? actif / (jalons.length - 1) : 1
-
+export default function Annees({ jalons, titre, sur }: { jalons: { annee: string; texte: string; image?: string }[]; titre: string; sur: string }) {
   return (
-    <div className="annees" style={{ ['--p' as string]: p }}>
-      <div className="annees__fixe">
+    <div className="annees">
+      <header className="annees__tete">
         <p className="annees__sur">{sur}</p>
         <h2 id="titre-reperes">{titre}</h2>
-        <p className="annees__grande num" aria-hidden="true">
-          {jalons.map((j, k) => (
-            <span key={j.annee} data-actif={k === actif ? 'true' : undefined}>
-              {j.annee}
-            </span>
-          ))}
-        </p>
-        <span className="annees__regle" aria-hidden="true">
-          <span />
-        </span>
-      </div>
-      <ol ref={liste} className="annees__liste">
+      </header>
+      <ol className="annees__liste">
         {jalons.map((j, k) => (
-          <li key={j.annee} data-actif={k === actif ? 'true' : undefined}>
+          <li key={j.annee} data-revele="" style={{ ['--i' as string]: k }}>
+            {j.image && (
+              <span className="annees__photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={j.image} alt="" loading="lazy" decoding="async" />
+              </span>
+            )}
+            <span className="annees__point" aria-hidden="true" />
             <span className="annees__annee num">{j.annee}</span>
             <p>{j.texte}</p>
           </li>

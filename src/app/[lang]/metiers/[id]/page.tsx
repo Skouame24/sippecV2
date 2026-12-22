@@ -351,6 +351,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
           <HeroPeinture
             image={HERO_FINITION.image}
             cadrage={HERO_FINITION.cadrage}
+            voile={HERO_FINITION.voile}
             video={existsSync(join(process.cwd(), 'public', HERO_FINITION.video)) ? HERO_FINITION.video : undefined}
             sur={`${tr(LIBELLE.finition, lang)} · ${L.nouveau[lang]}`}
             titre={tr(HERO_FINITION.titre, lang)}

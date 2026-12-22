@@ -13,6 +13,7 @@ import { SUCCES_RECLAMATION } from '@/content/reclamation'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Formulaire from '@/components/site/Formulaire'
+import VisuelEtape from '@/components/site/VisuelEtape'
 
 const L = {
   titre: { fr: 'Garanties et réclamations', en: 'Guarantees and claims' },
@@ -177,9 +178,8 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
         <ol className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none grid gap-x-[var(--gouttiere)] gap-y-10 md:grid-cols-3">
           {etapesReclamation.map((e, i) => (
             <li key={e.image} data-revele="" style={{ ['--i' as string]: i }}>
-              <div className="relative aspect-[4/3] overflow-hidden bg-platre">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={e.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+              <div className="relative aspect-[4/3] overflow-hidden bg-voile">
+                <VisuelEtape e={e} lang={lang} />
               </div>
               <p className="mt-5 mb-0 flex items-baseline gap-4 border-t border-encre pt-4">
                 <span className="num text-[1.6rem] leading-none text-orange-fonce">{i + 1}</span>

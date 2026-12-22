@@ -207,8 +207,9 @@ export const DIAPOS: Diapo[] = [
       fr: 'Plaques Plakivoire, plâtres, colles à carreaux et crépi : préparer, poser, protéger, valoriser.',
       en: 'Plakivoire boards, plasters, tile adhesives and render: prepare, lay, protect, enhance.',
     },
-    image: '/media/finition/batisseur.webp',
-    cadrage: '50% 30%',
+    image: '/media/finition/batisseurs.webp',
+    /** Chantier SIPPEC : la maison au centre, le chef de chantier à droite, le texte sur le ciel */
+    cadrage: '72% 50%',
   },
 ]
 
@@ -391,7 +392,7 @@ export const USAGES: UsageVitrine[] = [
   { id: 'stockage', nom: { fr: 'Stockage', en: 'Storage' }, texte: { fr: 'Cuves Roto et fosses septiques en polyéthylène.', en: 'Roto tanks and septic tanks in polyethylene.' }, href: '/produits/roto-cuve', image: '/media/catalogue/section/100/roto-cuve-fond.webp', icone: 'cuve', couleur: '#1e5bb8' },
   { id: 'reseaux', nom: { fr: 'Réseaux secs', en: 'Ducting' }, texte: { fr: 'Gaines et tubes pour l’électricité et les télécoms.', en: 'Conduits and pipes for power and telecoms.' }, href: '/produits?metier=plasturgie&famille=R%C3%A9seaux%20secs', image: '/media/pages/accueil/solutions/plasturgie/telecommunication.webp', icone: 'cable', couleur: '#0a5195' },
   { id: 'peinture', nom: { fr: 'Peintures', en: 'Paints' }, texte: { fr: 'Intérieur, façade, bois et métal, plus de 1 500 teintes.', en: 'Interior, façade, wood and metal, 1,500+ shades.' }, href: '/metiers/peinture', image: '/media/intro/peinture.jpg', video: '/media/intro/peinture.mp4', icone: 'rouleau', couleur: '#f15e22' },
-  { id: 'finition', nom: { fr: 'Plâtres et colles', en: 'Plasters and adhesives' }, texte: { fr: 'Plaques Plakivoire, plâtres, colles à carreaux, crépi.', en: 'Plakivoire boards, plasters, tile adhesives, render.' }, href: '/metiers/finition', image: '/media/finition/batisseur.webp', icone: 'plaque', couleur: '#a4773c' },
+  { id: 'finition', nom: { fr: 'Plâtres et colles', en: 'Plasters and adhesives' }, texte: { fr: 'Plaques Plakivoire, plâtres, colles à carreaux, crépi.', en: 'Plakivoire boards, plasters, tile adhesives, render.' }, href: '/metiers/finition', image: '/media/scenes/enduit-platre.webp', icone: 'plaque', couleur: '#a4773c' },
 ]
 
 export type TuilePeinture = { id: string; nom: T; href: string; image: string; couleur: string }
@@ -551,14 +552,14 @@ export const MARCHES: Marche[] = [
     nom: { fr: 'Maisons et logements', en: 'Homes and housing' },
     texte: { fr: 'Peintures, plâtres, tubes de plomberie et cuves : tout pour construire et embellir une maison.', en: 'Paints, plasters, plumbing pipes and tanks: everything to build and beautify a home.' },
     href: '/solutions/interieur',
-    image: '/media/finition/batisseur.webp',
+    image: '/media/scenes/chantier-maison.webp',
   },
   {
     id: 'tertiaire',
     nom: { fr: 'Immeubles et bureaux', en: 'Buildings and offices' },
     texte: { fr: 'Cloisons Plakivoire, colles à carreaux et peintures de façade pour les grands chantiers.', en: 'Plakivoire partitions, tile adhesives and façade paints for large sites.' },
     href: '/solutions/exterieur',
-    image: '/media/finition/cloisons.webp',
+    image: '/media/scenes/placo-bureau.webp',
   },
   {
     id: 'reseaux',
