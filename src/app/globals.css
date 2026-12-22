@@ -860,7 +860,14 @@ html:has(.recherche[open]) { overflow: hidden; }
   /* Page en cours : un vrai trait (qui glisse entre les liens au changement de page) remplace le soulignement de survol */
   .v-nav .v-trait { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); pointer-events: none; }
   .v-nav > li > a[aria-current='page']::after, .v-nav > li > button[data-actif='true']::after { content: none; }
-  .v-nav > li > button[data-actif='true'] { color: var(--color-bleu-survol); }
+  /* Métiers : le nom est un lien vers la page, la flèche voisine déplie le menu */
+  .v-nav > li.v-nav-metier { display: flex; align-items: center; }
+  .v-nav > li.v-nav-metier > a { padding-right: 2px; }
+  .v-nav > li.v-nav-metier > a::after { right: 2px; }
+  .v-nav > li.v-nav-metier > .v-nav-fleche { width: 30px; padding: 0; justify-content: center; margin-left: -2px; }
+  .v-nav > li.v-nav-metier > .v-nav-fleche::after { content: none; }
+  .v-nav > li.v-nav-metier[data-ouvert='true'] > a { color: var(--color-bleu-survol); }
+  .v-nav > li.v-nav-metier[data-ouvert='true'] > a::after { transform: scaleX(1); }
   .v-nav .chev { width: 10px; height: 10px; opacity: 0.7; transition: transform var(--duree-panneau) var(--ease-rigide); }
   .v-nav button[aria-expanded='true'] .chev { transform: rotate(180deg); }
   .v-entete .outils-entete { color: var(--color-bleu); }

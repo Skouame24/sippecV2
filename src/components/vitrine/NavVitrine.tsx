@@ -32,7 +32,7 @@ type Props = {
   univers: UniversNav[]
   services: LienNav[]
   liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string }
-  textes: { groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; principale: string; servicesIntro: string; tout: string }
+  textes: { groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
   langue: { court: string; label: string }
 }
 
@@ -142,17 +142,21 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
               </Link>
             </li>
             {univers.map((u) => (
-              <li key={u.id} onMouseEnter={() => survol(u.id)}>
+              <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
+                {/* Le nom mène à la page du métier ; le survol (ou la flèche) déplie le menu */}
+                <Link href={u.href} aria-current={actif(u.href) ? 'page' : undefined}>
+                  {u.libelle}
+                  {actif(u.href) && <Trait />}
+                </Link>
                 <button
                   type="button"
+                  className="v-nav-fleche"
                   aria-expanded={ouvert === u.id}
                   aria-controls="v-menu"
-                  data-actif={actif(u.href) ? 'true' : undefined}
+                  aria-label={`${textes.sousMenu} ${u.libelle}`}
                   onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
                 >
-                  {u.libelle}
                   <Chevron className="chev" />
-                  {actif(u.href) && <Trait />}
                 </button>
               </li>
             ))}
