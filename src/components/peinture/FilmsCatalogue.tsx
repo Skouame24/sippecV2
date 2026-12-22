@@ -45,7 +45,7 @@ export default function FilmsCatalogue({
   }, [])
 
   return (
-    <section ref={ref} className="films-catalogue" aria-labelledby="titre-films" data-rail={rail} data-ton="clair" data-scene="">
+    <section ref={ref} className="films-catalogue" aria-labelledby="titre-films" data-rail={rail} data-ton="clair">
       <div className="conteneur">
         <header className="chantier__tete">
           <p className="chantier__sur" data-revele="">

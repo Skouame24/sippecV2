@@ -355,7 +355,9 @@
   html[data-scenes='on'] #contenu > [data-scene] { position: sticky; z-index: 0; }
   html[data-scenes='on'] [data-scene]::after {
     position: absolute; inset: 0; z-index: 6; content: ''; background: #fff; pointer-events: none;
-    opacity: calc(var(--sortie, 0) * 0.92);
+    /* Voile léger, et seulement en toute fin de passage (courbe cubique : 5 % à mi-chemin, 40 % au plus) :
+       les images de la section quittée ne paraissent plus délavées (relecture du 22/12/2026) */
+    opacity: calc(var(--sortie, 0) * var(--sortie, 0) * var(--sortie, 0) * 0.4);
   }
   html[data-scenes='on'] [data-scene] > .conteneur,
   html[data-scenes='on'] .hero-peinture__texte,

@@ -7,6 +7,7 @@
 import { fichesPdf } from './fiches-pdf'
 import ancienSite from './ancien-site.json'
 import { VISUELS_DRIVE } from './visuels-drive'
+import { VISUELS_FINITION } from './finitions'
 import packshotsListe from './packshots.json'
 import type { T } from '@/i18n/config'
 
@@ -702,6 +703,11 @@ const ancien = ancienSite as unknown as Ancien
 
 const PACKSHOTS = new Set<string>(packshotsListe)
 const RGB_DETOURES = new Set(['/produits/royal-glycero-brillant.webp', '/produits/royal-vinylique-mat.webp', '/produits/prince-vinylique.webp'])
+/** Produits dont le pot vient de la banque d'images SIPPEC (détouré dans public/media/peinture/pots, vignette dans media/mini) */
+const POTS_BANQUE = new Set([
+  'royal-glycero-brillant', 'champion-glycero-brillant', 'prince-glycero-brillant', 'star-vinylique-mat', 'royal-vinylique-veloute',
+  'enduit-pate-77', 'fixoprim', 'graffiato', 'vernis-pae-rouge', 'granipro', 'marmorex', 'peinture-routiere',
+])
 /** Retire les vignettes et place les packshots détourés en tête */
 const sansVignettes = (l: string[]) => {
   const u = [...new Set(l.filter((i) => !i.includes('/_thumb')))]
@@ -720,7 +726,7 @@ const MARQUES: [RegExp, string][] = [
   [/^crepi$/, 'crepi'],
   [/^marmorex$/, 'marmorex'],
   [/^granipro$/, 'granipro'],
-  [/^platre-/, 'platre-ivoire'],
+  [/^platre-d-ivoire$/, 'platre-ivoire'],
   [/^starcol$/, 'starcol'],
   [/^isocol$/, 'isocol'],
   [/^plakivoire-/, 'plakivoire'],
@@ -763,7 +769,16 @@ const tous: ProduitComplet[] = [
     logo: logoDe(n.slug),
     fiche: { octets: 0, disponible: false },
   })),
-].map((p) => ({ ...p, packshot: p.images.find((i) => PACKSHOTS.has(i) || RGB_DETOURES.has(i)) }))
+].map((p) => {
+  const ancien = p.images.find((i) => PACKSHOTS.has(i) || RGB_DETOURES.has(i))
+  // Finition : le sac ou la plaque détourés deviennent la première vue (fiche, cartes, recherche)
+  const visuel = VISUELS_FINITION[p.slug]
+  if (visuel) return { ...p, packshot: visuel, images: [visuel, ...p.images.filter((i) => i !== visuel)] }
+  if (!POTS_BANQUE.has(p.slug)) return { ...p, packshot: ancien }
+  // Pot de la banque d'images SIPPEC : il remplace l'ancien packshot, plus pâle, partout (fiche, cartes, recherche)
+  const pot = `/media/peinture/pots/${p.slug}.webp`
+  return { ...p, packshot: pot, images: [pot, ...p.images.filter((i) => i !== ancien)] }
+})
 
 /* Rangement : par métier, puis famille par famille. Les produits repris de l'ancien site rejoignent leur famille
    au lieu de s'ajouter en fin de liste ; à l'intérieur d'une famille, l'ordre de saisie est gardé. */

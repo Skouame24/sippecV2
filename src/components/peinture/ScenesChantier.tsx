@@ -12,7 +12,7 @@ export default function ScenesChantier({ univers, lang, rail }: { univers: Unive
   const g = SCENES[univers]
   const id = `titre-chantier-${univers}`
   return (
-    <section className="chantier" aria-labelledby={id} data-rail={rail} data-ton="clair" data-scene="" data-u={univers}>
+    <section className="chantier" aria-labelledby={id} data-rail={rail} data-ton="clair" data-u={univers}>
       <div className="conteneur">
         <header className="chantier__tete">
           <p className="chantier__sur" data-revele="">

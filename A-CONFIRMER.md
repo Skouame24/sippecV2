@@ -205,12 +205,19 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
     - **les pots Granipro, Marmorex, Prince Glycéro Brillant et Peinture routière** (détourés, `public/media/peinture/pots/`). Granipro et Marmorex entrent dans la vitrine « Façade et déco », Prince Glycéro dans « Laques glycéro » ;
     - **9 scènes de chantier** recadrées (`public/media/{finition,peinture,tubes}/scenes/`). Elles remplacent les petites photos de l'ancien site dans les guides « Quel ouvrage », « Quel support » et « Quel réseau », et dans les rayons de l'accueil ;
     - **le placo en cuisine** pour la bande catalogue Finition.
-  - **À vérifier** : l'emballage des rendus IA diffère parfois des pots du Drive. Par exemple, le Royal velouté apparaît orange « 25 kg » dans le visuel, mais bleu foncé « Peinture veloutée » dans la fiche, et l'emballage des glycéros n'est pas le même non plus. Les pots du Drive sont gardés là où ils existent. Il faut dire à SIPPEC quel emballage est l'actuel.
+  - **22/12/2026 : les pots et sacs de la banque remplacent les anciens visuels, plus pâles**, partout (vitrines, fiches produit, cartes, recherche) :
+    - pots Peinture : Royal, Champion et Prince Glycéro Brillant, Star Vinylique Mat, Royal Vinylique Velouté (orange, 25 kg), Enduit pâte P77, Fixoprim, Graffiato, et le flacon Vernis PAE rouge ;
+    - sacs Finition : Plâtre d'Ivoire et Plâtre Force (planches « PLATRE SIMAC »), Starcol, Isocol et Champion Colle (détourés de la scène des trois colles), et la mascotte Crépi, qui devient le visuel du Crépi ;
+    - les sacs et plaques Finition sont désormais la première vue de leur fiche produit.
+  - **À vérifier** :
+    - l'emballage des rendus IA doit être l'emballage actuel. Le Royal velouté était bleu foncé « Peinture veloutée » sur l'ancien visuel. La mascotte Crépi remplace la photo du sac kraft, qui était floue : SIPPEC accepte-t-il la mascotte comme visuel produit ?
+    - le flacon Vernis PAE rouge porte « Vernis à base de résines et d'huiles de bois », alors que la fiche du site dit « résines nitrocellulosiques ». Lequel est juste ?
+    - le sac Champion Colle montre « Rendement 25 kg = 5 m² » et le sac Starcol « C1 blanc » : ces mentions ne sont pas reprises dans les textes tant qu'elles ne sont pas confirmées.
+    - la fiche Plâtre Force n'a plus de logo : il affichait celui de Plâtre d'Ivoire. Un logo Force est à fournir.
   - Les visuels doivent être validés par SIPPEC pour un usage sur le site, comme tout visuel généré par IA.
   - **Non intégrés** :
     - les infographies ISO 9001 / **ISO 14001** / **ISO 45001** (voir plus bas) ;
-    - la mascotte Crépi en pleine page. Elle n'apparaît que dans la photo « Crépissage » de l'accueil ;
-    - le flacon « Vernis prêt à l'emploi rouge », car le produit exact n'est pas identifié (Vernis PAE rouge ?).
+    - (la mascotte Crépi et le flacon Vernis PAE rouge sont intégrés depuis le 22/12/2026, voir plus haut.)
 - **7 films « catalogue plasturgie »** (kakemonos 2160 × 3840) : réduits en 720 × 1280 (environ 4 Mo chacun, `public/media/tubes/kakemono/`). Ils s'affichent sur les fiches PVC-U Assainissement, PVC-U Évacuation, PEHD, PVC-U Pression, Forage, Roto Cuve et Roto FS, dans la section « Le produit en une minute ». Rien ne se télécharge avant le clic.
   - **Écarts avec les fiches techniques** :
     - le film **PVC-U Pression** annonce « PN 6 à PN 16 », alors que la fiche donne les colonnes jusqu'à **PN 25** ;
@@ -223,10 +230,18 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
     - des distinctions : « Prix ivoirien de la Qualité » 2020, 2021, 2022 et 2023, « 1er Prix d'excellence » 2023, et « Tube PVC SIPPEC, élu Produit de l'année 2021-2022 » ;
     - des références clients : SODECI, ONAD, BNETD, OHEA…
     - Une fois confirmés, ces éléments (certificats PDF, intitulés et années) iront sur Le groupe et Documents, et le film pourra être publié.
-- **Galeries « Sur le chantier » (pages Peintures, Plâtres et colles, Tubes et cuves)** et vues supplémentaires des fiches produit : 25 scènes tirées des visuels transmis (`public/media/scenes/`). Ce sont des **images générées par IA**, à valider par SIPPEC avant la mise en ligne. Les points à vérifier :
+- **Galeries « Sur le chantier » (pages Peintures, Plâtres et colles, Tubes et cuves)** et vues supplémentaires des fiches produit : 31 scènes tirées des visuels transmis (`public/media/scenes/`). Ce sont des **images générées par IA**, à valider par SIPPEC avant la mise en ligne. Les points à vérifier :
   - les sacs, seaux et plaques qu'on y voit doivent correspondre aux emballages actuels (couleurs des plaques : ivoire Standard, vert Hydro, rose Anti-feu) ;
   - les légendes ne décrivent que ce que montre l'image, sans chiffre ajouté ;
   - le nuancier montré dans une scène annonce « + de 1 500 teintes » : ce chiffre vient de la brochure, il faut le confirmer avant de le reprendre dans un texte.
   - **Plasturgie** : une seule scène, le forage qui jaillit, est cadrée de trois façons. Aucune image ne montre la pose d'un réseau, d'eau potable ou d'évacuation. Pour enrichir la galerie Tubes, il faudrait des photos de chantiers réels : tranchée, regard, raccordement, château d'eau.
-  - Écartées : une scène « village » où le tube montré est bleu (donc pas du PEHD, qui est noir), une scène de façade en chantier où aucun tube n'apparaît, et deux scènes de façades peintes sans produit identifiable.
+  - Ajoutées le 22/12/2026, avec un produit choisi d'après la scène, **à confirmer** :
+    - façade rose texturée au rouleau → Graffiato ;
+    - façade grise, dernière couche → Champion Vinylique Extérieur ;
+    - maison neuve sur échafaudages → Fixoprim et Champion Vinylique Extérieur ;
+    - ouvrier en jaune qui enduit un mur intérieur → Plâtre d'Ivoire (ce pourrait aussi être l'enduit P77) ;
+    - mascotte Crépi devant un mur crépi → Crépi ;
+    - équipe SIPPEC sur une maison neuve → lien « Demander un devis », sans produit.
+  - Toutes les scènes de la banque sont maintenant utilisées. Les seules images non publiées sont les infographies ISO.
+  - Les galeries ne sont plus figées ni voilées de blanc au défilement : le voile entre sections passe de 92 % à 40 % au plus, et seulement en toute fin de passage.
 - **Affiches des films** : refaites sur l'image où le titre et la phrase d'accroche sont complets (les premières montraient le titre en train de s'écrire).
