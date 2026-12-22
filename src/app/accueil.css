@@ -295,6 +295,7 @@
   .v-flottant-menu .ic.wa { background: #25d366; }
   .v-flottant-menu .ic.ciel { background: #008cc8; }
   .v-flottant-menu .ic.orange { background: #f15e22; }
+  .v-flottant-menu .ic.qualite { background: var(--color-encre); }
   .v-flottant-menu .bientot { cursor: default !important; }
   .v-flottant-menu .bientot .ic { filter: saturate(0.7); }
   @media (hover: hover) {

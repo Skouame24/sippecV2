@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 import { chemin, type Locale } from '@/i18n/config'
 import { contact } from '@/content/entreprise'
 import { whatsapp } from '@/content/site'
-import { ouvrirAssistant } from '@/components/site/Assistant'
+import { ouvrirAssistant, ouvrirReclamation } from '@/components/site/Assistant'
 
 /*
   Bouton rond de discussion, en bas à droite de toutes les pages.
-  Un clic déroule les façons de joindre SIPPEC : l'assistant (chatbot), WhatsApp,
-  le téléphone du service commercial et la demande de devis.
+  Un clic déroule les façons de joindre SIPPEC : l'assistant (chatbot), la réclamation guidée,
+  WhatsApp, le téléphone du service commercial et la demande de devis.
   Une bulle d'accueil s'affiche une fois par visite.
 */
 
@@ -25,6 +25,8 @@ const T = {
     sous: 'Choisissez comment nous joindre.',
     assistant: 'Assistant SIPPEC',
     assistantTexte: 'Réponse immédiate sur les produits et les fiches',
+    reclamation: 'Faire une réclamation',
+    reclamationTexte: 'Un problème produit : réponse sous 72 h ouvrées',
     wa: 'WhatsApp',
     waTexte: 'Écrire au service commercial',
     waBientot: 'bientôt',
@@ -42,6 +44,8 @@ const T = {
     sous: 'Choose how to reach us.',
     assistant: 'SIPPEC assistant',
     assistantTexte: 'Instant answers on products and data sheets',
+    reclamation: 'Make a claim',
+    reclamationTexte: 'A product problem: answer within 72 working hours',
     wa: 'WhatsApp',
     waTexte: 'Message our sales team',
     waBientot: 'soon',
@@ -171,7 +175,7 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
       <div ref={panneau} id="v-flottant-menu" className="v-flottant-menu" hidden={!ouvert}>
         <p className="titre">{t.titre}</p>
         <ul>
-          <li style={{ ['--i' as string]: 3 }}>
+          <li style={{ ['--i' as string]: 4 }}>
             <button
               type="button"
               onClick={() => {
@@ -187,6 +191,25 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
                 <svg viewBox="0 0 24 24" className="size-6">
                   <path d="M12 3.5 13.7 8l4.8.3-3.7 3 1.2 4.7L12 13.4 8 16l1.2-4.7-3.7-3 4.8-.3Z" fill="currentColor" />
                   <path d="M18.5 15.5 19.3 17.6l2.2.4-1.7 1.4.5 2.1-1.8-1.1-1.8 1.1.5-2.1-1.7-1.4 2.2-.4Z" fill="currentColor" opacity=".6" />
+                </svg>
+              </span>
+            </button>
+          </li>
+          <li style={{ ['--i' as string]: 3 }}>
+            <button
+              type="button"
+              onClick={() => {
+                setOuvert(false)
+                ouvrirReclamation()
+              }}
+            >
+              <span className="etiquette">
+                <b>{t.reclamation}</b>
+                <small>{t.reclamationTexte}</small>
+              </span>
+              <span className="ic qualite" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="size-[22px]">
+                  <path d="M12 3.5 19.5 6v5.6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6Z M12 8v4.6 M12 15.6v.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" />
                 </svg>
               </span>
             </button>
