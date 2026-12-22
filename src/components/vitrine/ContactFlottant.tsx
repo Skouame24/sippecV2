@@ -152,7 +152,7 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
   const actif = ouvert || assistant
 
   return (
-    <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-ouvert={ouvert}>
+    <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-ouvert={ouvert} style={{ viewTransitionName: 'contact-flottant' }}>
       {bulle && !actif && (
         <div className="v-flottant-bulle" role="status">
           <button type="button" className="texte" onClick={() => (oublierBulle(), setOuvert(true))}>

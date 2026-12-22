@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     ])
   },
   experimental: {
+    // Changements de page en fondu (composant ViewTransition de React)
+    viewTransition: true,
     serverActions: {
       // Devis : jusqu'à 3 pièces jointes de 4 Mo
       bodySizeLimit: '13mb',

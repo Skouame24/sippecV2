@@ -41,6 +41,11 @@ const INFOS = {
   en: { appeler: 'Sales team' },
 }
 
+/** Trait orange sous le lien de la page en cours : nommé, il glisse d'un lien à l'autre quand on change de page */
+function Trait() {
+  return <span className="v-trait" aria-hidden="true" style={{ viewTransitionName: 'nav-trait' }} />
+}
+
 export default function NavVitrine({ lang, univers, services, liens, textes, langue }: Props) {
   const info = INFOS[lang]
   const [ouvert, setOuvert] = useState<string | null>(null)
@@ -116,6 +121,8 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
     <header
       ref={entete}
       className="v-entete"
+      // Nommé pour les changements de page : l'en-tête reste immobile pendant le fondu
+      style={{ viewTransitionName: 'entete' }}
       data-cache={cache && !ouvert && !tiroir ? '1' : '0'}
       data-ombre={ombre || ouvert || tiroir ? '1' : '0'}
       onMouseLeave={() => survol(null)}
@@ -131,6 +138,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
             <li onMouseEnter={() => survol(null)}>
               <Link href={liens.accueil} aria-current={pathname === liens.accueil ? 'page' : undefined}>
                 {textes.accueilNav}
+                {pathname === liens.accueil && <Trait />}
               </Link>
             </li>
             {univers.map((u) => (
@@ -139,16 +147,19 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
                   type="button"
                   aria-expanded={ouvert === u.id}
                   aria-controls="v-menu"
+                  data-actif={actif(u.href) ? 'true' : undefined}
                   onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
                 >
                   {u.libelle}
                   <Chevron className="chev" />
+                  {actif(u.href) && <Trait />}
                 </button>
               </li>
             ))}
             <li onMouseEnter={() => survol(null)}>
               <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
                 {textes.groupe}
+                {actif(liens.groupe) && <Trait />}
               </Link>
             </li>
             <li onMouseEnter={() => survol('services')}>
@@ -160,6 +171,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
             <li onMouseEnter={() => survol(null)}>
               <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
                 {textes.contact}
+                {actif(liens.contact) && <Trait />}
               </Link>
             </li>
           </ul>

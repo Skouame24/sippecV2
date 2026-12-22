@@ -10,6 +10,8 @@ import { textesFormulaire, optionsPays } from '@/lib/textes-formulaires'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
+import FormulaireContact from './FormulaireContact'
+import { Suspense } from 'react'
 
 const L = {
   titre: { fr: 'Parlons de votre chantier.', en: 'Let’s talk about your project.' },
@@ -135,12 +137,10 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>)
   return { title: L.fil[lang], description: L.intro[lang] }
 }
 
-export default async function PageContact({ params, searchParams }: PageProps<'/[lang]/contact'>) {
+export default async function PageContact({ params }: PageProps<'/[lang]/contact'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const d = await getDictionary(lang)
-  const q = await searchParams
-  const service = typeof q.service === 'string' ? q.service : undefined
   const lienService = (s: string) => `${chemin(lang, '/contact')}?service=${s}#formulaire`
   const reclamer = chemin(lang, '/garanties#reclamation')
 
@@ -394,7 +394,10 @@ export default async function PageContact({ params, searchParams }: PageProps<'/
             </p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6 max-lg:mt-12">
-            <Formulaire action={envoyerContact} lang={lang} champs={champs(lang, service)} textes={textesFormulaire(lang, { succesTexte: L.succes[lang] })} />
+            {/* Service présélectionné lu dans le navigateur (?service=…) : la page reste pré-générée */}
+            <Suspense fallback={<Formulaire action={envoyerContact} lang={lang} champs={champs(lang)} textes={textesFormulaire(lang, { succesTexte: L.succes[lang] })} />}>
+              <FormulaireContact action={envoyerContact} lang={lang} champs={champs(lang)} textes={textesFormulaire(lang, { succesTexte: L.succes[lang] })} />
+            </Suspense>
           </div>
         </div>
       </Section>

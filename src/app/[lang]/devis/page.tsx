@@ -8,6 +8,8 @@ import { contact, indicatifsExport, paysExport } from '@/content/entreprise'
 import { COTES } from '@/content/cotes'
 import Fil from '@/components/site/Fil'
 import FormulaireDevis, { type Rendement } from './FormulaireDevis'
+import DevisPrerempli, { type FicheDevis } from './DevisPrerempli'
+import { Suspense } from 'react'
 
 const L = {
   titre: { fr: 'Demander un devis', en: 'Request a quote' },
@@ -46,20 +48,21 @@ function rendementDe(slug: string, nom: string): Rendement | undefined {
   return { nom, min: n(r[1]), max: n(r[2]), unite: r[3] as 'kg' | 'L' }
 }
 
-export default async function Devis({ params, searchParams }: PageProps<'/[lang]/devis'>) {
+export default async function Devis({ params }: PageProps<'/[lang]/devis'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const d = await getDictionary(lang)
-  const sp = await searchParams
-  const un = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? ''
-
-  // Pré-remplissage depuis une fiche produit, le configurateur de tubes ou une page métier
-  const p = produits.find((x) => x.slug === un(sp.produit))
-  const u = univers.find((x) => x.id === un(sp.metier))
-  const detail = un(sp.detail).slice(0, 80)
-  const nomProduit = p ? localiser(p, lang).nom : ''
-  const prerempli = p ? [nomProduit, detail].filter(Boolean).join(', ') : u ? tr(u.nom, lang) : ''
-  const rendement = p ? rendementDe(p.slug, nomProduit) : undefined
+  // Pré-remplissage depuis une fiche produit, le configurateur de tubes ou une page métier :
+  // l'adresse est lue dans le navigateur (DevisPrerempli), la page reste pré-générée
+  const fiches: Record<string, FicheDevis> = Object.fromEntries(
+    produits.map((x) => {
+      const nom = localiser(x, lang).nom
+      const rendement = rendementDe(x.slug, nom)
+      return [x.slug, { nom, plasturgie: x.univers === 'plasturgie', ...(rendement ? { rendement } : {}) }]
+    }),
+  )
+  const metiers = Object.fromEntries(univers.map((x) => [x.id, { nom: tr(x.nom, lang), plasturgie: x.id === 'plasturgie' }]))
+  const pays = paysExport.map((x) => ({ nom: tr(x, lang), indicatif: indicatifsExport[x.fr] }))
 
   return (
     <section className="conteneur pt-7 lg:pt-9 pb-[clamp(72px,9vw,140px)]">
@@ -101,14 +104,9 @@ export default async function Devis({ params, searchParams }: PageProps<'/[lang]
           </dl>
         </div>
         <div className="lg:col-span-7 lg:col-start-6 max-lg:mt-14">
-          <FormulaireDevis
-            lang={lang}
-            produits={prerempli}
-            destinationInitiale={un(sp.destination) === 'export' ? 'export' : 'local'}
-            pays={paysExport.map((x) => ({ nom: tr(x, lang), indicatif: indicatifsExport[x.fr] }))}
-            rendement={rendement}
-            surfaceUtile={p ? p.univers !== 'plasturgie' : u ? u.id !== 'plasturgie' : true}
-          />
+          <Suspense fallback={<FormulaireDevis lang={lang} produits="" destinationInitiale="local" pays={pays} />}>
+            <DevisPrerempli lang={lang} pays={pays} fiches={fiches} metiers={metiers} />
+          </Suspense>
         </div>
       </div>
     </section>

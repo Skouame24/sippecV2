@@ -857,6 +857,10 @@ html:has(.recherche[open]) { overflow: hidden; }
   .v-nav > li > a::after, .v-nav > li > button::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); transform: scaleX(0); transition: transform 450ms var(--ease-rigide); }
   .v-nav > li > a:hover, .v-nav > li > button:hover, .v-nav > li > button[aria-expanded='true'], .v-nav > li > a[aria-current='page'] { color: var(--color-bleu-survol); }
   .v-nav > li > a:hover::after, .v-nav > li > button:hover::after, .v-nav > li > button[aria-expanded='true']::after, .v-nav > li > a[aria-current='page']::after { transform: scaleX(1); }
+  /* Page en cours : un vrai trait (qui glisse entre les liens au changement de page) remplace le soulignement de survol */
+  .v-nav .v-trait { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); pointer-events: none; }
+  .v-nav > li > a[aria-current='page']::after, .v-nav > li > button[data-actif='true']::after { content: none; }
+  .v-nav > li > button[data-actif='true'] { color: var(--color-bleu-survol); }
   .v-nav .chev { width: 10px; height: 10px; opacity: 0.7; transition: transform var(--duree-panneau) var(--ease-rigide); }
   .v-nav button[aria-expanded='true'] .chev { transform: rotate(180deg); }
   .v-entete .outils-entete { color: var(--color-bleu); }
@@ -1045,4 +1049,25 @@ html:has(.recherche[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ══ Changements de page (View Transitions, 22/12/2026) ══
+   Toute la page fond : l'ancienne s'efface vite, la nouvelle arrive en montant de 12 px.
+   L'en-tête et le bouton de contact ne bougent pas ; le trait du menu glisse vers le nouveau lien. */
+.vt-repere { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+::view-transition-group(.repere) { animation: none; }
+::view-transition-old(.repere), ::view-transition-new(.repere) { animation: none; opacity: 0; }
+::view-transition-old(root) { animation: 180ms ease-out both page-sortie; }
+::view-transition-new(root) { animation: 520ms var(--ease-rigide) 80ms both page-entree; }
+@keyframes page-sortie { to { opacity: 0; } }
+@keyframes page-entree { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-group(entete) { animation: none; z-index: 100; }
+::view-transition-old(entete) { display: none; }
+::view-transition-new(entete) { animation: none; }
+::view-transition-group(nav-trait) { z-index: 101; animation-duration: 460ms; animation-timing-function: var(--ease-rigide); }
+::view-transition-group(contact-flottant) { animation: none; z-index: 100; }
+::view-transition-old(contact-flottant) { display: none; }
+::view-transition-new(contact-flottant) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

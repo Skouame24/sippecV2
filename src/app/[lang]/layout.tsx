@@ -8,6 +8,7 @@ import SiteHeader from '@/components/site/SiteHeader'
 import SiteFooter from '@/components/site/SiteFooter'
 import DefilementDoux from '@/components/site/DefilementDoux'
 import AncreInitiale from '@/components/site/AncreInitiale'
+import TransitionPage from '@/components/site/TransitionPage'
 import Assistant from '@/components/site/Assistant'
 import ContactFlottant from '@/components/vitrine/ContactFlottant'
 
@@ -96,6 +97,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <main id="contenu" className="flex-1">
           {children}
         </main>
+        <TransitionPage />
         <SiteFooter lang={lang} d={d} />
         <Assistant lang={lang} />
         <ContactFlottant lang={lang} />
