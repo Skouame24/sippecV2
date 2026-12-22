@@ -245,3 +245,10 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
   - Toutes les scènes de la banque sont maintenant utilisées. Les seules images non publiées sont les infographies ISO.
   - Les galeries ne sont plus figées ni voilées de blanc au défilement : le voile entre sections passe de 92 % à 40 % au plus, et seulement en toute fin de passage.
 - **Affiches des films** : refaites sur l'image où le titre et la phrase d'accroche sont complets (les premières montraient le titre en train de s'écrire).
+
+## Réclamation guidée dans l'assistant et formulaire sur la page Contact (22/12/2026)
+- L'assistant propose « Faire une réclamation guidée » : il pose les questions une à une (produit, motif, description, numéro de lot BN, lieu et date d'achat, nom, téléphone, e-mail, pays, photos), montre un récapitulatif, puis enregistre la réclamation et donne le numéro R-… (réponse sous 72 heures ouvrées). Ce parcours marche sans clé Anthropic. Le bouton est aussi proposé quand un message décrit un défaut (« seau abîmé », « peinture qui cloque »…).
+- Le registre note la provenance dans le champ « Canal » (« Assistant du site » ou « Formulaire »). À valider : le service qualité veut-il un autre libellé ou un tri par canal dans l'Espace SIPPEC ?
+- Les coordonnées saisies dans l'assistant ne restent pas dans le navigateur après l'envoi : seul le numéro R-… reste affiché.
+- Le formulaire de réclamation est maintenant aussi sur la page Contact (#reclamation), en plus de la page Garanties.
+- Reste à brancher : l'envoi de l'e-mail au service qualité et l'accusé de réception au client (comme pour les autres formulaires).

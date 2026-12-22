@@ -44,6 +44,8 @@ type Props = {
   champs: Champ[]
   textes: { envoyer: string; envoi: string; consentement: string; succesTitre: string; succesTexte: string; reference: string; facultatif: string; autre: string }
   caches?: Record<string, string>
+  /** Préfixe des identifiants de champs, quand deux formulaires partagent une page */
+  prefixe?: string
 }
 
 const initial: EtatFormulaire = { ok: false, erreurs: {} }
@@ -77,7 +79,7 @@ function Aide({ id, erreur, children }: { id: string; erreur?: boolean; children
 }
 
 /** Formulaire générique (contact, Académie, carrières, réclamations) : champs larges, aide sous le champ, erreurs qui disent quoi corriger. */
-export default function Formulaire({ action, lang, champs, textes, caches = {} }: Props) {
+export default function Formulaire({ action, lang, champs, textes, caches = {}, prefixe = 'f' }: Props) {
   const [etat, envoyer, enCours] = useActionState(action, initial)
   const [cle, setCle] = useState(0)
   const [ignoree, setIgnoree] = useState<string | undefined>()
@@ -157,7 +159,7 @@ export default function Formulaire({ action, lang, champs, textes, caches = {} }
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       {champs.map((c) => {
-        const id = `f-${c.nom}`
+        const id = `${prefixe}-${c.nom}`
         const err = c.nom in locales ? locales[c.nom] || undefined : e[c.nom]
         const decrit = [c.aide && `${id}-aide`, err && `${id}-err`].filter(Boolean).join(' ') || undefined
         const etiquette = (
@@ -246,12 +248,12 @@ export default function Formulaire({ action, lang, champs, textes, caches = {} }
             name="consentement"
             className="mt-0.5 size-5 shrink-0 accent-encre"
             aria-invalid={!!e.consentement}
-            aria-describedby={e.consentement ? 'f-consentement-err' : undefined}
+            aria-describedby={e.consentement ? `${prefixe}-consentement-err` : undefined}
           />
           <span>{textes.consentement}</span>
         </label>
         {e.consentement && (
-          <Aide id="f-consentement-err" erreur>
+          <Aide id={`${prefixe}-consentement-err`} erreur>
             {e.consentement}
           </Aide>
         )}

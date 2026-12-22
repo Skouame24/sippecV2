@@ -153,7 +153,7 @@ const TEXTES = {
     devis: `Pour un devis, décrivez votre besoin et joignez vos plans ou métrés ici : [Demander un devis](/fr/devis). Réponse sous 24 heures, par le service local ou le service export selon votre pays.`,
     contact: `SIPPEC, ${contact.adresse.join(', ')}. Standard ${contact.standard}, service commercial ${commercial}, e-mail ${contact.email}. Tous les services : [Contacts](/fr/contact).`,
     export: `SIPPEC livre aussi ${paysExport.map((p) => p.fr).join(', ')}. Le service export vous répond : [Service commercial et export](/fr/contact#export), ou faites directement une [demande de devis](/fr/devis).`,
-    reclamation: `Gardez un échantillon du produit, relevez son numéro de lot (BN) et remplissez le formulaire de réclamation avec vos photos : [Garanties et réclamations](/fr/garanties#reclamation). Le service qualité répond sous 72 heures ouvrées.`,
+    reclamation: `Je peux prendre votre réclamation ici, question par question : touchez « Faire une réclamation guidée » juste en dessous. Gardez le produit, relevez son numéro de lot (BN) et préparez quelques photos. Vous recevez un numéro R-… et le service qualité répond sous 72 heures ouvrées. Le formulaire est aussi sur la page [Contact](/fr/contact#reclamation).`,
     emploi: `Les offres en cours et la candidature spontanée sont sur la page [Carrières](/fr/carrieres).`,
     academie: `La SIPPEC Académie forme gratuitement peintres et plombiers, en Côte d’Ivoire et au Burkina Faso : [SIPPEC Académie](/fr/academie).`,
     fiches: `Les fiches techniques disponibles se téléchargent en PDF, sans inscription ; les certificats s’obtiennent sur demande : [Fiches et certificats](/fr/documents).`,
@@ -169,7 +169,7 @@ const TEXTES = {
     devis: `For a quote, describe your need and attach your plans or quantities here: [Request a quote](/en/devis). Answer within 24 hours, from the local or export team depending on your country.`,
     contact: `SIPPEC, ${contact.adresse.join(', ')}. Switchboard ${contact.standard}, sales ${commercial}, e-mail ${contact.email}. All departments: [Contacts](/en/contact).`,
     export: `SIPPEC also delivers to ${paysExport.map((p) => p.en).join(', ')}. The export team will answer: [Sales and export](/en/contact#export), or send a [quote request](/en/devis).`,
-    reclamation: `Keep a sample of the product, note its batch number (BN) and fill in the claim form with your photos: [Guarantees and claims](/en/garanties#reclamation). The quality team answers within 72 working hours.`,
+    reclamation: `I can take your claim here, one question at a time: tap “Make a guided claim” just below. Keep the product, note its batch number (BN) and get a few photos ready. You receive an R-… number and the quality team answers within 72 working hours. The form is also on the [Contact](/en/contact#reclamation) page.`,
     emploi: `Current openings and unsolicited applications are on the [Careers](/en/carrieres) page.`,
     academie: `The SIPPEC Academy trains painters and plumbers for free, in Côte d’Ivoire and Burkina Faso: [SIPPEC Academy](/en/academie).`,
     fiches: `Available data sheets download as PDFs, no sign-up; certificates are sent on request: [Data sheets and certificates](/en/documents).`,
@@ -184,7 +184,7 @@ const TEXTES = {
 
 const INTENTIONS: [keyof (typeof TEXTES)['fr'], RegExp][] = [
   ['prix', /\b(prix|tarif|tarifs|cout|couts|coute|combien coute|cher|remise|promo|price|prices|cost|costs|how much|cheap|discount|fcfa|cfa)\b/],
-  ['reclamation', /\b(reclamation|reclamer|plainte|defaut|defectueux|probleme|garantie|claim|complaint|defect|faulty|warranty)\b/],
+  ['reclamation', /\b(reclamation|reclamer|plainte|defaut|defectueux|defectueuse|probleme|garantie|abime|abimee|abimes|casse|cassee|fissure|fissures|fuite|fuit|cloque|cloques|ecaille|decolle|rembourser|remboursement|claim|complaint|defect|faulty|warranty|damaged|broken|leak|leaking|cracked|refund)\b/],
   ['emploi', /\b(emploi|recrutement|recrute|stage|stagiaire|carriere|candidature|cv|job|jobs|career|careers|hiring|internship)\b/],
   ['academie', /\b(academie|formation|former|apprendre|academy|training)\b/],
   ['export', /\b(export|exportez|burkina|mali|benin|niger|togo|guinee|congo|rdc|ouagadougou|bamako|lome|niamey|cotonou|kinshasa|brazzaville|bissau)\b/],

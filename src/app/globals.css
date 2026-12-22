@@ -447,6 +447,16 @@
   .assistant-question { justify-self: end; max-width: 85%; margin: 0; padding: 0.7rem 0.95rem; border-radius: 18px 18px 6px 18px; background: var(--color-bleu); color: #fff; font-size: 0.9375rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
   .assistant-suggestion { width: 100%; text-align: left; padding: 0.7rem 0.95rem; border-radius: 14px; font-size: 0.9375rem; line-height: 1.35; color: var(--color-encre); box-shadow: inset 0 0 0 1px var(--trait-a); transition: background-color var(--duree-geste) var(--ease-rigide), box-shadow var(--duree-geste) var(--ease-rigide); }
   @media (hover: hover) and (pointer: fine) { .assistant-suggestion:hover { background: var(--color-ciel); box-shadow: inset 0 0 0 1px var(--color-bleu-eau); } }
+  /* Réclamation guidée : l'entrée mise en avant, les choix en pastilles, l'abandon en lien discret */
+  .assistant-suggestion--reclamation { font-weight: 500; color: var(--color-orange-fonce); box-shadow: inset 0 0 0 1px currentColor; }
+  .assistant-choix { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.9rem; line-height: 1.25; color: var(--color-encre); background: var(--color-blanc); box-shadow: inset 0 0 0 1px var(--trait-a); text-align: left; transition: background-color var(--duree-geste) var(--ease-rigide), box-shadow var(--duree-geste) var(--ease-rigide); }
+  .assistant-choix--plein { background: var(--color-bleu); color: #fff; box-shadow: none; font-weight: 500; }
+  .assistant-choix:disabled { opacity: 0.5; cursor: default; }
+  @media (hover: hover) and (pointer: fine) {
+    .assistant-choix:not(.assistant-choix--plein):not(:disabled):hover { background: var(--color-ciel); box-shadow: inset 0 0 0 1px var(--color-bleu-eau); }
+    .assistant-choix--plein:not(:disabled):hover { background: var(--color-bleu-eau); }
+  }
+  .assistant-annuler { min-height: 44px; padding: 0 0.25rem; font-size: 0.85rem; color: var(--color-anthracite); text-decoration: underline; text-underline-offset: 3px; }
   .assistant-envoi { display: grid; place-items: center; flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--color-bleu); color: #fff; transition: opacity var(--duree-geste) var(--ease-rigide); }
   .assistant-envoi:disabled { opacity: 0.3; cursor: default; }
   .assistant-points { display: inline-flex; gap: 0.3rem; padding: 0.35rem 0.1rem; }

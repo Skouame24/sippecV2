@@ -5,7 +5,10 @@ import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { servicesContact, etapesReclamation } from '@/content/site'
 import { contact, paysExport, chiffres, milliers } from '@/content/entreprise'
-import { envoyerContact } from '../formulaires'
+import { envoyerContact, envoyerReclamation } from '../formulaires'
+import { champsReclamation } from '@/lib/reclamation'
+import { SUCCES_RECLAMATION } from '@/content/reclamation'
+import BoutonReclamation from '@/components/site/BoutonReclamation'
 import { textesFormulaire, optionsPays } from '@/lib/textes-formulaires'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
@@ -51,6 +54,17 @@ const L = {
     en: 'Every claim gets an R-… number and goes straight to the quality team, who answer within 72 working hours. Keep the product and your proof of purchase.',
   },
   reclamationBouton: { fr: 'Faire une réclamation', en: 'Make a claim' },
+  reclamationAssistant: { fr: 'Me faire guider par l’assistant', en: 'Let the assistant guide me' },
+  reclamationAssistantTexte: {
+    fr: 'L’assistant pose les questions une à une, vous aide à trouver le numéro de lot et vous donne le numéro R-… à la fin.',
+    en: 'The assistant asks the questions one at a time, helps you find the batch number and gives you the R-… number at the end.',
+  },
+  reclamationFormulaire: { fr: 'Remplir le formulaire', en: 'Fill in the form' },
+  reclamationFormulaireTitre: { fr: 'Le formulaire de réclamation', en: 'The claim form' },
+  reclamationFormulaireTexte: {
+    fr: 'Les champs marqués sont obligatoires. Sans numéro de lot, indiquez où et quand vous avez acheté le produit.',
+    en: 'Marked fields are required. Without a batch number, say where and when you bought the product.',
+  },
   reclamationGaranties: { fr: 'Nos garanties', en: 'Our guarantees' },
   etape: { fr: 'Étape', en: 'Step' },
   urgence: { fr: 'Un problème sur un chantier en cours ?', en: 'A problem on a live site?' },
@@ -142,7 +156,7 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
   if (!hasLocale(lang)) notFound()
   const d = await getDictionary(lang)
   const lienService = (s: string) => `${chemin(lang, '/contact')}?service=${s}#formulaire`
-  const reclamer = chemin(lang, '/garanties#reclamation')
+  const reclamer = '#formulaire-reclamation'
 
   /* Les trois portes : chaque demande a son délai et son numéro de suivi */
   const portes = [
@@ -203,7 +217,7 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
       {/* ── Réclamation : la porte que la direction veut voir en premier ───────── */}
       <section id="reclamation" aria-labelledby="reclamation-titre" className="reclamation-contact scroll-mt-24" data-rail={L.railReclamation[lang]} data-ton="clair">
         <div className="conteneur grille items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-28" data-revele="">
+          <div className="lg:col-span-5 lg:row-span-2 lg:sticky lg:top-28" data-revele="">
             <p className="sur-page">{L.reclamationSur[lang]}</p>
             <h2 id="reclamation-titre" className="t-section m-0 text-[clamp(2.2rem,4vw,3.8rem)] max-w-[14ch]">
               {L.reclamationTitre[lang]}
@@ -213,13 +227,15 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
             </p>
             <p className="m-0 mt-4 second max-w-[44ch]">{L.reclamationTexte[lang]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={reclamer} className="btn btn-orange">
-                {L.reclamationBouton[lang]}
-              </Link>
-              <Link href={chemin(lang, '/garanties')} className="btn btn-trait">
-                {L.reclamationGaranties[lang]}
-              </Link>
+              <BoutonReclamation>{L.reclamationAssistant[lang]}</BoutonReclamation>
+              <a href={reclamer} className="btn btn-trait">
+                {L.reclamationFormulaire[lang]}
+              </a>
             </div>
+            <p className="m-0 mt-3 text-[14.5px] second max-w-[44ch]">{L.reclamationAssistantTexte[lang]}</p>
+            <Link href={chemin(lang, '/garanties')} className="cible lien inline-flex items-center mt-2 text-[15px] font-semibold">
+              {L.reclamationGaranties[lang]}
+            </Link>
             <div className="mt-10 border-t border-encre pt-5">
               <p className="t-titre m-0">{L.urgence[lang]}</p>
               <p className="mt-2 mb-3 text-[15px] second">{L.urgenceTexte[lang]}</p>
@@ -245,6 +261,12 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
               </li>
             ))}
           </ol>
+          {/* Le formulaire lui-même, sur la page : plus besoin de passer par Garanties */}
+          <div id="formulaire-reclamation" className="lg:col-span-6 lg:col-start-7 reclamation-contact__formulaire scroll-mt-28">
+            <h3 className="t-bloc m-0">{L.reclamationFormulaireTitre[lang]}</h3>
+            <p className="mt-3 mb-8 second max-w-[52ch]">{L.reclamationFormulaireTexte[lang]}</p>
+            <Formulaire action={envoyerReclamation} lang={lang} prefixe="r" champs={champsReclamation(lang)} textes={textesFormulaire(lang, { succesTexte: SUCCES_RECLAMATION[lang] })} />
+          </div>
         </div>
       </section>
 
@@ -267,9 +289,9 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
               </span>
               <span className="ligne-service__actions">
                 <span className="text-[15px] second">{L.qualiteDelai[lang]}</span>
-                <Link href={reclamer} className="cible lien text-[15px] font-semibold">
+                <a href={reclamer} className="cible lien text-[15px] font-semibold">
                   {L.reclamationBouton[lang]}
-                </Link>
+                </a>
               </span>
             </li>
             {servicesContact.map((s, k) => (
@@ -388,9 +410,9 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
             <p className="mt-5 mb-0 second max-w-[44ch]">{L.formulaireTexte[lang]}</p>
             <p className="mt-6 mb-0 border-t border-encre pt-4 text-[15px] max-w-[44ch]">
               {L.formulaireReclamation[lang]}{' '}
-              <Link href={reclamer} className="lien font-semibold">
+              <a href={reclamer} className="lien font-semibold">
                 {L.reclamationBouton[lang]}
-              </Link>
+              </a>
             </p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6 max-lg:mt-12">

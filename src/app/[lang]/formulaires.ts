@@ -84,6 +84,7 @@ export async function envoyerReclamation(_p: EtatFormulaire, fd: FormData): Prom
         'Date d’achat': v('achat'),
         'Lieu d’achat': v('lieu'),
         Motif: v('motif'),
+        Canal: v('source') === 'assistant' ? 'Assistant du site (réclamation guidée)' : 'Formulaire',
       },
     },
     photos,

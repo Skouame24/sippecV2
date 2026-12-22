@@ -1,10 +1,30 @@
 'use client'
 
 import Link from 'next/link'
-import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Locale } from '@/i18n/config'
+import { envoyerReclamation } from '@/app/[lang]/formulaires'
+import { etapes, TEXTES_PARCOURS, signaleProbleme, demandeReclamation, type Etape } from './parcours-reclamation'
 
-type Message = { role: 'user' | 'assistant'; content: string }
+/** parcours : message du parcours de réclamation (coordonnées) : ni envoyé à l'API, ni gardé dans la session */
+type Message = { role: 'user' | 'assistant'; content: string; parcours?: boolean }
+
+type Parcours = {
+  etape: number
+  donnees: Partial<Record<Etape['cle'], string>>
+  fichiers: File[]
+  /** Toutes les réponses sont là : récapitulatif avant envoi */
+  recap: boolean
+  envoi: boolean
+}
+
+const PARCOURS_VIDE: Parcours = { etape: 0, donnees: {}, fichiers: [], recap: false, envoi: false }
+const MAX_OCTETS = 4 * 1024 * 1024
+const TYPES_FICHIERS = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+/** Champ du serveur → étape du parcours à reprendre */
+const ETAPE_DU_CHAMP: Record<string, Etape['cle']> = {
+  nom: 'nom', email: 'email', telephone: 'telephone', produit: 'produit', motif: 'motif', message: 'message', fichiers: 'fichiers',
+}
 
 const CLE = 'sippec-assistant'
 
@@ -60,6 +80,11 @@ const TEXTES = {
 /** Ouvre l'assistant depuis n'importe quel composant, avec une question facultative */
 export function ouvrirAssistant(question?: string) {
   window.dispatchEvent(new CustomEvent('sippec:assistant', { detail: { question } }))
+}
+
+/** Ouvre l'assistant directement sur le parcours guidé de réclamation */
+export function ouvrirReclamation() {
+  window.dispatchEvent(new CustomEvent('sippec:assistant', { detail: { reclamation: true } }))
 }
 
 /* ── Rendu du texte : liens Markdown relatifs, gras, listes à tirets. Rien d'autre n'est interprété. ── */
@@ -120,7 +145,14 @@ function Texte({ contenu }: { contenu: string }) {
 
 export default function Assistant({ lang }: { lang: Locale }) {
   const t = TEXTES[lang]
+  const p = TEXTES_PARCOURS[lang]
+  const liste = useMemo(() => etapes(lang), [lang])
   const [ouvert, setOuvert] = useState(false)
+  const [parcours, setParcours] = useState<Parcours | null>(null)
+  /** Le dernier message signale un problème produit : on propose le parcours guidé */
+  const [proposer, setProposer] = useState(false)
+  const parcoursRef = useRef<Parcours | null>(null)
+  parcoursRef.current = parcours
   const [messages, setMessages] = useState<Message[]>([])
   const [saisie, setSaisie] = useState('')
   const [enCours, setEnCours] = useState(false)
@@ -141,7 +173,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
   useEffect(() => {
     if (enCours) return
     try {
-      sessionStorage.setItem(CLE, JSON.stringify(messages.slice(-20)))
+      sessionStorage.setItem(CLE, JSON.stringify(messages.filter((m) => !m.parcours).slice(-20)))
     } catch {}
   }, [messages, enCours])
 
@@ -151,12 +183,153 @@ export default function Assistant({ lang }: { lang: Locale }) {
     if (j) j.scrollTop = j.scrollHeight
   }, [messages, ouvert])
 
+  /* ── Parcours de réclamation ─────────────────────────────────────── */
+  const dire = useCallback((...contenus: string[]) => {
+    setMessages((m) => [...m, ...contenus.map((content) => ({ role: 'assistant' as const, content, parcours: true }))])
+  }, [])
+
+  const focusChamp = useCallback(() => setTimeout(() => champ.current?.focus({ preventScroll: true }), 60), [])
+
+  const demarrer = useCallback(() => {
+    setProposer(false)
+    setParcours({ ...PARCOURS_VIDE })
+    dire(p.intro, liste[0].question)
+    focusChamp()
+  }, [dire, liste, p.intro, focusChamp])
+
+  const annuler = useCallback(() => {
+    setParcours(null)
+    setMessages((m) => [...m.filter((x) => !x.parcours), { role: 'assistant', content: p.annulee }])
+  }, [p.annulee])
+
+  /** Récapitulatif lisible de la réclamation */
+  const recapitulatif = (d: Parcours) => {
+    const deux = lang === 'fr' ? '\u00a0:' : ':'
+    const ligne = (cle: Etape['cle'], v?: string) => `- **${p.libelles[cle]}**${deux} ${(v || p.nonCommunique).replace(/\n+/g, ' ')}`
+    const motif = liste[1].choix?.find((c) => c.valeur === d.donnees.motif)?.label ?? d.donnees.motif
+    const pays = liste[8].choix?.find((c) => c.valeur === d.donnees.pays)?.label ?? d.donnees.pays
+    return [
+      p.recap,
+      [
+        ligne('produit', d.donnees.produit),
+        ligne('motif', motif),
+        ligne('message', d.donnees.message),
+        ligne('lot', d.donnees.lot),
+        ligne('lieu', d.donnees.lieu),
+        ligne('nom', d.donnees.nom),
+        ligne('telephone', d.donnees.telephone),
+        ligne('email', d.donnees.email),
+        ligne('pays', pays),
+        ligne('fichiers', d.fichiers.length ? d.fichiers.map((f) => f.name).join(', ') : p.aucune),
+      ].join('\n'),
+      p.consentement,
+    ].join('\n\n')
+  }
+
+  /** Réponse du visiteur à l'étape en cours (valeur enregistrée, texte affiché) */
+  const repondre = useCallback(
+    (valeur: string, affiche = valeur) => {
+      const etat = parcoursRef.current
+      if (!etat || etat.recap || etat.envoi) return
+      const etape = liste[etat.etape]
+      if (/^(annuler|stop|cancel)$/i.test(valeur.trim())) return annuler()
+      if (etape.cle === 'fichiers') return
+      setSaisie('')
+      setMessages((m) => [...m, { role: 'user', content: affiche, parcours: true }])
+      const erreur = etape.verifier?.(valeur) ?? null
+      if (erreur) {
+        dire(erreur)
+        focusChamp()
+        return
+      }
+      const suivant: Parcours = { ...etat, etape: etat.etape + 1, donnees: { ...etat.donnees, [etape.cle]: valeur.trim() } }
+      setParcours(suivant)
+      dire(liste[suivant.etape].question)
+      if (liste[suivant.etape].cle !== 'fichiers') focusChamp()
+    },
+    [annuler, dire, liste, focusChamp],
+  )
+
+  const joindre = (choisis: FileList | null) => {
+    const etat = parcoursRef.current
+    if (!etat || !choisis) return
+    const nouveaux = [...etat.fichiers, ...Array.from(choisis)]
+    if (nouveaux.length > 3 || nouveaux.some((f) => f.size > MAX_OCTETS || !TYPES_FICHIERS.includes(f.type))) {
+      dire(p.fichiersErreur)
+      return
+    }
+    setParcours({ ...etat, fichiers: nouveaux })
+    setMessages((m) => [...m, { role: 'user', content: `${p.fichiersRecus(nouveaux.length)}${lang === 'fr' ? '\u00a0:' : ':'} ${nouveaux.map((f) => f.name).join(', ')}`, parcours: true }])
+  }
+
+  const finirFichiers = () => {
+    const etat = parcoursRef.current
+    if (!etat) return
+    const fin = { ...etat, recap: true }
+    setParcours(fin)
+    if (!etat.fichiers.length) setMessages((m) => [...m, { role: 'user', content: p.sansPhoto, parcours: true }])
+    dire(recapitulatif(fin))
+  }
+
+  const envoyerParcours = async () => {
+    const etat = parcoursRef.current
+    if (!etat || etat.envoi) return
+    setParcours({ ...etat, envoi: true })
+    const fd = new FormData()
+    const d = etat.donnees
+    fd.set('lang', lang)
+    fd.set('nom', d.nom ?? '')
+    fd.set('email', d.email ?? '')
+    fd.set('telephone', d.telephone ?? '')
+    fd.set('pays', d.pays ?? '')
+    fd.set('produit', d.produit ?? '')
+    fd.set('motif', d.motif ?? '')
+    fd.set('message', d.message ?? '')
+    fd.set('lot', d.lot ?? '')
+    fd.set('lieu', d.lieu ?? '')
+    fd.set('consentement', 'on')
+    fd.set('source', 'assistant')
+    etat.fichiers.forEach((f) => fd.append('fichiers', f))
+    try {
+      const r = await envoyerReclamation({ ok: false, erreurs: {} }, fd)
+      if (r.ok && r.reference) {
+        setParcours(null)
+        // Le numéro reste dans la conversation ; les coordonnées n'y sont pas gardées
+        setMessages((m) => [...m, { role: 'assistant', content: p.succes(r.reference!) }])
+        return
+      }
+      const [champErreur, message] = Object.entries(r.erreurs)[0] ?? []
+      const cle = champErreur ? ETAPE_DU_CHAMP[champErreur] : undefined
+      const k = cle ? liste.findIndex((e) => e.cle === cle) : -1
+      if (k >= 0) {
+        setParcours({ ...etat, etape: k, recap: false, envoi: false, fichiers: cle === 'fichiers' ? [] : etat.fichiers })
+        dire(`${p.corriger} ${message}`, liste[k].question)
+        if (cle !== 'fichiers') focusChamp()
+      } else {
+        setParcours({ ...etat, envoi: false })
+        dire(p.echec)
+      }
+    } catch {
+      setParcours({ ...etat, envoi: false })
+      dire(p.echec)
+    }
+  }
+
   const envoyer = useCallback(
     async (question: string) => {
       const q = question.trim()
       if (!q || enCours) return
-      const historique: Message[] = [...messagesRef.current, { role: 'user', content: q }]
-      setMessages([...historique, { role: 'assistant', content: '' }])
+      // Pendant le parcours, la saisie répond à la question posée
+      if (parcoursRef.current) return repondre(q)
+      setProposer(false)
+      if (demandeReclamation(q)) {
+        setSaisie('')
+        setMessages((m) => [...m, { role: 'user', content: q }])
+        return demarrer()
+      }
+      // Les échanges du parcours (coordonnées) ne partent pas vers l'API
+      const historique: Message[] = [...messagesRef.current.filter((m) => !m.parcours), { role: 'user', content: q }]
+      setMessages([...messagesRef.current, { role: 'user', content: q }, { role: 'assistant', content: '' }])
       setSaisie('')
       setEnCours(true)
       const controle = new AbortController()
@@ -171,7 +344,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
         const r = await fetch('/api/assistant', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ lang, messages: historique.slice(-12) }),
+          body: JSON.stringify({ lang, messages: historique.slice(-12).map(({ role, content }) => ({ role, content })) }),
           signal: controle.signal,
         })
         if (!r.body) throw new Error('vide')
@@ -203,21 +376,28 @@ export default function Assistant({ lang }: { lang: Locale }) {
       } finally {
         arret.current = null
         setEnCours(false)
+        // Proposé si la question signale un problème, ou si la réponse parle de la réclamation guidée
+        setProposer(signaleProbleme(q) || /r[ée]clamation guid[ée]e|guided claim/i.test(texte))
       }
     },
-    [enCours, lang, t.erreur],
+    [enCours, lang, t.erreur, repondre, demarrer],
   )
 
   // Ouverture depuis le reste du site (bouton « Assistant » des services, etc.)
   useEffect(() => {
     const ecoute = (e: Event) => {
-      const q = (e as CustomEvent<{ question?: string }>).detail?.question
+      const detail = (e as CustomEvent<{ question?: string; reclamation?: boolean }>).detail
       setOuvert(true)
-      if (q) setTimeout(() => envoyer(q), 60)
+      if (detail?.reclamation) {
+        if (!parcoursRef.current) setTimeout(demarrer, 60)
+      } else if (detail?.question) {
+        const q = detail.question
+        setTimeout(() => envoyer(q), 60)
+      }
     }
     window.addEventListener('sippec:assistant', ecoute)
     return () => window.removeEventListener('sippec:assistant', ecoute)
-  }, [envoyer])
+  }, [envoyer, demarrer])
 
   useEffect(() => {
     if (!ouvert) return
@@ -256,6 +436,8 @@ export default function Assistant({ lang }: { lang: Locale }) {
 
   const nouvelle = () => {
     arret.current?.abort()
+    setParcours(null)
+    setProposer(false)
     setMessages([])
     try {
       sessionStorage.removeItem(CLE)
@@ -265,6 +447,8 @@ export default function Assistant({ lang }: { lang: Locale }) {
 
   const dernier = messages[messages.length - 1]
   const attente = enCours && dernier?.role === 'assistant' && !dernier.content
+  const etapeEnCours = parcours && !parcours.recap ? liste[parcours.etape] : undefined
+  const saisieBloquee = Boolean(parcours && (parcours.recap || etapeEnCours?.cle === 'fichiers'))
 
   return (
     <>
@@ -310,6 +494,11 @@ export default function Assistant({ lang }: { lang: Locale }) {
           </div>
           {messages.length === 0 && (
             <ul className="grid gap-2 m-0 p-0 list-none">
+              <li>
+                <button type="button" onClick={demarrer} className="assistant-suggestion assistant-suggestion--reclamation">
+                  {p.lancer}
+                </button>
+              </li>
               {t.suggestions.map((s) => (
                 <li key={s}>
                   <button type="button" onClick={() => envoyer(s)} className="assistant-suggestion">
@@ -329,6 +518,68 @@ export default function Assistant({ lang }: { lang: Locale }) {
                 <Texte contenu={m.content} />
               </div>
             ) : null,
+          )}
+          {!enCours && proposer && !parcours && dernier?.role === 'assistant' && (
+            <button type="button" onClick={demarrer} className="assistant-suggestion assistant-suggestion--reclamation w-fit">
+              {p.lancer}
+            </button>
+          )}
+          {parcours && (
+            <div className="grid gap-2 justify-items-start" role="group" aria-label={p.lancer}>
+              {etapeEnCours?.choix && (
+                <ul className="flex flex-wrap gap-2 m-0 p-0 list-none">
+                  {etapeEnCours.choix.map((c) => (
+                    <li key={c.valeur}>
+                      <button type="button" onClick={() => repondre(c.valeur, c.label)} className="assistant-choix">
+                        {c.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {etapeEnCours?.passer && (
+                <button type="button" onClick={() => repondre('', etapeEnCours.passer)} className="assistant-choix">
+                  {etapeEnCours.passer}
+                </button>
+              )}
+              {etapeEnCours?.cle === 'fichiers' && (
+                <div className="flex flex-wrap gap-2">
+                  {parcours.fichiers.length < 3 && (
+                    <label className="assistant-choix assistant-choix--plein cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bleu">
+                      {p.photos}
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/jpeg,image/png,image/webp,application/pdf"
+                        className="sr-only"
+                        onChange={(e) => {
+                          joindre(e.target.files)
+                          e.target.value = ''
+                        }}
+                      />
+                    </label>
+                  )}
+                  <button type="button" onClick={finirFichiers} className="assistant-choix">
+                    {parcours.fichiers.length ? p.continuer : p.sansPhoto}
+                  </button>
+                </div>
+              )}
+              {parcours.recap && (
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={envoyerParcours} disabled={parcours.envoi} className="assistant-choix assistant-choix--plein">
+                    {parcours.envoi ? p.envoi : p.envoyer}
+                  </button>
+                  <button type="button" onClick={demarrer} disabled={parcours.envoi} className="assistant-choix">
+                    {p.recommencer}
+                  </button>
+                </div>
+              )}
+              {!parcours.envoi && (
+                <button type="button" onClick={annuler} className="assistant-annuler">
+                  {p.annuler}
+                </button>
+              )}
+            </div>
           )}
           {attente && (
             <div className="assistant-bulle w-fit" role="status">
@@ -356,6 +607,9 @@ export default function Assistant({ lang }: { lang: Locale }) {
                 ref={champ}
                 rows={1}
                 value={saisie}
+                disabled={saisieBloquee}
+                inputMode={etapeEnCours?.clavier === 'tel' ? 'tel' : etapeEnCours?.clavier === 'email' ? 'email' : undefined}
+                autoComplete={etapeEnCours?.autoComplete ?? 'off'}
                 maxLength={1500}
                 onChange={(e) => {
                   setSaisie(e.target.value)
@@ -368,7 +622,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
                     envoyer(saisie)
                   }
                 }}
-                placeholder={t.placeholder}
+                placeholder={etapeEnCours ? etapeEnCours.exemple || t.placeholder : t.placeholder}
                 className="block w-full resize-none bg-transparent outline-none py-2.5 text-[0.9375rem] leading-snug text-encre placeholder:text-encre/40"
               />
             </label>
@@ -377,7 +631,7 @@ export default function Assistant({ lang }: { lang: Locale }) {
                 <span className="size-3 rounded-[3px] bg-current" aria-hidden="true" />
               </button>
             ) : (
-              <button type="submit" className="assistant-envoi" aria-label={t.envoyer} disabled={!saisie.trim()}>
+              <button type="submit" className="assistant-envoi" aria-label={t.envoyer} disabled={!saisie.trim() || saisieBloquee}>
                 <svg viewBox="0 0 20 20" className="size-[1.125rem]" aria-hidden="true">
                   <path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
