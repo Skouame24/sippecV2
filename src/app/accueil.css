@@ -271,6 +271,7 @@
   .v-flottant > * { pointer-events: auto; }
   .v-flottant-bouton { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 999px; color: #fff; background: var(--color-bleu); box-shadow: 0 6px 18px -8px rgb(14 26 43 / 0.35); cursor: pointer; transition: transform 450ms var(--ease-rigide), box-shadow 450ms var(--ease-rigide); animation: fab-in 800ms var(--ease-rigide) 900ms both; }
   .v-flottant-bouton::before { content: ''; position: absolute; inset: 0; border-radius: inherit; animation: fab-pulse 2.4s ease-out 2.6s 3; pointer-events: none; }
+  .v-flottant-bouton--wa { background: #25d366; color: #fff; pointer-events: auto; }
   .v-flottant-bouton:hover { transform: scale(1.06); }
   .v-flottant-bouton:active { transform: scale(0.96); }
   .v-flottant-bouton .i-bulle, .v-flottant-bouton .i-croix { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 260ms var(--ease-rigide), transform 500ms var(--ease-rigide); }

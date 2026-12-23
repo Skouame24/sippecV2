@@ -5,26 +5,29 @@ import { useEffect, useRef, useState } from 'react'
 import { chemin, type Locale } from '@/i18n/config'
 import { contact } from '@/content/entreprise'
 import { whatsapp } from '@/content/site'
-import { ouvrirAssistant, ouvrirReclamation } from '@/components/site/Assistant'
+import { ouvrirReclamation } from '@/components/site/Assistant'
 
 /*
-  Bouton rond de discussion, en bas à droite de toutes les pages.
-  Un clic déroule les façons de joindre SIPPEC : l'assistant (chatbot), la réclamation guidée,
-  WhatsApp, le téléphone du service commercial et la demande de devis.
+  Bouton rond en bas à droite de toutes les pages.
+  Dès que le numéro WhatsApp Business de SIPPEC est renseigné (content/site.ts, whatsapp.numero),
+  le bouton ouvre directement la discussion WhatsApp avec le service commercial.
+  En attendant, un clic déroule les autres façons de joindre SIPPEC : la réclamation guidée,
+  WhatsApp (« bientôt »), le téléphone du service commercial et la demande de devis.
+  L'assistant du site reste ouvert depuis les pages (Contact, Garanties, encarts « Une question ? »).
   Une bulle d'accueil s'affiche une fois par visite.
 */
 
 const T = {
   fr: {
     ouvrir: 'Discuter avec SIPPEC',
+    waOuvrir: 'Écrire à SIPPEC sur WhatsApp (nouvelle fenêtre)',
+    waMessage: 'Bonjour SIPPEC, ',
     fermer: 'Fermer',
     bonjour: 'Bonjour',
     question: 'Comment pouvons-nous vous aider ?',
     masquer: 'Masquer le message',
     titre: 'Comment vous aider ?',
     sous: 'Choisissez comment nous joindre.',
-    assistant: 'Assistant SIPPEC',
-    assistantTexte: 'Réponse immédiate sur les produits et les fiches',
     reclamation: 'Faire une réclamation',
     reclamationTexte: 'Un problème produit : réponse sous 72 h ouvrées',
     wa: 'WhatsApp',
@@ -36,14 +39,14 @@ const T = {
   },
   en: {
     ouvrir: 'Chat with SIPPEC',
+    waOuvrir: 'Message SIPPEC on WhatsApp (new window)',
+    waMessage: 'Hello SIPPEC, ',
     fermer: 'Close',
     bonjour: 'Hello',
     question: 'How can we help you today?',
     masquer: 'Hide the message',
     titre: 'How can we help?',
     sous: 'Choose how to reach us.',
-    assistant: 'SIPPEC assistant',
-    assistantTexte: 'Instant answers on products and data sheets',
     reclamation: 'Make a claim',
     reclamationTexte: 'A product problem: answer within 72 working hours',
     wa: 'WhatsApp',
@@ -56,6 +59,10 @@ const T = {
 }
 
 const CLE = 'sippec-bulle-vue'
+
+/** Logo WhatsApp (tracé) */
+const WA =
+  'M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.6.7.7-2.5-.2-.3A7.4 7.4 0 0 1 12 4.6Zm-3 3.5c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4H9Z'
 
 function Bulle() {
   return (
@@ -79,7 +86,7 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
   const bouton = useRef<HTMLButtonElement>(null)
   const panneau = useRef<HTMLDivElement>(null)
   const tel = contact.commercial.replace(/\s/g, '')
-  const wa = whatsapp.numero ? `https://wa.me/${whatsapp.numero}` : null
+  const wa = whatsapp.numero ? `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(t.waMessage)}` : null
 
   // Bulle d'accueil : une fois par visite, après quelques secondes, retirée seule
   useEffect(() => {
@@ -155,6 +162,31 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
 
   const actif = ouvert || assistant
 
+  // Numéro WhatsApp connu : le bouton rond ouvre directement la discussion
+  if (wa)
+    return (
+      <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} style={{ viewTransitionName: 'contact-flottant' }}>
+        {bulle && (
+          <div className="v-flottant-bulle" role="status">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="texte" onClick={oublierBulle}>
+              <b>{t.bonjour}</b>
+              <span>{t.question}</span>
+            </a>
+            <button type="button" className="x" onClick={oublierBulle} aria-label={t.masquer}>
+              <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+                <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="v-flottant-bouton v-flottant-bouton--wa" aria-label={t.waOuvrir} onClick={oublierBulle}>
+          <svg viewBox="0 0 24 24" className="size-7" aria-hidden="true">
+            <path d={WA} fill="currentColor" />
+          </svg>
+        </a>
+      </div>
+    )
+
   return (
     <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-ouvert={ouvert} style={{ viewTransitionName: 'contact-flottant' }}>
       {bulle && !actif && (
@@ -175,26 +207,6 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
       <div ref={panneau} id="v-flottant-menu" className="v-flottant-menu" hidden={!ouvert}>
         <p className="titre">{t.titre}</p>
         <ul>
-          <li style={{ ['--i' as string]: 4 }}>
-            <button
-              type="button"
-              onClick={() => {
-                setOuvert(false)
-                ouvrirAssistant()
-              }}
-            >
-              <span className="etiquette">
-                <b>{t.assistant}</b>
-                <small>{t.assistantTexte}</small>
-              </span>
-              <span className="ic sippec" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="size-6">
-                  <path d="M12 3.5 13.7 8l4.8.3-3.7 3 1.2 4.7L12 13.4 8 16l1.2-4.7-3.7-3 4.8-.3Z" fill="currentColor" />
-                  <path d="M18.5 15.5 19.3 17.6l2.2.4-1.7 1.4.5 2.1-1.8-1.1-1.8 1.1.5-2.1-1.7-1.4 2.2-.4Z" fill="currentColor" opacity=".6" />
-                </svg>
-              </span>
-            </button>
-          </li>
           <li style={{ ['--i' as string]: 3 }}>
             <button
               type="button"
@@ -294,10 +306,7 @@ function IconeWhatsapp() {
   return (
     <span className="ic wa" aria-hidden="true">
       <svg viewBox="0 0 24 24" className="size-[22px]">
-        <path
-          d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.6.7.7-2.5-.2-.3A7.4 7.4 0 0 1 12 4.6Zm-3 3.5c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4H9Z"
-          fill="currentColor"
-        />
+        <path d={WA} fill="currentColor" />
       </svg>
     </span>
   )
