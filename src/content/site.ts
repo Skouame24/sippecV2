@@ -235,9 +235,10 @@ export const imagesAcademie = [
 /** Lien de la chaîne WhatsApp SIPPEC : à fournir par SIPPEC (questionnaire, rubrique Actualités) */
 export const whatsapp = {
   chaine: 'https://whatsapp.com/channel/',
-  /** Numéro WhatsApp Business du service commercial, au format international sans « + » (ex. 2250700000000).
-      Vide tant que SIPPEC ne l'a pas communiqué : le bouton flottant l'annonce alors comme « bientôt ». */
-  numero: '',
+  /** Numéro WhatsApp Business du service commercial, au format international sans « + ».
+      Provisoire : la ligne du service commercial (+225 27 23 50 64 58), à remplacer par le vrai
+      numéro WhatsApp Business dès que SIPPEC l'aura confirmé (A-CONFIRMER.md). */
+  numero: '2252723506458',
   aConfirmer: true,
 }
 

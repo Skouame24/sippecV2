@@ -259,3 +259,7 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - Page Groupe : « Six raisons » devient un sommaire cliquable (une raison affichée à la fois, sans défilement épinglé sur six écrans). Les Repères deviennent une frise avec une photo par date, en une seule vue ; sur téléphone, la frise est verticale. L'année de départ (2011 ou 2004) reste à confirmer.
 - Page Contact : la vue aérienne du complexe n'est plus étirée sur toute la largeur (seule source disponible : 1280 px), elle est montrée dans un cadre à côté de l'adresse. Une photo aérienne récente en haute définition est à fournir.
 - Étapes de réclamation (Contact et Garanties) : la photo générique (formulaire et lunettes) est remplacée par la tuile du numéro R-…, l'échantillon par un pot Royal de la banque. La photo du couvercle (300 px) est à remplacer par une photo nette d'un vrai couvercle avec son numéro BN.
+
+## Bouton flottant : WhatsApp seul (23/12/2026)
+- Le bouton rond en bas à droite ouvre directement WhatsApp, sans menu, avec le message « Bonjour SIPPEC, » déjà écrit.
+- Numéro provisoire : la ligne du service commercial, +225 27 23 50 64 58 (content/site.ts, whatsapp.numero). À confirmer par SIPPEC : cette ligne a-t-elle un compte WhatsApp Business ? Sinon, donner le bon numéro.
