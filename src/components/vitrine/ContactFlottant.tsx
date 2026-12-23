@@ -22,6 +22,7 @@ const T = {
     ouvrir: 'Discuter avec SIPPEC',
     waOuvrir: 'Écrire à SIPPEC sur WhatsApp (nouvelle fenêtre)',
     waMessage: 'Bonjour SIPPEC, ',
+    waLabel: 'Discuter sur WhatsApp',
     fermer: 'Fermer',
     bonjour: 'Bonjour',
     question: 'Comment pouvons-nous vous aider ?',
@@ -41,6 +42,7 @@ const T = {
     ouvrir: 'Chat with SIPPEC',
     waOuvrir: 'Message SIPPEC on WhatsApp (new window)',
     waMessage: 'Hello SIPPEC, ',
+    waLabel: 'Chat on WhatsApp',
     fermer: 'Close',
     bonjour: 'Hello',
     question: 'How can we help you today?',
@@ -162,25 +164,25 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
 
   const actif = ouvert || assistant
 
-  // Numéro WhatsApp connu : le bouton rond ouvre directement la discussion
+  // Numéro WhatsApp connu : le bouton rond ouvre directement la discussion.
+  // Au survol (ou au focus clavier) il se déplie en « Discuter sur WhatsApp » ;
+  // une fois par visite, il se déplie seul quelques secondes pour se présenter.
   if (wa)
     return (
       <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} style={{ viewTransitionName: 'contact-flottant' }}>
-        {bulle && (
-          <div className="v-flottant-bulle" role="status">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="texte" onClick={oublierBulle}>
-              <b>{t.bonjour}</b>
-              <span>{t.question}</span>
-            </a>
-            <button type="button" className="x" onClick={oublierBulle} aria-label={t.masquer}>
-              <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-                <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-        )}
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="v-flottant-bouton v-flottant-bouton--wa" aria-label={t.waOuvrir} onClick={oublierBulle}>
-          <svg viewBox="0 0 24 24" className="size-7" aria-hidden="true">
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="v-flottant-bouton v-flottant-bouton--wa"
+          data-deplie={bulle ? 'true' : undefined}
+          aria-label={t.waOuvrir}
+          onClick={oublierBulle}
+        >
+          <span className="wa-texte" aria-hidden="true">
+            <span>{t.waLabel}</span>
+          </span>
+          <svg viewBox="0 0 24 24" className="wa-logo size-7" aria-hidden="true">
             <path d={WA} fill="currentColor" />
           </svg>
         </a>

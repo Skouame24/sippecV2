@@ -271,7 +271,21 @@
   .v-flottant > * { pointer-events: auto; }
   .v-flottant-bouton { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 999px; color: #fff; background: var(--color-bleu); box-shadow: 0 6px 18px -8px rgb(14 26 43 / 0.35); cursor: pointer; transition: transform 450ms var(--ease-rigide), box-shadow 450ms var(--ease-rigide); animation: fab-in 800ms var(--ease-rigide) 900ms both; }
   .v-flottant-bouton::before { content: ''; position: absolute; inset: 0; border-radius: inherit; animation: fab-pulse 2.4s ease-out 2.6s 3; pointer-events: none; }
-  .v-flottant-bouton--wa { background: #25d366; color: #fff; pointer-events: auto; }
+  /* Bouton WhatsApp : rond au repos, il se déplie en « Discuter sur WhatsApp » au survol et au focus */
+  .v-flottant-bouton--wa { display: inline-flex; align-items: center; justify-content: flex-end; width: auto; min-width: 62px; padding: 0 17px; background: #25d366; color: #fff; text-decoration: none; pointer-events: auto; transition: padding 460ms var(--ease-rigide), box-shadow 460ms var(--ease-rigide), transform 450ms var(--ease-rigide); }
+  .v-flottant-bouton--wa::before { animation-name: fab-pulse-wa; }
+  .v-flottant-bouton--wa .wa-texte { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 460ms var(--ease-rigide); }
+  .v-flottant-bouton--wa .wa-texte > span { min-width: 0; overflow: hidden; white-space: nowrap; font: 600 15.5px/1 var(--font-texte); letter-spacing: -.005em; opacity: 0; transform: translateX(8px); transition: opacity 220ms var(--ease-rigide), transform 460ms var(--ease-rigide); }
+  .v-flottant-bouton--wa .wa-logo { flex: none; transition: transform 460ms var(--ease-rigide); }
+  .v-flottant-bouton--wa:is(:hover, :focus-visible, [data-deplie='true']) { padding-left: 24px; box-shadow: 0 14px 30px -12px rgb(37 211 102 / .65); transform: none; }
+  .v-flottant-bouton--wa:is(:hover, :focus-visible, [data-deplie='true']) .wa-texte { grid-template-columns: 1fr; }
+  .v-flottant-bouton--wa:is(:hover, :focus-visible, [data-deplie='true']) .wa-texte > span { padding-right: 12px; opacity: 1; transform: none; transition-delay: 90ms, 0ms; }
+  .v-flottant-bouton--wa:is(:hover, :focus-visible, [data-deplie='true']) .wa-logo { transform: rotate(-12deg) scale(1.06); }
+  .v-flottant-bouton--wa:active { transform: scale(.97); }
+  .v-flottant-bouton--wa:focus-visible { outline: 3px solid var(--color-encre); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .v-flottant-bouton--wa, .v-flottant-bouton--wa .wa-texte, .v-flottant-bouton--wa .wa-texte > span, .v-flottant-bouton--wa .wa-logo { transition: none; }
+  }
   .v-flottant-bouton:hover { transform: scale(1.06); }
   .v-flottant-bouton:active { transform: scale(0.96); }
   .v-flottant-bouton .i-bulle, .v-flottant-bouton .i-croix { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 260ms var(--ease-rigide), transform 500ms var(--ease-rigide); }
@@ -961,6 +975,7 @@
 @keyframes chiffre-in { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
 @keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(0.8); } to { opacity: 1; transform: none; } }
 @keyframes fab-pulse { 0% { box-shadow: 0 0 0 0 rgb(0 140 200 / 0.5); } 100% { box-shadow: 0 0 0 18px rgb(0 140 200 / 0); } }
+@keyframes fab-pulse-wa { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); } 100% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); } }
 @keyframes bulle-in { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
