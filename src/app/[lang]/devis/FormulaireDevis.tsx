@@ -1,6 +1,7 @@
 'use client'
 
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { envoyerDevis, type EtatDevis } from './actions'
 import type { Locale } from '@/i18n/config'
 
@@ -57,6 +58,7 @@ const L = {
   aucun: { fr: 'aucun', en: 'none' },
   fichiersTitre: { fr: 'Fichiers', en: 'Files' },
   progression: { fr: 'Progression de la demande', en: 'Request progress' },
+  metierRequis: { fr: 'Choisissez un métier, ou « Plusieurs métiers ».', en: 'Choose a trade, or “Several trades”.' },
   consentementRequis: { fr: 'Cochez la case pour que SIPPEC puisse vous répondre.', en: 'Tick the box so SIPPEC can answer you.' },
 }
 
@@ -108,7 +110,7 @@ const REGLES = {
     min: 10,
     max: 10,
     exemple: '07 00 00 00 00',
-    aide: { fr: 'Le service commercial Côte d’Ivoire vous rappelle sous 24 h.', en: 'The Côte d’Ivoire sales team calls you back within 24 h.' },
+    aide: { fr: 'Le service commercial Côte d’Ivoire vous rappelle sous 24 h ouvrées.', en: 'The Côte d’Ivoire sales team calls you back within 24 working hours.' },
   },
   // Pays de la liste : l'indicatif s'affiche devant le champ, on tape le numéro national
   exportPays: {
@@ -116,14 +118,14 @@ const REGLES = {
     min: 8,
     max: 10,
     exemple: '70 00 00 00',
-    aide: { fr: 'Le service export vous rappelle sous 24 h.', en: 'The export team calls you back within 24 h.' },
+    aide: { fr: 'Le service export vous rappelle sous 24 h ouvrées.', en: 'The export team calls you back within 24 working hours.' },
   },
   export: {
     prefixe: '+',
     min: 8,
     max: 15,
     exemple: '226 70 00 00 00',
-    aide: { fr: 'Le service export vous rappelle sous 24 h. Indiquez l’indicatif du pays.', en: 'The export team calls you back within 24 h. Include the country code.' },
+    aide: { fr: 'Le service export vous rappelle sous 24 h ouvrées. Indiquez l’indicatif du pays.', en: 'The export team calls you back within 24 working hours. Include the country code.' },
   },
 }
 
@@ -332,6 +334,11 @@ export default function FormulaireDevis({
   /** Vérifie une étape ; renvoie faux et place le curseur sur le premier champ à corriger */
   const valider = (k: number) => {
     const fautifs: string[] = []
+    if (k === 0 && !metier) {
+      marquer('metier', 'erreur', L.metierRequis[lang])
+      formulaire.current?.querySelector<HTMLInputElement>('input[name=metier]')?.focus()
+      return false
+    }
     if (k === 1) {
       if (valeur('besoin').length < 10) {
         marquer('besoin', 'erreur', m.besoin)
@@ -400,6 +407,7 @@ export default function FormulaireDevis({
         if (tel) fd.set('telephone', `${regle.prefixe} ${tel}`)
         const choisi = METIERS.find((x) => x.id === metier)
         if (!valeur('produits') && choisi && choisi.id !== 'plusieurs') fd.set('produits', choisi[lang])
+        if (choisi) fd.set('metier', choisi[lang])
         startTransition(() => action(fd))
       }}
     >
@@ -452,7 +460,12 @@ export default function FormulaireDevis({
           <legend className="sr-only">{etapes[0].titre}</legend>
           {METIERS.map((x) => (
             <label key={x.id}>
-              <input type="radio" name="metier" value={x.id} checked={metier === x.id} onChange={() => setMetier(x.id)} />
+              <input type="radio" name="metier" value={x.id} checked={metier === x.id} onChange={() => {
+                  setMetier(x.id)
+                  marquer('metier', '')
+                }}
+                aria-describedby={msgDe('metier') ? 'metier-aide' : undefined}
+              />
               <span className="carte">
                 {x.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -469,6 +482,13 @@ export default function FormulaireDevis({
             </label>
           ))}
         </fieldset>
+        {msgDe('metier') && (
+          <div className="champ" data-etat="erreur">
+            <Aide id="metier-aide" etat="erreur">
+              {msgDe('metier')}
+            </Aide>
+          </div>
+        )}
         <div className="grid gap-5 mt-[clamp(28px,3vw,40px)]">
           <fieldset className="destination">
             <legend>{L.ou[lang]}</legend>
@@ -785,6 +805,11 @@ export default function FormulaireDevis({
             />
             <span>{L.consentement[lang]}</span>
           </label>
+          <p className="aide m-0 ml-8">
+            <Link href={`/${lang}/confidentialite`} className="lien">
+              {lang === 'fr' ? 'Ce que SIPPEC fait de vos informations' : 'What SIPPEC does with your information'}
+            </Link>
+          </p>
           {msgDe('consentement') && (
             <div className="champ mt-1" data-etat="erreur">
               <Aide id="consentement-err" etat="erreur">

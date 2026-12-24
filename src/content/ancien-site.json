@@ -792,14 +792,14 @@
    },
    "systeme": [
     {
-     "etape": "2 couches d'enduit pâte",
-     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
-     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
-    },
-    {
      "etape": "1 couche de Fixoprim",
      "image": "/media/catalogue/peinture/7/fixateur.webp",
      "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches d'enduit pâte",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
     },
     {
      "etape": "2 couches Champion Vinylique",
@@ -1010,14 +1010,14 @@
    },
    "systeme": [
     {
-     "etape": "2 couches d'enduit pâte",
-     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
-     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
-    },
-    {
      "etape": "1 couche de Fixoprim",
      "image": "/media/catalogue/peinture/7/fixateur.webp",
      "lien": "/peintures/solutions-interieurs/traitement-de-surface/impressions/fixoprim"
+    },
+    {
+     "etape": "2 couches d'enduit pâte",
+     "image": "/media/catalogue/peinture/6/enduit-p77.webp",
+     "lien": "/peintures/solutions-interieurs/traitement-de-surface/enduits/enduit-pate"
     },
     {
      "etape": "2 couches de peinture vinylique",

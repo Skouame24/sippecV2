@@ -263,3 +263,15 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 ## Bouton flottant : WhatsApp seul (23/12/2026)
 - Le bouton rond en bas à droite ouvre directement WhatsApp, sans menu, avec le message « Bonjour SIPPEC, » déjà écrit.
 - Numéro provisoire : la ligne du service commercial, +225 27 23 50 64 58 (content/site.ts, whatsapp.numero). À confirmer par SIPPEC : cette ligne a-t-elle un compte WhatsApp Business ? Sinon, donner le bon numéro.
+
+## Audit du 24/12/2026 : corrections de contenu
+- **Ordre Fixoprim / Enduit P77** : les fiches PDF « Enduit pâte P77 » et « Royal Vinylique Mat » indiquent, sur béton et ciment, 1 couche de Fixoprim dilué, **puis** l'enduit, puis la peinture. Le site suit maintenant cet ordre partout : mur éclaté, page Peinture, calculette, fiches P77 et Champion Vinylique intérieur. Les fiches de l'ancien site donnaient l'inverse pour ces deux produits. À valider par le service technique. Deux autres points restent ouverts :
+  - les systèmes glycéro (Royal et Champion Glycéro Brillant) gardent l'ordre de l'ancien site, « enduit P77 puis Fixoprim » ;
+  - sur plâtre et plaques de plâtre, les fiches P77 et Royal demandent une **impression Pliolite ou glycéro**, pas le Fixoprim. Or les ouvrages « Cloisons et plafonds » de la page Plâtres et colles proposent le Fixoprim.
+- **Rendement du Fixoprim** : la fiche donne « 6 à 8 m²/kg » (le site disait m²/L). La calculette compte désormais en kg.
+- **PPR et Eurofins** : la page Tubes ne présente plus le PPR comme « certifié Eurofins ». L'attestation citée couvre le PVC-U pression et le PEHD. Si elle couvre aussi le PPR, envoyer le document.
+- **Preuves de la page Tubes** : NI 8501:2017 (norme de la peinture Royal) est remplacée par ISO 1452-2:2009, la norme imprimée sur le marquage des tubes.
+- **« Tous nos produits sont fabriqués à Abidjan »** devient « Tubes, cuves, peintures et plâtres fabriqués à Yopougon, Abidjan ». Le catalogue contient des articles comme le casque de sécurité, les acides ou le grillage avertisseur. Indiquer à SIPPEC lesquels sont achetés et revendus.
+- **Pages légales** (`/mentions-legales`, `/confidentialite`, liées au pied de page et à chaque formulaire) : à compléter par SIPPEC. Il manque la forme juridique et le capital, le RCCM, le numéro de compte contribuable, le directeur de la publication, l'hébergeur définitif et la durée de conservation des demandes. Le texte s'appuie sur la loi n° 2013-450 du 19 juin 2013 (ARTCI) : à faire relire par le juriste de SIPPEC.
+- **Espace SIPPEC** : le lien est retiré du pied de page. L'accès se fait par l'adresse directe (`/fr/espace-sippec`), en attendant des comptes nominatifs avec double authentification.
+- **Nuancier** : les codes « SP-… », les valeurs HEX/RVB et le téléchargement de la fiche couleur sont masqués tant que le nuancier réel n'est pas livré (`NUANCIER_REEL` dans `SimulateurCouleurs.tsx`).

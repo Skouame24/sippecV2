@@ -15,8 +15,8 @@ export const MUR = {
     en: 'A finished wall is four SIPPEC products applied in order. Spread the layers to see them, hover over one to lift it.',
   },
   label: {
-    fr: 'Mur éclaté en 3D : parpaing, Crépi, Enduit pâte P77, Fixoprim et Royal Vinylique Mat, couche par couche.',
-    en: 'Exploded 3D wall: concrete block, Crépi, P77 filler paste, Fixoprim and Royal Vinyl Matt, layer by layer.',
+    fr: 'Mur éclaté en 3D : parpaing, Crépi, Fixoprim, Enduit pâte P77 et Royal Vinylique Mat, couche par couche.',
+    en: 'Exploded 3D wall: concrete block, Crépi, Fixoprim, P77 filler paste and Royal Vinyl Matt, layer by layer.',
   },
   ecart: { fr: 'Écarter les couches', en: 'Spread the layers' },
 }
@@ -35,14 +35,14 @@ export function couchesMur(lang: Locale): Couche[] {
       href: href('crepi'),
     },
     {
+      nom: 'Fixoprim',
+      texte: fr ? 'Impression du support, une couche diluée avant l’enduit, 6 à 8 m²/kg.' : 'Surface primer, one thinned coat before the filler, 6 to 8 m²/kg.',
+      href: href('fixoprim'),
+    },
+    {
       nom: fr ? 'Enduit pâte P77' : 'P77 filler paste',
       texte: fr ? 'Enduit de lissage, deux couches de 0,35 à 0,5 kg/m², puis ponçage.' : 'Smoothing filler, two coats of 0.35 to 0.5 kg/m², then sanding.',
       href: href('enduit-pate-77'),
-    },
-    {
-      nom: 'Fixoprim',
-      texte: fr ? 'Impression avant toute peinture vinylique, 6 à 8 m²/L.' : 'Primer before any vinyl paint, 6 to 8 m²/L.',
-      href: href('fixoprim'),
     },
     {
       nom: 'Royal Vinylique Mat',

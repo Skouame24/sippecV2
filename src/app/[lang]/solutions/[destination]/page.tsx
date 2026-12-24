@@ -24,8 +24,8 @@ const L = {
   produit: { fr: 'produit', en: 'product' },
   devisTitre: { fr: 'Vous ne trouvez pas le bon produit ?', en: 'Can’t find the right product?' },
   devisTexte: {
-    fr: 'Décrivez votre chantier : un technico-commercial vous oriente et vous envoie un devis sous 24 heures.',
-    en: 'Describe your project: a technical sales advisor will point you to the right products and send a quote within 24 hours.',
+    fr: 'Décrivez votre chantier : un technico-commercial vous oriente et vous envoie un devis sous 24 heures ouvrées.',
+    en: 'Describe your project: a technical sales advisor will point you to the right products and send a quote within 24 working hours.',
   },
 }
 

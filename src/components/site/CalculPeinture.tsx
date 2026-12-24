@@ -14,7 +14,7 @@ const PEINTURES = [
   // Fiche technique Prince Vinylique : 6 m²/kg par couche (l'ancien site indiquait 3 à 5)
   { slug: 'prince-vinylique', nom: { fr: 'Prince Vinylique', en: 'Prince Vinyl' }, min: 6, max: 6, seaux: [30] },
 ]
-/** Système complet : Fixoprim 6 à 8 m²/l, enduit P77 0,35 à 0,5 kg/m² par couche (2 couches) */
+/** Système complet (ordre et rendements des fiches P77 et Fixoprim) : Fixoprim 6 à 8 m²/kg, enduit P77 0,35 à 0,5 kg/m² par couche (2 couches) */
 const FIXOPRIM = { min: 6, max: 8 }
 const P77 = { min: 0.35, max: 0.5 }
 
@@ -197,7 +197,7 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
             <div className="py-3 border-b border-platre/25">
               <dt className="text-[14px] text-platre/70">{t.preparation}</dt>
               <dd className="m-0 mt-1">
-                Fixoprim{lang === 'fr' ? '\u00a0' : ''}: <span className="num text-[1.1rem]">{fmt(r.fixo[0], lang)}–{fmt(r.fixo[1], lang)} L</span>
+                Fixoprim{lang === 'fr' ? '\u00a0' : ''}: <span className="num text-[1.1rem]">{fmt(r.fixo[0], lang)}–{fmt(r.fixo[1], lang)} kg</span>
               </dd>
               <dd className="m-0">
                 {lang === 'fr' ? 'Enduit P77' : 'P77 filler'} : <span className="num text-[1.1rem]">{fmt(r.p77[0], lang)}–{fmt(r.p77[1], lang)} kg</span>

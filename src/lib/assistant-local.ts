@@ -149,8 +149,8 @@ const commercial = servicesContact.find((s) => s.id === 'commercial')?.tel ?? co
 
 const TEXTES = {
   fr: {
-    prix: `Les prix ne sont pas publiés en ligne : ils dépendent des quantités, du conditionnement et du lieu de livraison. Faites une demande de devis, le service commercial vous répond sous 24 heures : [Demander un devis](/fr/devis). Vous pouvez aussi appeler le ${commercial}.`,
-    devis: `Pour un devis, décrivez votre besoin et joignez vos plans ou métrés ici : [Demander un devis](/fr/devis). Réponse sous 24 heures, par le service local ou le service export selon votre pays.`,
+    prix: `Les prix ne sont pas publiés en ligne : ils dépendent des quantités, du conditionnement et du lieu de livraison. Faites une demande de devis, le service commercial vous répond sous 24 heures ouvrées : [Demander un devis](/fr/devis). Vous pouvez aussi appeler le ${commercial}.`,
+    devis: `Pour un devis, décrivez votre besoin et joignez vos plans ou métrés ici : [Demander un devis](/fr/devis). Réponse sous 24 heures ouvrées, par le service local ou le service export selon votre pays.`,
     contact: `SIPPEC, ${contact.adresse.join(', ')}. Standard ${contact.standard}, service commercial ${commercial}, e-mail ${contact.email}. Tous les services : [Contacts](/fr/contact).`,
     export: `SIPPEC livre aussi ${paysExport.map((p) => p.fr).join(', ')}. Le service export vous répond : [Service commercial et export](/fr/contact#export), ou faites directement une [demande de devis](/fr/devis).`,
     reclamation: `Je peux prendre votre réclamation ici, question par question : touchez « Faire une réclamation guidée » juste en dessous. Gardez le produit, relevez son numéro de lot (BN) et préparez quelques photos. Vous recevez un numéro R-… et le service qualité répond sous 72 heures ouvrées. Le formulaire est aussi sur la page [Contact](/fr/contact#reclamation).`,
@@ -165,8 +165,8 @@ const TEXTES = {
     bonjour: 'Bonjour. Je réponds aux questions sur les produits SIPPEC : usages, caractéristiques, fiches techniques, mise en œuvre. Que préparez-vous ?',
   },
   en: {
-    prix: `Prices are not published online: they depend on quantities, packaging and delivery location. Request a quote and the sales team answers within 24 hours: [Request a quote](/en/devis). You can also call ${commercial}.`,
-    devis: `For a quote, describe your need and attach your plans or quantities here: [Request a quote](/en/devis). Answer within 24 hours, from the local or export team depending on your country.`,
+    prix: `Prices are not published online: they depend on quantities, packaging and delivery location. Request a quote and the sales team answers within 24 working hours: [Request a quote](/en/devis). You can also call ${commercial}.`,
+    devis: `For a quote, describe your need and attach your plans or quantities here: [Request a quote](/en/devis). Answer within 24 working hours, from the local or export team depending on your country.`,
     contact: `SIPPEC, ${contact.adresse.join(', ')}. Switchboard ${contact.standard}, sales ${commercial}, e-mail ${contact.email}. All departments: [Contacts](/en/contact).`,
     export: `SIPPEC also delivers to ${paysExport.map((p) => p.en).join(', ')}. The export team will answer: [Sales and export](/en/contact#export), or send a [quote request](/en/devis).`,
     reclamation: `I can take your claim here, one question at a time: tap “Make a guided claim” just below. Keep the product, note its batch number (BN) and get a few photos ready. You receive an R-… number and the quality team answers within 72 working hours. The form is also on the [Contact](/en/contact#reclamation) page.`,

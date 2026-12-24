@@ -36,7 +36,7 @@ const T = {
     waBientot: 'bientôt',
     appel: 'Appeler',
     devis: 'Demander un devis',
-    devisTexte: 'Réponse sous 24 heures',
+    devisTexte: 'Réponse sous 24 heures ouvrées',
   },
   en: {
     ouvrir: 'Chat with SIPPEC',
@@ -56,7 +56,7 @@ const T = {
     waBientot: 'soon',
     appel: 'Call',
     devis: 'Request a quote',
-    devisTexte: 'Answer within 24 hours',
+    devisTexte: 'Answer within 24 working hours',
   },
 }
 
@@ -175,7 +175,6 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
           target="_blank"
           rel="noopener noreferrer"
           className="v-flottant-bouton v-flottant-bouton--wa"
-          data-deplie={bulle ? 'true' : undefined}
           aria-label={t.waOuvrir}
           onClick={oublierBulle}
         >

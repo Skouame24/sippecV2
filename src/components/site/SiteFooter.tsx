@@ -37,7 +37,8 @@ const TEXTES = {
     nlPlaceholder: 'votre@email.com',
     nlEnvoyer: 'S’inscrire',
     nlMerci: 'Inscription enregistrée. Merci.',
-    espace: 'Espace SIPPEC',
+    mentions: 'Mentions légales',
+    confidentialite: 'Confidentialité',
   },
   en: {
     baseline: 'Ivorian maker of pipes, tanks, paints and plasters, in Yopougon since 2011.',
@@ -63,7 +64,8 @@ const TEXTES = {
     nlPlaceholder: 'your@email.com',
     nlEnvoyer: 'Sign up',
     nlMerci: 'You are signed up. Thank you.',
-    espace: 'SIPPEC staff area',
+    mentions: 'Legal notice',
+    confidentialite: 'Privacy',
   },
 }
 
@@ -156,7 +158,8 @@ export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
                 <IconeReseau nom={r.nom} className="size-[18px]" />
               </a>
             ))}
-            <Link href={chemin(lang, '/espace-sippec')}>{t.espace}</Link>
+            <Link href={chemin(lang, '/mentions-legales')}>{t.mentions}</Link>
+            <Link href={chemin(lang, '/confidentialite')}>{t.confidentialite}</Link>
           </span>
         </div>
       </div>

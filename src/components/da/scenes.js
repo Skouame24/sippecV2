@@ -667,7 +667,7 @@ export function monterCuve(zone, { modele = 'cuve' } = {}) {
   }
 }
 
-/* ---------- Le mur éclaté : parpaing, Crépi, Enduit P77, Fixoprim, Royal ---------- */
+/* ---------- Le mur éclaté : parpaing, Crépi, Fixoprim, Enduit P77, Royal (ordre des fiches P77 et Royal) ---------- */
 
 function texture(largeur, hauteur, dessin) {
   const c = document.createElement('canvas')
@@ -728,8 +728,8 @@ export function monterMur(zone, { surEcart, finale = '#EBC3A1' } = {}) {
   const DEF = [
     { ep: 0.2, couleur: '#A6A8A3', rugosite: 0.95, face: parpaing },
     { ep: 0.05, couleur: '#FFFFFF', rugosite: 1, bosse: grain, carte: mortier },
-    { ep: 0.028, couleur: '#F2F2EE', rugosite: 0.82 },
     { ep: 0.022, couleur: '#E7ECEE', rugosite: 0.9 },
+    { ep: 0.028, couleur: '#F2F2EE', rugosite: 0.82 },
     { ep: 0.022, couleur: finale, rugosite: 0.94 },
   ]
   const pasEscalier = 0.36

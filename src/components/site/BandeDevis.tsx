@@ -6,11 +6,11 @@ import { chemin, type Locale } from '@/i18n/config'
 const T = {
   titre: { fr: 'Un chantier, une quantité\u00a0?', en: 'A project, a quantity?' },
   texte: {
-    fr: 'Décrivez votre besoin, joignez vos plans : le service commercial vous répond sous 24 heures, en Côte d’Ivoire comme à l’export.',
-    en: 'Describe what you need and attach your plans: our sales team answers within 24 hours, in Côte d’Ivoire and for export.',
+    fr: 'Décrivez votre besoin, joignez vos plans : le service commercial vous répond sous 24 heures ouvrées, en Côte d’Ivoire comme à l’export.',
+    en: 'Describe what you need and attach your plans: our sales team answers within 24 working hours, in Côte d’Ivoire and for export.',
   },
   devis: { fr: 'Demander un devis', en: 'Request a quote' },
-  sur: { fr: 'Devis gratuit · Réponse sous 24\u00a0h', en: 'Free quote · Answer within 24 h' },
+  sur: { fr: 'Devis gratuit · Réponse sous 24\u00a0h ouvrées', en: 'Free quote · Answer within 24 working hours' },
   rail: { fr: 'Devis', en: 'Quote' },
 }
 

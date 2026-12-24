@@ -25,6 +25,13 @@ import { Boussole, Calcul, Fleche, Palette, Telephone } from '@/components/vitri
   par univers — le voyage de l'eau, les marques de peinture, la gamme finition rangée comme la brochure.
 */
 
+/** Logos réels des organismes (Bureau Veritas, Eurofins, NI de CODINORM) ; l'ONEP n'a pas de logo livré */
+const LOGOS_CERTIFS: Record<string, string> = {
+  'ISO 9001:2015': '/marques/iso-9001.webp',
+  ACS: '/marques/eurofins.webp',
+  'NI 8501:2017': '/marques/ni-8501.webp',
+}
+
 const A = {
   h1: { fr: 'SIPPEC, fabricant ivoirien de tubes, cuves, peintures et produits de finition', en: 'SIPPEC, Ivorian maker of pipes, tanks, paints and finishing products' },
   region: { fr: 'Nos trois univers', en: 'Our three ranges' },
@@ -85,7 +92,7 @@ const A = {
   etPlafond: { fr: 'Plâtre et moulure', en: 'Plaster and moulding' },
   certifSur: { fr: 'Qualité certifiée', en: 'Certified quality' },
   certifTitre: { fr: 'Quatre certifications, contrôlées par des organismes indépendants.', en: 'Four certifications, checked by independent bodies.' },
-  certifLien: { fr: 'Voir les certificats', en: 'See the certificates' },
+  certifLien: { fr: 'Demander les certificats', en: 'Request the certificates' },
   delivre: { fr: 'Délivrée par', en: 'Issued by' },
   marchesSur: { fr: 'Nos solutions', en: 'Our solutions' },
   marchesTitre1: { fr: 'Des solutions pour bâtir,', en: 'Solutions to build,' },
@@ -197,8 +204,8 @@ const A = {
   reclamAssistant: { fr: 'Me faire guider', en: 'Guide me through it' },
   appelTitre: { fr: 'Nos produits, livrés jusqu’à vous.', en: 'Our products, delivered to you.' },
   appelTexte: {
-    fr: 'Le service commercial établit votre devis sous 24 heures et organise la livraison, en Côte d’Ivoire comme à l’export. Vous pouvez aussi commander chez nos distributeurs.',
-    en: 'Our sales team prepares your quote within 24 hours and arranges delivery, in Côte d’Ivoire and for export. You can also order from our dealers.',
+    fr: 'Le service commercial établit votre devis sous 24 heures ouvrées et organise la livraison, en Côte d’Ivoire comme à l’export. Vous pouvez aussi commander chez nos distributeurs.',
+    en: 'Our sales team prepares your quote within 24 working hours and arranges delivery, in Côte d’Ivoire and for export. You can also order from our dealers.',
   },
   distributeur: { fr: 'Devenir distributeur', en: 'Become a dealer' },
   appeler: { fr: 'Appeler le service commercial', en: 'Call our sales team' },
@@ -285,7 +292,7 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
             <div className="tete">
               <p className="v-sur">{t('certifSur')}</p>
               <h2 id="titre-certifs">{t('certifTitre')}</h2>
-              <Link href={chemin(lang, '/documents')} className="v-lien">
+              <Link href={chemin(lang, '/documents#certificats')} className="v-lien">
                 {t('certifLien')}
                 <span className="fl">
                   <Fleche />
@@ -295,15 +302,13 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
             <ul>
               {certifications.map((c, i) => (
                 <li key={c.nom} className="v-monte" style={{ ['--d' as string]: `${120 + i * 90}ms` }}>
-                  <span className="sceau" aria-hidden="true">
-                    {c.nom.startsWith('ISO') ? (
+                  {/* Le logo de l'organisme quand on l'a ; sinon son sigle, jamais un pictogramme générique */}
+                  <span className={`sceau${LOGOS_CERTIFS[c.nom] ? ' logo' : ' sigle'}`} aria-hidden="true">
+                    {LOGOS_CERTIFS[c.nom] ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src="/marques/iso-9001.webp" alt="" />
+                      <img src={LOGOS_CERTIFS[c.nom]} alt="" />
                     ) : (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z" />
-                        <path d="m8.8 12.2 2.3 2.3 4.3-4.6" />
-                      </svg>
+                      c.organisme
                     )}
                   </span>
                   <b>{c.nom}</b>

@@ -191,7 +191,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
       preparation: PREPARATION_MUR,
       application: 'Thinning: with water\nTools: brush or roller\nFirst coat: thin by 10 to 20%\nSecond coat: thin by 10 to 20%',
     },
-    systeme: ['2 coats of filler paste', '1 coat of Fixoprim', '2 coats of Champion Vinyl'],
+    systeme: ['1 coat of Fixoprim', '2 coats of filler paste', '2 coats of Champion Vinyl'],
   },
   'champion-vinylique-exterieur': {
     nom: 'Champion Vinyl Exterior',
@@ -366,7 +366,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
       application:
         'Ready to use, or thin with water\nTools: filling knives\nApplication: 2 thin, successive coats of P77 filler paste; once dry, sand with very fine abrasive paper for a perfectly smooth finish\nSurfaces: new surfaces, wood and derivatives, plaster and derivatives, plasterboard, all sanded and dusted beforehand\nFiller residue comes off by rubbing once dry; no water is needed',
     },
-    systeme: ['2 coats of filler paste', '1 coat of Fixoprim', '2 coats of vinyl paint'],
+    systeme: ['1 coat of Fixoprim', '2 coats of filler paste', '2 coats of vinyl paint'],
   },
   'enduit-pate-76': {
     nom: 'P76 filler paste',

@@ -9,6 +9,9 @@ import type { Locale } from '@/i18n/config'
 */
 export type Teinte = { code: string; nom: { fr: string; en: string }; hex: string; famille: 'blancs' | 'terres' | 'verts' | 'bleus' | 'vifs' }
 
+/** Passe à true quand le nuancier SIPPEC réel (codes, références Pantone) remplace les teintes de démonstration */
+const NUANCIER_REEL = false
+
 export const TEINTES: Teinte[] = [
   { code: 'SP-0101', nom: { fr: 'Blanc coton', en: 'Cotton white' }, hex: '#f3f0e8', famille: 'blancs' },
   { code: 'SP-0104', nom: { fr: 'Ivoire', en: 'Ivory' }, hex: '#ece3cd', famille: 'blancs' },
@@ -144,9 +147,7 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
         )}
         <span className={`absolute left-5 top-5 flex items-baseline gap-3 ${fonce ? 'text-platre' : 'text-encre'}`}>
           <span className="t-bloc">{teinte.nom[lang]}</span>
-          <span className="num text-[1rem] opacity-75">
-            {teinte.code} ({lang === 'fr' ? 'démo' : 'demo'})
-          </span>
+          <span className="text-[0.9rem] opacity-75">{lang === 'fr' ? 'teinte indicative' : 'indicative colour'}</span>
         </span>
       </div>
 
@@ -176,7 +177,7 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
                 key={x.code}
                 type="button"
                 aria-pressed={x.code === teinte.code}
-                aria-label={`${x.nom[lang]} ${x.code}`}
+                aria-label={x.nom[lang]}
                 title={x.nom[lang]}
                 onClick={() => setTeinte(x)}
                 className={`aspect-square rounded-[2px] cursor-pointer transition-shadow duration-200 ${
@@ -188,20 +189,19 @@ export default function SimulateurCouleurs({ lang, compact = false }: { lang: Lo
           </div>
         </fieldset>
         <dl className="m-0 border-t border-encre">
-          {[
-            ['HEX', teinte.hex.toUpperCase(), true],
-            ['RVB', rgb, true],
-            [t.produit, PRODUIT[surface][aspect], false],
-          ].map(([k, v, chiffre]) => (
+          {/* Codes, HEX et fiche couleur reviendront avec le nuancier réel : une teinte de démonstration ne doit pas pouvoir se commander */}
+          {[[t.produit, PRODUIT[surface][aspect], false]].map(([k, v, chiffre]) => (
             <div key={String(k)} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-2.5 border-b border-trait items-baseline">
               <dt className="text-[14px] second">{k}</dt>
               <dd className={`m-0 text-right ${chiffre ? 'num text-[1.1rem]' : 'font-semibold text-[15px]'}`}>{v}</dd>
             </div>
           ))}
         </dl>
-        <button type="button" onClick={telecharger} className="btn btn-plein self-start">
-          {t.telecharger}
-        </button>
+        {NUANCIER_REEL && (
+          <button type="button" onClick={telecharger} className="btn btn-plein self-start">
+            {t.telecharger}
+          </button>
+        )}
       </div>
     </div>
   )

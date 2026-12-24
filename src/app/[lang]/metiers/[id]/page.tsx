@@ -125,6 +125,8 @@ const L = {
   catalogue: { fr: 'Dans le catalogue', en: 'In the catalogue' },
   cataloguePeinture: { fr: 'Voir tout le catalogue peinture', en: 'See the full paint catalogue' },
   categoriesPeinture: { fr: 'Catégories de la gamme peinture', en: 'Paint range categories' },
+  categoriesPlasturgie: { fr: 'Catégories de la gamme tubes et cuves', en: 'Pipe and tank range categories' },
+  categoriesFinition: { fr: 'Catégories de la gamme plâtres et colles', en: 'Plaster and adhesive range categories' },
   solutions: { fr: 'Par ouvrage', en: 'By application' },
   solutionsTexte: {
     fr: 'Choisissez l’ouvrage : chaque solution liste les produits qui conviennent, avec leur fiche technique.',
@@ -272,8 +274,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/metiers/[i
 /** Teinte de fond et couleur du mot-clé de chaque univers */
 
 /** Textes du composant de gamme filtrable (le libellé de la cote change selon le métier) */
-const textesGamme = (lang: Locale, rendement: string) => ({
-  rayons: L.categoriesPeinture[lang],
+const textesGamme = (lang: Locale, rendement: string, univers: 'peinture' | 'plasturgie' | 'finition' = 'peinture') => ({
+  rayons: (univers === 'plasturgie' ? L.categoriesPlasturgie : univers === 'finition' ? L.categoriesFinition : L.categoriesPeinture)[lang],
   tous: L.tous[lang],
   ou: L.gammeOu[lang],
   partout: L.partout[lang],
@@ -328,6 +330,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
           <HeroPeinture
             image={HERO_PEINTURE.image}
             voile={HERO_PEINTURE.voile}
+            decaler
             video={existsSync(join(process.cwd(), 'public', HERO_PEINTURE.video)) ? HERO_PEINTURE.video : undefined}
             sur={L.heroSur[lang]}
             titre={L.peintureH1[lang]}
@@ -423,7 +426,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
                 titre={tr(v.titre, lang)}
                 texte={tr(v.texte, lang)}
                 produits={cartesChantierDe(v.produits, lang)}
-                tous={L.voirRayon[lang].replace('{n}', String(n))}
+                tous={n > v.produits.length ? L.voirRayon[lang].replace('{n}', String(n)) : undefined}
                 tousHref={`#rayon-${idFamille(v.famille)}`}
                 voir={L.voirProduit[lang]}
                 fond={i % 2 === 0 ? 'gris' : 'blanc'}
@@ -473,7 +476,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
                   cartes={cartesFinition(lang)}
                   rayons={famillesDunUnivers('finition').map(([f]) => ({ id: idFamille(f), nom: nomFamille(f, lang), image: '' }))}
                   filtreLieu={false}
-                  t={textesGamme(lang, L.cote[lang])}
+                  t={textesGamme(lang, L.cote[lang], 'finition')}
                 />
               </div>
             </div>
@@ -542,7 +545,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
                   titre={tr(v.titre, lang)}
                   texte={tr(v.texte, lang)}
                   produits={cartesTubesDe(v.produits, lang)}
-                  tous={L.voirRayon[lang].replace('{n}', String(n))}
+                  tous={n > v.produits.length ? L.voirRayon[lang].replace('{n}', String(n)) : undefined}
                   tousHref={`#rayon-${idFamille(v.famille)}`}
                   voir={L.voirProduit[lang]}
                   fond={i % 2 === 0 ? 'gris' : 'blanc'}
@@ -639,7 +642,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
                   cartes={cartesTubes(lang)}
                   rayons={famillesDunUnivers('plasturgie').map(([f]) => ({ id: idFamille(f), nom: nomFamille(f, lang), image: '' }))}
                   filtreLieu={false}
-                  t={textesGamme(lang, L.cote[lang])}
+                  t={textesGamme(lang, L.cote[lang], 'plasturgie')}
                 />
               </div>
             </div>
@@ -689,7 +692,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
                 titre={tr(v.titre, lang)}
                 texte={tr(v.texte, lang)}
                 produits={cartesDe(v.produits, lang)}
-                tous={L.voirRayon[lang].replace('{n}', String(n))}
+                tous={n > v.produits.length ? L.voirRayon[lang].replace('{n}', String(n)) : undefined}
                 tousHref={`#rayon-${rayon?.id ?? v.rayon}`}
                 voir={L.voirProduit[lang]}
                 fond={i % 2 === 0 ? 'gris' : 'blanc'}

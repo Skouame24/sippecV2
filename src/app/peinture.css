@@ -219,6 +219,14 @@
   .hero-peinture__lien:hover { text-decoration-color: #ffb238; }
   .hero-peinture__bouton:focus-visible, .hero-peinture__lien:focus-visible, .hero-peinture__pause:focus-visible, .hero-peinture__defiler:focus-visible { outline: 3px solid #ffb238; outline-offset: 3px; }
   .hero-peinture__compte { margin: 26px 0 0; color: rgb(255 255 255 / .82); font-size: 13.5px; font-weight: 500; }
+  /* Grand écran : le titre à gauche, le seau décalé à droite, pour que le titre ne passe plus sur les inscriptions du seau */
+  @media (min-width: 1024px) {
+    .hero-peinture { place-items: center start; text-align: left; }
+    .hero-peinture__texte { width: auto; max-width: 640px; margin-left: clamp(72px, 7vw, 120px); }
+    .hero-peinture h1 { margin: 0; max-width: 11ch; }
+    .hero-peinture__actions { justify-content: flex-start; }
+    .hero-peinture[data-decale] .hero-peinture__media img, .hero-peinture[data-decale] .hero-peinture__media video { left: 0; width: 150%; max-width: none; object-position: 50% 50%; }
+  }
   .hero-peinture__defiler { position: absolute; left: 50%; bottom: 28px; display: grid; place-items: center; width: 44px; height: 64px; transform: translateX(-50%); }
   .hero-peinture__defiler span { width: 1px; height: 48px; background: rgb(255 255 255 / .6); transform-origin: top; animation: hero-peinture-trait 2.2s var(--ease-rigide) infinite; }
   @keyframes hero-peinture-trait { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }

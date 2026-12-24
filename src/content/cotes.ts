@@ -31,7 +31,7 @@ export const COTES: Record<string, Cote[]> = {
     c(['4 h minimum', 'avant de recouvrir'], ['4 h minimum', 'before recoating']),
   ],
   fixoprim: [
-    c(['6 à 8 m²/L', 'par couche'], ['6 to 8 m²/L', 'per coat']),
+    c(['6 à 8 m²/kg', 'par couche'], ['6 to 8 m²/kg', 'per coat']),
     c(['30 kg', 'seau plastique'], ['30 kg', 'plastic pail']),
     c(['1 h', 'sec, à 20 °C'], ['1 h', 'dry, at 20 °C']),
   ],

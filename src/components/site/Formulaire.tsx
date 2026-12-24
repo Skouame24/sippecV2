@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 import type { EtatFormulaire } from '@/app/[lang]/formulaires'
+import Link from 'next/link'
 import Depot from './Depot'
 
 /** Mêmes messages que le serveur (formulaires.ts) : l'erreur s'affiche dès qu'on quitte le champ */
@@ -252,6 +253,11 @@ export default function Formulaire({ action, lang, champs, textes, caches = {}, 
           />
           <span>{textes.consentement}</span>
         </label>
+        <p className="aide m-0 ml-8">
+          <Link href={`/${lang}/confidentialite`} className="lien">
+            {lang === 'fr' ? 'Ce que SIPPEC fait de vos informations' : 'What SIPPEC does with your information'}
+          </Link>
+        </p>
         {e.consentement && (
           <Aide id={`${prefixe}-consentement-err`} erreur>
             {e.consentement}

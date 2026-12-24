@@ -63,7 +63,7 @@ export default function CouleursFinitions({
                     key={x.code}
                     type="button"
                     aria-pressed={x.code === teinte.code}
-                    aria-label={`${x.nom[lang]}, ${x.code}`}
+                    aria-label={x.nom[lang]}
                     title={x.nom[lang]}
                     onClick={() => setTeinte(x)}
                     style={{ background: x.hex }}
@@ -77,7 +77,7 @@ export default function CouleursFinitions({
           <span className="couleurs-finitions__pastille" style={{ background: teinte.hex }} aria-hidden="true" />
           <span>
             <small>{t.choisie}</small>
-            <b>{teinte.nom[lang]}</b> <span className="num">{teinte.code}</span>
+            <b>{teinte.nom[lang]}</b>
           </span>
           <Link href={`${simulateur}?teinte=${teinte.code}`} className="btn btn-petit">
             {t.essayer}

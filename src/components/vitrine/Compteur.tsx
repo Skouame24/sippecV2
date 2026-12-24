@@ -20,8 +20,9 @@ export default function Compteur({ valeur, duree = 1600 }: { valeur: string; dur
         io.disconnect()
         const t0 = performance.now()
         const pas = (t: number) => {
-          const p = Math.min(1, (t - t0) / duree)
-          setN(Math.round(cible * (1 - Math.pow(1 - p, 4))))
+          // L'horodatage de la première image peut précéder t0 : sans borne, le compteur affichait un instant un nombre négatif
+          const p = Math.min(1, Math.max(0, (t - t0) / duree))
+          setN(Math.min(cible, Math.max(0, Math.round(cible * (1 - Math.pow(1 - p, 4))))))
           if (p < 1) image = requestAnimationFrame(pas)
         }
         image = requestAnimationFrame(pas)

@@ -20,6 +20,7 @@ export default function HeroPeinture({
   secondHref,
   compte,
   cadrage,
+  decaler,
   voile,
   t,
 }: {
@@ -35,6 +36,8 @@ export default function HeroPeinture({
   compte: string
   /** Point de cadrage de l'image fixe (object-position), quand le sujet n'est pas au centre */
   cadrage?: string
+  /** Grand écran : image décalée vers la droite, quand le sujet passerait sous le titre (le seau de la page Peinture) */
+  decaler?: boolean
   /** Opacité du voile encre sur l'image (0,42 par défaut) : plus fort sur une vidéo claire */
   voile?: number
   t: { pause: string; lecture: string; defiler: string }
@@ -65,7 +68,7 @@ export default function HeroPeinture({
   }
 
   return (
-    <section className="hero-peinture" aria-labelledby="titre-univers" data-rail={sur} data-ton="sombre" data-scene="" style={voile !== undefined ? { ['--voile' as string]: voile } : undefined}>
+    <section className="hero-peinture" aria-labelledby="titre-univers" data-rail={sur} data-ton="sombre" data-scene="" data-decale={decaler || undefined} style={voile !== undefined ? { ['--voile' as string]: voile } : undefined}>
       <div className="hero-peinture__media" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image} alt="" fetchPriority="high" style={cadrage ? { objectPosition: cadrage } : undefined} />

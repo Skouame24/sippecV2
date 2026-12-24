@@ -28,7 +28,7 @@ export default function ScenesPeinture() {
             io.unobserve(e.target)
           }
         }),
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0 },
     )
     document.querySelectorAll('[data-revele]').forEach((el) => io.observe(el))
 

@@ -22,7 +22,8 @@ export function VitrineRayon({
   titre: string
   texte: string
   produits: CartePeinture[]
-  tous: string
+  /** Lien vers le rayon complet ; absent quand tous ses produits sont déjà affichés */
+  tous?: string
   tousHref: string
   voir: string
   fond: 'blanc' | 'gris'
@@ -62,11 +63,13 @@ export function VitrineRayon({
             </li>
           ))}
         </ul>
+        {tous && (
         <p className="vitrine-peinture__tous" data-revele="">
           <a href={tousHref}>
             {tous} <span aria-hidden="true">›</span>
           </a>
         </p>
+        )}
       </div>
     </section>
   )

@@ -72,7 +72,10 @@ export async function envoyerDevis(_prec: EtatDevis, fd: FormData): Promise<Etat
       profil: v('profil') || undefined,
       objet: v('produits') || undefined,
       message: v('besoin').slice(0, 5000),
-      champs: v('surface') ? { surface: `${v('surface')} m²` } : {},
+      champs: {
+        ...(v('metier') && { metier: v('metier').slice(0, 60) }),
+        ...(v('surface') && { surface: `${v('surface')} m²` }),
+      },
     },
     fichiers,
   )

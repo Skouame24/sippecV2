@@ -60,19 +60,16 @@
   .h-cine-barre .fleches button:hover { background: #fff; color: var(--color-encre); box-shadow: none; }
   .h-cine[data-ton='clair'] .h-cine-barre .fleches button:hover { background: var(--color-encre); color: #fff; }
 
-  .h-cine-chiffres { position: relative; z-index: 4; margin-top: -64px; pointer-events: none; }
-  .h-cine-chiffres ul { pointer-events: auto; margin: 0 0 0 auto; padding: clamp(20px, 2vw, 30px) clamp(14px, 1.6vw, 24px); list-style: none; width: min(660px, 100%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 24px; color: #fff; background: var(--color-bleu); animation: leve 1200ms var(--ease-rigide) 700ms both; }
+  /* Le bandeau de chiffres se pose sous le hero : il ne couvre plus les onglets ni les flèches */
+  .h-cine-chiffres { position: relative; z-index: 4; margin-top: clamp(12px, 1.4vw, 20px); pointer-events: none; }
+  .h-cine-chiffres ul { pointer-events: auto; margin: 0; padding: clamp(20px, 2vw, 30px) clamp(14px, 1.6vw, 24px); list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 24px; color: #fff; background: var(--color-bleu); animation: leve 1200ms var(--ease-rigide) 700ms both; }
   .h-cine-chiffres li { padding: 0 clamp(10px, 1.2vw, 18px); border-left: 1px solid rgb(255 255 255 / 0.18); }
   .h-cine-chiffres li:first-child { border-left: 0; }
   .h-cine-chiffres b { display: block; font: 500 clamp(1.35rem, 2vw, 1.95rem)/1 var(--font-titre); letter-spacing: -0.03em; white-space: nowrap; }
   .h-cine-chiffres b small { font-size: 0.55em; letter-spacing: 0; }
   .h-cine-chiffres span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; opacity: 0.78; }
   @media (min-width: 1024px) {
-    .h-cine-barre .onglets { max-width: calc(100% - 660px - 180px); }
-  }
-  @media (max-width: 1023px) {
-    .h-cine-chiffres { margin-top: -36px; }
-    .h-cine-chiffres ul { width: 100%; }
+    .h-cine-barre .onglets { max-width: 760px; }
   }
   @media (max-width: 639px) {
     .h-cine-cadre { height: max(100svh, 600px); }
@@ -328,7 +325,9 @@
 
 /* ══ Troisième passage : système de produits, tuiles, services, final ══ */
 @layer components {
-  .mot-ciel { color: #8fd8ff; }
+  /* Mot en couleur d'un titre : bleu SIPPEC sur fond clair (contraste 7,9:1), bleu ciel seulement sur fond sombre */
+  .mot-ciel { color: var(--color-bleu); }
+  .v-systeme .mot-ciel, [data-ton='sombre'] .mot-ciel { color: #8fd8ff; }
 
   /* ── Système de produits (bord à bord, vidéo au survol) ── */
   .v-systeme { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(620px, 88svh, 860px); color: #fff; overflow: hidden; background: #0b1a2c; }
@@ -977,8 +976,10 @@
   .v-certifs li { display: flex; flex-direction: column; padding: 18px; border-radius: 4px; background: #fff; color: var(--color-encre); box-shadow: inset 0 0 0 1px var(--color-trait); transition: box-shadow 400ms var(--ease-rigide); }
   .v-certifs li:hover { box-shadow: inset 0 0 0 1px var(--color-bleu); }
   .v-certifs .sceau { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--color-ciel); color: var(--color-bleu); overflow: hidden; }
-  .v-certifs .sceau img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-  .v-certifs .sceau svg { width: 28px; height: 28px; }
+  .v-certifs .sceau.logo { width: auto; height: 48px; justify-content: start; border-radius: 0; background: none; }
+  .v-certifs .sceau.logo img { width: auto; max-width: 132px; height: 100%; object-fit: contain; }
+  .v-certifs .sceau.sigle { width: auto; height: 48px; padding: 0 14px; justify-self: start; border-radius: 4px; font: 600 15px/1 var(--font-titre); letter-spacing: 0.08em; }
+  .v-certifs li > .sceau { align-self: flex-start; }
   .v-certifs b { margin-top: 14px; font: 600 1.15rem/1.15 var(--font-titre); letter-spacing: -0.01em; color: var(--color-bleu); }
   .v-certifs .objet { margin-top: 6px; font-size: 13.5px; line-height: 1.4; }
   .v-certifs small { margin-top: auto; padding-top: 10px; font-size: 12.5px; color: var(--color-anthracite); }

@@ -140,8 +140,8 @@ export const VITRINES_TUBES: (Vitrine & { famille: string })[] = [
     sur: { fr: 'Du réseau au robinet', en: 'From mains to tap' },
     titre: { fr: 'Tubes pour l’eau potable', en: 'Pipes for drinking water' },
     texte: {
-      fr: 'PVC-U pression de PN6 à PN25, PEHD PE100 en barres ou en couronnes, PPR pour l’eau chaude et froide : qualité alimentaire certifiée par Eurofins.',
-      en: 'PVC-U pressure pipes from PN6 to PN25, PE100 HDPE in lengths or coils, PPR for hot and cold water: food grade certified by Eurofins.',
+      fr: 'PVC-U pression de PN6 à PN25, PEHD PE100 en barres ou en couronnes, PPR pour l’eau chaude et froide. PVC-U pression et PEHD : qualité alimentaire attestée par Eurofins.',
+      en: 'PVC-U pressure pipes from PN6 to PN25, PE100 HDPE in lengths or coils, PPR for hot and cold water. PVC-U pressure and HDPE: food grade attested by Eurofins.',
     },
     produits: ['pvc-u-pression', 'pehd', 'tubes-ppr'],
   },
@@ -183,10 +183,10 @@ export const VITRINES_TUBES: (Vitrine & { famille: string })[] = [
 /** La signature du site : le marquage réel d'un tube PVC-U (brief, identité) */
 export const MARQUAGE = 'SIPPEC PVC-U 110 × 6,6 PN16 ISO 1452-2:2009 AGRÉMENT ONEP CÔTE D’IVOIRE'
 
-/** Les quatre certifications et agréments (questionnaire, fiches, ancien site) */
+/** Les preuves propres aux tubes : NI 8501 (peinture Royal) reste sur la page Peinture et la page Groupe */
 export const CERTIFS: { nom: string; texte: T }[] = [
   { nom: 'ISO 9001:2015', texte: { fr: 'Management de la qualité', en: 'Quality management' } },
-  { nom: 'ACS', texte: { fr: 'Conformité sanitaire, qualité alimentaire Eurofins', en: 'Sanitary compliance, Eurofins food grade' } },
+  { nom: 'ACS', texte: { fr: 'Conformité sanitaire des tubes PVC-U pression et PEHD (Eurofins)', en: 'Sanitary compliance of PVC-U pressure and HDPE pipes (Eurofins)' } },
   { nom: 'ONEP', texte: { fr: 'Agrément de l’Office national de l’eau potable', en: 'National drinking water office approval' } },
-  { nom: 'NI 8501:2017', texte: { fr: 'Norme ivoirienne', en: 'Ivorian standard' } },
+  { nom: 'ISO 1452-2:2009', texte: { fr: 'Norme des tubes PVC-U pression, imprimée sur chaque tube', en: 'PVC-U pressure pipe standard, printed on every pipe' } },
 ]

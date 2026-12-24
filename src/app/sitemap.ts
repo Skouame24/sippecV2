@@ -17,6 +17,8 @@ const PAGES = [
   '/calculette',
   '/simulateur',
   '/garanties',
+  '/mentions-legales',
+  '/confidentialite',
   '/documents',
   '/academie',
   '/actualites',

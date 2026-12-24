@@ -68,42 +68,46 @@ export default async function Devis({ params }: PageProps<'/[lang]/devis'>) {
     <section className="conteneur pt-7 lg:pt-9 pb-[clamp(72px,9vw,140px)]">
       <Fil label={d.nav.fil} etapes={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} />
       <div className="grille items-start mt-[clamp(32px,5vw,80px)]">
-        <div className="lg:col-span-4 lg:sticky lg:top-24">
-          <p className="sur-page">{L.sur[lang]}</p>
-          <h1 className="t-page m-0">{L.titre[lang]}</h1>
-          <p className="chapo m-0 mt-7">{L.intro[lang]}</p>
+        {/* Sur mobile, le formulaire vient juste sous le titre ; les explications et les téléphones passent après */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24 max-lg:contents">
+          <div className="max-lg:order-1">
+            <p className="sur-page">{L.sur[lang]}</p>
+            <h1 className="t-page m-0">{L.titre[lang]}</h1>
+            <p className="chapo m-0 mt-7">{L.intro[lang]}</p>
+          </div>
+          <div className="max-lg:order-3 max-lg:mt-16">
+            <h2 className="t-titre mt-12 mb-0">{L.etapes[lang]}</h2>
+            <ol className="mt-4 m-0 p-0 list-none border-t border-encre">
+              {[L.e1, L.e2, L.e3].map((t, i) => (
+                <li key={i} className="grid grid-cols-[2.2rem_minmax(0,1fr)] gap-2 py-3.5 border-b border-trait text-[15px]">
+                  <span className="num text-[1.4rem] leading-none text-orange-fonce">{i + 1}</span>
+                  <span>{t[lang]}</span>
+                </li>
+              ))}
+            </ol>
 
-          <h2 className="t-titre mt-12 mb-0">{L.etapes[lang]}</h2>
-          <ol className="mt-4 m-0 p-0 list-none border-t border-encre">
-            {[L.e1, L.e2, L.e3].map((t, i) => (
-              <li key={i} className="grid grid-cols-[2.2rem_minmax(0,1fr)] gap-2 py-3.5 border-b border-trait text-[15px]">
-                <span className="num text-[1.4rem] leading-none text-orange-fonce">{i + 1}</span>
-                <span>{t[lang]}</span>
-              </li>
-            ))}
-          </ol>
-
-          <h2 className="t-titre mt-12 mb-0">{L.direct[lang]}</h2>
-          <dl className="mt-4 m-0 grid gap-4">
-            <div>
-              <dt className="text-[13.5px] second">{L.commercial[lang]}</dt>
-              <dd className="m-0">
-                <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="cible num text-[1.6rem] leading-tight hover:text-orange-fonce">
-                  {contact.commercial}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[13.5px] second">{L.standard[lang]}</dt>
-              <dd className="m-0">
-                <a href={`tel:${contact.standard.replace(/\s/g, '')}`} className="cible num text-[1.6rem] leading-tight hover:text-orange-fonce">
-                  {contact.standard}
-                </a>
-              </dd>
-            </div>
-          </dl>
+            <h2 className="t-titre mt-12 mb-0">{L.direct[lang]}</h2>
+            <dl className="mt-4 m-0 grid gap-4">
+              <div>
+                <dt className="text-[13.5px] second">{L.commercial[lang]}</dt>
+                <dd className="m-0">
+                  <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="cible num text-[1.6rem] leading-tight hover:text-orange-fonce">
+                    {contact.commercial}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[13.5px] second">{L.standard[lang]}</dt>
+                <dd className="m-0">
+                  <a href={`tel:${contact.standard.replace(/\s/g, '')}`} className="cible num text-[1.6rem] leading-tight hover:text-orange-fonce">
+                    {contact.standard}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <div className="lg:col-span-7 lg:col-start-6 max-lg:mt-14">
+        <div className="lg:col-span-7 lg:col-start-6 max-lg:order-2 max-lg:mt-10">
           <Suspense fallback={<FormulaireDevis lang={lang} produits="" destinationInitiale="local" pays={pays} />}>
             <DevisPrerempli lang={lang} pays={pays} fiches={fiches} metiers={metiers} />
           </Suspense>

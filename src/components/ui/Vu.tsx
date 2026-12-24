@@ -29,7 +29,9 @@ export default function Vu<E extends ElementType = 'div'>({ as, seuil = 0.2, mar
           io.disconnect()
         }
       },
-      { threshold: seuil, rootMargin: marge },
+      // Un bloc plus haut que l'écran n'atteint jamais 20 ou 30 % de visibilité : il restait vide.
+      // Le seuil est donc borné à ce que l'écran peut montrer du bloc.
+      { threshold: Math.min(seuil, (window.innerHeight * 0.6) / Math.max(1, el.offsetHeight)), rootMargin: marge },
     )
     io.observe(el)
     return () => io.disconnect()

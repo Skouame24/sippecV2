@@ -38,8 +38,8 @@ export const DIFFERENCES: Difference[] = [
     court: { fr: 'Fabriqué à Yopougon', en: 'Made in Yopougon' },
     titre: { fr: 'Tout sort du complexe de Yopougon.', en: 'Everything comes out of the Yopougon complex.' },
     texte: {
-      fr: 'Production, contrôle, stockage et départ des livraisons : tout ce que vend SIPPEC est fabriqué sur sa plateforme industrielle d’Abidjan, modernisée en 2016 et inaugurée en complexe en 2019.',
-      en: 'Production, testing, storage and dispatch: everything SIPPEC sells is made on its industrial platform in Abidjan, modernised in 2016 and inaugurated as a complex in 2019.',
+      fr: 'Production, contrôle, stockage et départ des livraisons : les tubes, cuves, peintures et plâtres SIPPEC sont fabriqués sur sa plateforme industrielle d’Abidjan, modernisée en 2016 et inaugurée en complexe en 2019.',
+      en: 'Production, testing, storage and dispatch: SIPPEC pipes, tanks, paints and plasters are made on its industrial platform in Abidjan, modernised in 2016 and inaugurated as a complex in 2019.',
     },
     preuves: [
       { valeur: '50 000 m²', legende: { fr: 'de plateforme industrielle', en: 'industrial platform' } },
@@ -81,7 +81,7 @@ export const DIFFERENCES: Difference[] = [
     },
     preuves: [
       { valeur: '72 h', legende: { fr: 'ouvrées pour répondre à une réclamation', en: 'working hours to answer a complaint' } },
-      { valeur: '24 h', legende: { fr: 'pour répondre à une demande de devis', en: 'to answer a quote request' } },
+      { valeur: '24 h', legende: { fr: 'ouvrées pour répondre à une demande de devis', en: 'working hours to answer a quote request' } },
     ],
     visuel: {
       type: 'detoure',

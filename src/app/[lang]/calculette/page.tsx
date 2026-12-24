@@ -61,9 +61,8 @@ export default async function PageCalculette({ params }: PageProps<'/[lang]/calc
         sur={L.sur[lang]}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
-        image="/media/covers/calcul-peinture-cover.webp"
-        format="cote"
       />
+      {/* Pas de photo d'en-tête : l'outil commence dès le premier écran, téléphone compris */}
       <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.outil[lang]} data-rail={L.outil[lang]} data-ton="clair">
         <div className="pt-[clamp(28px,3vw,44px)]">
           <CalculPeinture lang={lang} devis={chemin(lang, '/devis')} />

@@ -47,14 +47,14 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; chapitres: 
         id: 'preparer',
         titre: { fr: 'Préparer le mur', en: 'Prepare the wall' },
         texte: {
-          fr: 'Reboucher, lisser, puis fixer le support avant de peindre : la peinture tient d’abord grâce à ce qu’il y a dessous.',
-          en: 'Fill, smooth, then seal the surface before painting: paint holds first thanks to what lies beneath.',
+          fr: 'Fixer le support, reboucher et lisser, puis peindre : la peinture tient d’abord grâce à ce qu’il y a dessous.',
+          en: 'Seal the surface, fill and smooth, then paint: paint holds first thanks to what lies beneath.',
         },
         scenes: [
           { src: s('renovation-enduit'), titre: { fr: 'Enduire un mur fissuré', en: 'Skimming a cracked wall' }, cadrage: '72% 50%' },
           { src: s('chantier-maison'), titre: { fr: 'Une façade neuve, avant la peinture', en: 'A new façade, before painting' }, cadrage: '50% 45%' },
         ],
-        produits: ['enduit-pate-77', 'fixoprim'],
+        produits: ['fixoprim', 'enduit-pate-77'],
       },
       {
         id: 'interieur',
@@ -186,8 +186,8 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; chapitres: 
         id: 'maison',
         titre: { fr: 'Toute la maison', en: 'The whole house' },
         texte: {
-          fr: 'Cloisons, plâtres, colles et crépi pour un même chantier : décrivez-le, un commercial vous répond sous 24 heures.',
-          en: 'Partitions, plasters, adhesives and render for one site: describe it, a sales rep answers within 24 hours.',
+          fr: 'Cloisons, plâtres, colles et crépi pour un même chantier : décrivez-le, un commercial vous répond sous 24 heures ouvrées.',
+          en: 'Partitions, plasters, adhesives and render for one site: describe it, a sales rep answers within 24 working hours.',
         },
         scenes: [{ src: s('chantier-equipe'), titre: { fr: 'Une maison neuve, jusqu’aux finitions', en: 'A new house, down to the finishes' }, cadrage: '70% 45%' }],
         produits: [],

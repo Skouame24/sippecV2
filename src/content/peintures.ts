@@ -89,19 +89,19 @@ export const SUPPORTS: Support[] = [
     question: { fr: 'Salon, chambre, bureau, couloir', en: 'Living room, bedroom, office, hallway' },
     image: '/media/peinture/scenes/murs.webp',
     texte: {
-      fr: 'Un mur lisse, une impression, puis deux couches de vinylique : mat pour masquer les défauts, satiné pour lessiver.',
-      en: 'A smooth wall, a primer, then two coats of vinyl paint: matt to hide flaws, satin to wash.',
+      fr: 'Une impression, un enduit de lissage, puis deux couches de vinylique : mat pour masquer les défauts, satiné pour lessiver.',
+      en: 'A primer, a smoothing filler, then two coats of vinyl paint: matt to hide flaws, satin to wash.',
     },
     couches: [
+      {
+        role: IMPRIMER,
+        texte: { fr: 'Fixer le fond, une couche diluée', en: 'Seal the surface, one thinned coat' },
+        produits: ['fixoprim'],
+      },
       {
         role: PREPARER,
         texte: { fr: 'Reboucher et lisser le mur', en: 'Fill and smooth the wall' },
         produits: ['enduit-pate-77', 'enduit-pate-76'],
-      },
-      {
-        role: IMPRIMER,
-        texte: { fr: 'Fixer le fond avant la peinture vinylique', en: 'Seal the surface before vinyl paint' },
-        produits: ['fixoprim'],
       },
       {
         role: FINIR,

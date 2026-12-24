@@ -183,7 +183,7 @@ export const engagements: { nom: T; texte: T }[] = [
   },
   {
     nom: { fr: 'Services', en: 'Service' },
-    texte: { fr: 'Un interlocuteur commercial, les fiches techniques en ligne, une réponse sous 24 heures.', en: 'A sales contact, data sheets online, an answer within 24 hours.' },
+    texte: { fr: 'Un interlocuteur commercial, les fiches techniques en ligne, une réponse sous 24 heures ouvrées.', en: 'A sales contact, data sheets online, an answer within 24 working hours.' },
   },
 ]
 

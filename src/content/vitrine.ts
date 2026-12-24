@@ -412,11 +412,11 @@ export const SERVICES_SIPPEC: ServiceSippec[] = [
   {
     id: 'commercial',
     geste: { fr: 'Vous appelez', en: 'You call' },
-    accroche: { fr: 'Un commercial vous répond sous 24 heures.', en: 'A sales contact answers within 24 hours.' },
+    accroche: { fr: 'Un commercial vous répond sous 24 heures ouvrées.', en: 'A sales contact answers within 24 working hours.' },
     image: '/media/covers/service-commerciale-cover.webp',
-    preuve: { valeur: { fr: '24 h', en: '24 h' }, legende: { fr: 'pour répondre à votre demande', en: 'to answer your request' } },
+    preuve: { valeur: { fr: '24 h', en: '24 h' }, legende: { fr: 'ouvrées pour répondre à votre demande', en: 'working hours to answer your request' } },
     nom: { fr: 'Un interlocuteur commercial', en: 'A dedicated sales contact' },
-    texte: { fr: 'Un commercial suit votre demande, du devis à la livraison. Réponse sous 24 heures, en Côte d’Ivoire comme à l’export.', en: 'A sales contact follows your request from quote to delivery. Answer within 24 hours, in Côte d’Ivoire and for export.' },
+    texte: { fr: 'Un commercial suit votre demande, du devis à la livraison. Réponse sous 24 heures ouvrées, en Côte d’Ivoire comme à l’export.', en: 'A sales contact follows your request from quote to delivery. Answer within 24 working hours, in Côte d’Ivoire and for export.' },
     lien: { fr: 'Demander un devis', en: 'Request a quote' },
     href: '/devis',
   },
@@ -558,7 +558,7 @@ export const MARCHES: Marche[] = [
     id: 'tertiaire',
     nom: { fr: 'Immeubles et bureaux', en: 'Buildings and offices' },
     texte: { fr: 'Cloisons Plakivoire, colles à carreaux et peintures de façade pour les grands chantiers.', en: 'Plakivoire partitions, tile adhesives and façade paints for large sites.' },
-    href: '/solutions/exterieur',
+    href: '/metiers/finition',
     image: '/media/scenes/placo-bureau.webp',
   },
   {
@@ -572,7 +572,7 @@ export const MARCHES: Marche[] = [
     id: 'pros',
     nom: { fr: 'Professionnels du bâtiment', en: 'Building professionals' },
     texte: { fr: 'Artisans, entreprises et distributeurs : formation à l’Académie, devis et livraison.', en: 'Tradespeople, contractors and dealers: Academy training, quotes and delivery.' },
-    href: '/espace-sippec',
+    href: '/devis',
     image: '/media/covers/offre-cover.webp',
   },
 ]
