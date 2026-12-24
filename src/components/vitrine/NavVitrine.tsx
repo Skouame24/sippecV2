@@ -31,8 +31,8 @@ type Props = {
   lang: Locale
   univers: UniversNav[]
   services: LienNav[]
-  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string }
-  textes: { groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
+  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; reclamation: string }
+  textes: { groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
   langue: { court: string; label: string }
 }
 
@@ -133,14 +133,8 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           <img src="/marque/logo-sippec.svg" alt="" width={132} height={34} className="logo h-[36px] w-auto" />
         </Link>
 
-        <nav aria-label={textes.principale} className="max-[1180px]:hidden">
+        <nav aria-label={textes.principale} className="max-[1279px]:hidden">
           <ul className="v-nav">
-            <li onMouseEnter={() => survol(null)}>
-              <Link href={liens.accueil} aria-current={pathname === liens.accueil ? 'page' : undefined}>
-                {textes.accueilNav}
-                {pathname === liens.accueil && <Trait />}
-              </Link>
-            </li>
             {univers.map((u) => (
               <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
                 {/* Le nom mène à la page du métier ; le survol (ou la flèche) déplie le menu */}
@@ -178,6 +172,13 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
                 {actif(liens.contact) && <Trait />}
               </Link>
             </li>
+            {/* La réclamation produit, toujours visible : elle mène au service qualité (page Contact) */}
+            <li onMouseEnter={() => survol(null)}>
+              <Link href={liens.reclamation} className="v-nav-reclamation">
+                <Bouclier />
+                {textes.reclamation}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -204,7 +205,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           </Link>
           <button
             type="button"
-            className="burger min-[1181px]:hidden grid place-items-center size-11 rounded-full hover:bg-nuage"
+            className="burger min-[1280px]:hidden grid place-items-center size-11 rounded-full hover:bg-nuage"
             aria-expanded={tiroir}
             aria-controls="v-tiroir"
             aria-label={tiroir ? textes.fermer : textes.menu}
@@ -217,7 +218,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
 
       {/* Panneau d'un univers ou des services */}
       {ouvert && (
-        <div id="v-menu" className="v-menu max-[1180px]:hidden" onMouseEnter={() => survol(ouvert)}>
+        <div id="v-menu" className="v-menu max-[1279px]:hidden" onMouseEnter={() => survol(ouvert)}>
           {panneauUnivers ? (
             <div className="v-conteneur colonnes">
               <div>
@@ -328,6 +329,15 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
                   {textes.contact}
                 </Link>
               </li>
+              <li className="border-b border-trait">
+                <Link href={liens.reclamation} className="flex items-center gap-3 py-5 text-[1.4rem] tracking-[-0.02em] text-orange-fonce">
+                  <Bouclier />
+                  <span>
+                    {textes.reclamation}
+                    <small className="block mt-1 text-[14px] tracking-normal text-anthracite">{textes.reclamationTexte}</small>
+                  </span>
+                </Link>
+              </li>
             </ul>
             <div className="mt-8 flex items-center gap-3">
               <Link href={liens.devis} className="btn flex-1">
@@ -339,5 +349,14 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
         </div>
       )}
     </header>
+  )
+}
+
+/** Bouclier de la réclamation (service qualité) */
+function Bouclier() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[17px] shrink-0" aria-hidden="true">
+      <path d="M12 3.5 19.5 6v5.6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6Z M12 8v4.6 M12 15.6v.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
   )
 }

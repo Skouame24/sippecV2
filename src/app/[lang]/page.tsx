@@ -16,6 +16,7 @@ import VoyageEau from '@/components/vitrine/VoyageEau'
 import Compteur from '@/components/vitrine/Compteur'
 import SystemeProduits from '@/components/vitrine/SystemeProduits'
 import VideoAuto from '@/components/site/VideoAuto'
+import BoutonReclamation from '@/components/site/BoutonReclamation'
 import { Boussole, Calcul, Fleche, Palette, Telephone } from '@/components/vitrine/Icones'
 
 /*
@@ -186,6 +187,14 @@ const A = {
     en: 'Sales, technical, logistics, training: every SIPPEC department works with yours, from the first quote to the end of the job.',
   },
   appelSur: { fr: 'Commander SIPPEC', en: 'Order from SIPPEC' },
+  reclamSur: { fr: 'Service qualité', en: 'Quality team' },
+  reclamTitre: { fr: 'Un problème avec un produit SIPPEC ?', en: 'A problem with a SIPPEC product?' },
+  reclamTexte: {
+    fr: 'Signalez-le au service qualité : vous recevez un numéro R-… et une réponse sous 72 heures ouvrées.',
+    en: 'Report it to the quality team: you get an R-… number and an answer within 72 working hours.',
+  },
+  reclamBouton: { fr: 'Faire une réclamation', en: 'Make a claim' },
+  reclamAssistant: { fr: 'Me faire guider', en: 'Guide me through it' },
   appelTitre: { fr: 'Nos produits, livrés jusqu’à vous.', en: 'Our products, delivered to you.' },
   appelTexte: {
     fr: 'Le service commercial établit votre devis sous 24 heures et organise la livraison, en Côte d’Ivoire comme à l’export. Vous pouvez aussi commander chez nos distributeurs.',
@@ -609,6 +618,25 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
               <b>{t('simulateur')}</b>
               <span>{t('simuTexte')}</span>
             </Link>
+          </div>
+          {/* Réclamation : visible dès l'accueil, le service qualité répond sous 72 h ouvrées */}
+          <div className="v-reclam v-monte" style={{ ['--d' as string]: '120ms' }}>
+            <span className="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3.5 19.5 6v5.6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6Z M12 8v4.6 M12 15.6v.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <p className="sur">{t('reclamSur')}</p>
+              <h3 className="titre">{t('reclamTitre')}</h3>
+              <p className="texte">{t('reclamTexte')}</p>
+            </div>
+            <div className="actions">
+              <Link href={chemin(lang, '/contact#reclamation')} className="btn btn-orange">
+                {t('reclamBouton')}
+              </Link>
+              <BoutonReclamation className="btn btn-sur-nuit">{t('reclamAssistant')}</BoutonReclamation>
+            </div>
           </div>
         </Vu>
       </section>

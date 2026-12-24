@@ -2,7 +2,10 @@
 
 import { useSearchParams } from 'next/navigation'
 import type { Locale } from '@/i18n/config'
-import FormulaireDevis, { type Rendement } from './FormulaireDevis'
+import FormulaireDevis, { type MetierDevis, type Rendement } from './FormulaireDevis'
+
+const metierDe = (v: string | null): MetierDevis | undefined =>
+  v === 'plasturgie' || v === 'peinture' || v === 'finition' ? v : undefined
 
 export type FicheDevis = { nom: string; rendement?: Rendement; plasturgie: boolean }
 
@@ -34,7 +37,8 @@ export default function DevisPrerempli({
       destinationInitiale={sp.get('destination') === 'export' ? 'export' : 'local'}
       pays={pays}
       rendement={p?.rendement}
-      surfaceUtile={p ? !p.plasturgie : u ? !u.plasturgie : true}
+      surfaceUtile={p ? !p.plasturgie : undefined}
+      metierInitial={u ? metierDe(sp.get('metier')) : p?.plasturgie ? 'plasturgie' : undefined}
     />
   )
 }

@@ -18,6 +18,8 @@ const TEXTES = {
     fermer: 'Fermer le menu',
     accueil: 'SIPPEC, accueil',
     accueilNav: 'Accueil',
+    reclamation: 'Réclamation',
+    reclamationTexte: 'Un problème avec un produit : réponse sous 72 h ouvrées',
     principale: 'Navigation principale',
     servicesIntro: 'Choisir, calculer, se former : nos outils vous accompagnent du devis au chantier.',
     tout: 'Toute la gamme',
@@ -37,6 +39,8 @@ const TEXTES = {
     fermer: 'Close the menu',
     accueil: 'SIPPEC, home',
     accueilNav: 'Home',
+    reclamation: 'Claims',
+    reclamationTexte: 'A problem with a product: answer within 72 working hours',
     principale: 'Main navigation',
     servicesIntro: 'Choose, calculate, get trained: our tools support you from quote to job site.',
     tout: 'The whole range',
@@ -91,6 +95,7 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
         contact: chemin(lang, '/contact'),
         devis: chemin(lang, '/devis'),
         produits: chemin(lang, '/produits'),
+        reclamation: chemin(lang, '/contact#reclamation'),
       }}
     />
   )

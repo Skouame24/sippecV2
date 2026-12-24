@@ -511,6 +511,23 @@
   .v-outil { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 22px; border-radius: 22px; background: var(--color-nuage); color: var(--color-encre); text-decoration: none; transition: background-color 400ms, transform 500ms var(--ease-rigide); }
   .v-outil:hover { background: var(--color-ciel); transform: translateY(-3px); }
   .v-outil .ic { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: #fff; color: var(--color-bleu); }
+  /* Bandeau réclamation de l'accueil : un seul accent, l'orange du bouton */
+  .v-reclam { margin-top: 12px; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px 24px; align-items: center; padding: clamp(22px, 2.6vw, 32px); border-radius: 22px; background: var(--color-encre); color: #fff; }
+  .v-reclam .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: rgb(255 255 255 / 0.08); color: var(--color-orange); }
+  .v-reclam .ic svg { width: 26px; height: 26px; }
+  .v-reclam .sur { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.62); }
+  .v-reclam .titre { margin: 0; font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1.05 var(--font-titre); }
+  .v-reclam .texte { margin: 8px 0 0; color: rgb(255 255 255 / 0.78); max-width: 58ch; }
+  .v-reclam .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 1023px) {
+    .v-reclam { grid-template-columns: 48px minmax(0, 1fr); }
+    .v-reclam .ic { width: 48px; height: 48px; align-self: start; }
+    .v-reclam .actions { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) {
+    .v-reclam { grid-template-columns: minmax(0, 1fr); }
+    .v-reclam .actions .btn { flex: 1 1 auto; justify-content: center; }
+  }
   .v-outil .ic svg { width: 22px; height: 22px; }
   .v-outil b { font: 500 17px/1.2 var(--font-titre); }
   .v-outil > span:last-child { font-size: 14px; line-height: 1.4; color: var(--color-anthracite); }

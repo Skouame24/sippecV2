@@ -48,7 +48,42 @@ const L = {
   serviceExport: { fr: 'Export', en: 'Export' },
   autre: { fr: 'Faire une autre demande', en: 'Make another request' },
   erreurs: { fr: 'Le formulaire contient des erreurs : corrigez les champs signalés.', en: 'Some fields need fixing: see the messages below.' },
+  etape: { fr: 'Étape', en: 'Step' },
+  sur: { fr: 'sur', en: 'of' },
+  continuer: { fr: 'Continuer', en: 'Continue' },
+  retour: { fr: 'Retour', en: 'Back' },
+  modifier: { fr: 'Modifier ma demande', en: 'Edit my request' },
+  nonPrecise: { fr: 'non précisé', en: 'not given' },
+  aucun: { fr: 'aucun', en: 'none' },
+  fichiersTitre: { fr: 'Fichiers', en: 'Files' },
+  progression: { fr: 'Progression de la demande', en: 'Request progress' },
+  consentementRequis: { fr: 'Cochez la case pour que SIPPEC puisse vous répondre.', en: 'Tick the box so SIPPEC can answer you.' },
 }
+
+/** Les quatre étapes : une seule question à la fois */
+const ETAPES = {
+  fr: [
+    { court: 'Métier', titre: 'Pour quel métier ?', texte: 'Choisissez ce que vous cherchez, puis le lieu de livraison.' },
+    { court: 'Besoin', titre: 'Que vous faut-il ?', texte: 'Produits, quantités, chantier : écrivez ce que vous savez déjà, le commercial complète avec vous.' },
+    { court: 'Coordonnées', titre: 'Comment vous joindre ?', texte: 'Le commercial vous rappelle sous 24 heures ouvrées.' },
+    { court: 'Envoi', titre: 'Vérifiez et envoyez', texte: 'Relisez votre demande : vous recevrez un numéro D-… à garder.' },
+  ],
+  en: [
+    { court: 'Trade', titre: 'Which trade?', texte: 'Choose what you are looking for, then the delivery location.' },
+    { court: 'Need', titre: 'What do you need?', texte: 'Products, quantities, project: write what you already know, the sales rep fills in the rest with you.' },
+    { court: 'Details', titre: 'How can we reach you?', texte: 'A sales rep calls you back within 24 working hours.' },
+    { court: 'Send', titre: 'Check and send', texte: 'Read your request again: you will receive a D-… number to keep.' },
+  ],
+}
+
+/** Les métiers proposés à la première étape (mêmes visuels que les pages métier) */
+const METIERS = [
+  { id: 'plasturgie', fr: 'Tubes et cuves', en: 'Pipes and tanks', image: '/media/tubes/hero.webp' },
+  { id: 'peinture', fr: 'Peintures', en: 'Paints', image: '/media/repli/univers-peinture.webp' },
+  { id: 'finition', fr: 'Plâtres et colles', en: 'Plasters and adhesives', image: '/media/finition/batisseurs.webp' },
+  { id: 'plusieurs', fr: 'Plusieurs métiers', en: 'Several trades', image: '' },
+] as const
+export type MetierDevis = (typeof METIERS)[number]['id']
 
 const MSG = {
   fr: {
@@ -129,7 +164,8 @@ export default function FormulaireDevis({
   destinationInitiale,
   pays,
   rendement,
-  surfaceUtile = true,
+  surfaceUtile,
+  metierInitial,
 }: {
   lang: Locale
   produits: string
@@ -138,6 +174,8 @@ export default function FormulaireDevis({
   rendement?: Rendement
   /** Surface à traiter : utile pour une peinture ou un enduit, pas pour un tube */
   surfaceUtile?: boolean
+  /** Métier déjà connu (lien « Demander un devis » d'une page métier ou d'une fiche produit) */
+  metierInitial?: MetierDevis
 }) {
   const [etat, action, enCours] = useActionState(envoyerDevis, initial)
   const [cle, setCle] = useState(0)
@@ -154,6 +192,15 @@ export default function FormulaireDevis({
   const conf = useRef<HTMLDivElement>(null)
   const m = MSG[lang]
   const [paysChoisi, setPaysChoisi] = useState(pays[0]?.nom ?? '')
+  const [etape, setEtape] = useState(0)
+  const [atteinte, setAtteinte] = useState(0)
+  const [metier, setMetier] = useState<MetierDevis | ''>(metierInitial ?? '')
+  const [recap, setRecap] = useState<[string, string][]>([])
+  const [consenti, setConsenti] = useState(false)
+  const titreEtape = useRef<HTMLHeadingElement>(null)
+  const premierRendu = useRef(true)
+  // Surface à traiter : pour une peinture ou un enduit, pas pour un tube
+  const surfaceVisible = surfaceUtile ?? metier !== 'plasturgie'
   const regleDe = (dest: 'local' | 'export', nomPays: string) => {
     if (dest === 'local') return REGLES.local
     const indicatif = pays.find((p) => p.nom === nomPays)?.indicatif
@@ -175,11 +222,26 @@ export default function FormulaireDevis({
     if (confirme) conf.current?.focus()
   }, [confirme])
 
-  // Envoi refusé : le curseur va sur le premier champ à corriger, comme les autres formulaires du site
+  // Envoi refusé : retour à l'étape du premier champ à corriger, le curseur s'y place
   useEffect(() => {
     if (etat.ok || !Object.keys(etat.erreurs).length) return
-    formulaire.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    const e = etat.erreurs as Record<string, string | undefined>
+    const cible = e.besoin || e.fichiers ? 1 : e.nom || e.email || e.telephone ? 2 : 3
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- l'étape affichée suit la réponse du serveur
+    setEtape(cible)
+    requestAnimationFrame(() => formulaire.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
   }, [etat])
+
+  // Changement d'étape : le titre reçoit le focus (clavier, lecteurs d'écran) et le formulaire revient en vue
+  useEffect(() => {
+    if (premierRendu.current) {
+      premierRendu.current = false
+      return
+    }
+    titreEtape.current?.focus({ preventScroll: true })
+    const haut = formulaire.current?.getBoundingClientRect().top ?? 0
+    if (haut < 80) window.scrollBy({ top: haut - 120, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [etape])
 
   const marquer = (nom: string, e: Etat, msg?: string) => setLocaux((x) => ({ ...x, [nom]: { etat: e, msg } }))
   const etatDe = (nom: string): Etat => (serveur[nom as keyof typeof serveur] ? 'erreur' : (locaux[nom]?.etat ?? ''))
@@ -250,6 +312,9 @@ export default function FormulaireDevis({
               setLocaux({})
               setTel('')
               setSurface('')
+              setEtape(0)
+              setAtteinte(0)
+              setConsenti(false)
             }}
           >
             {L.autre[lang]}
@@ -260,77 +325,328 @@ export default function FormulaireDevis({
   }
 
   const nbErreurs = Object.keys(serveur).length
-  const titreBloc = 't-bloc m-0 mb-6 p-0'
+  const etapes = ETAPES[lang]
+  const champ = (nom: string) => formulaire.current?.elements.namedItem(nom) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null
+  const valeur = (nom: string) => (champ(nom)?.value ?? '').trim()
+
+  /** Vérifie une étape ; renvoie faux et place le curseur sur le premier champ à corriger */
+  const valider = (k: number) => {
+    const fautifs: string[] = []
+    if (k === 1) {
+      if (valeur('besoin').length < 10) {
+        marquer('besoin', 'erreur', m.besoin)
+        fautifs.push('besoin')
+      }
+      if (surfaceVisible && surface && !surfaceValide) fautifs.push('surface')
+    }
+    if (k === 2) {
+      if (!valeur('nom')) {
+        marquer('nom', 'erreur', m.nom)
+        fautifs.push('nom')
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valeur('email'))) {
+        marquer('email', 'erreur', m.email)
+        fautifs.push('email')
+      }
+      if (tel.replace(/\D/g, '').length < regle.min) {
+        verifTel(tel, true)
+        fautifs.push('telephone')
+      }
+    }
+    if (fautifs.length) champ(fautifs[0])?.focus()
+    return !fautifs.length
+  }
+
+  const resume = (): [string, string][] => {
+    const choisi = METIERS.find((x) => x.id === metier)
+    return [
+      [etapes[0].court, `${choisi ? choisi[lang] : L.nonPrecise[lang]} · ${destination === 'local' ? L.ci[lang] : `${L.export[lang]} (${paysChoisi})`}`],
+      [L.produits[lang], valeur('produits') || L.nonPrecise[lang]],
+      ...(surfaceVisible && surface ? ([[L.surface[lang], `${surface} m²`]] as [string, string][]) : []),
+      [L.besoin[lang], valeur('besoin')],
+      [L.fichiersTitre[lang], fichiers.length ? fichiers.map((f) => f.name).join(', ') : L.aucun[lang]],
+      [L.nom[lang], [valeur('nom'), valeur('societe')].filter(Boolean).join(', ')],
+      [L.email[lang], valeur('email')],
+      [L.telephone[lang], `${regle.prefixe} ${tel}`.trim()],
+    ]
+  }
+
+  /** Change d'étape ; en avançant, chaque étape franchie doit être valide */
+  const aller = (k: number) => {
+    for (let i = etape; i < k; i++) {
+      if (!valider(i)) {
+        setEtape(i)
+        return
+      }
+    }
+    if (k === 3) setRecap(resume())
+    setEtape(k)
+    setAtteinte((x) => Math.max(x, k))
+  }
 
   return (
     <form
       ref={formulaire}
       key={cle}
       noValidate
-      className="grid gap-[clamp(40px,5vw,64px)]"
+      className="devis-parcours"
       onSubmit={(ev) => {
         ev.preventDefault()
+        if (etape < 3) return aller(etape + 1)
+        if (!consenti) return marquer('consentement', 'erreur', L.consentementRequis[lang])
         const fd = new FormData(ev.currentTarget)
         fd.delete('fichiers')
         fichiers.forEach((f) => fd.append('fichiers', f))
         if (tel) fd.set('telephone', `${regle.prefixe} ${tel}`)
+        const choisi = METIERS.find((x) => x.id === metier)
+        if (!valeur('produits') && choisi && choisi.id !== 'plusieurs') fd.set('produits', choisi[lang])
         startTransition(() => action(fd))
       }}
     >
       <input type="hidden" name="lang" value={lang} />
+
+      {/* La progression : quatre étapes ; on revient d'un clic sur une étape déjà vue */}
+      <nav aria-label={L.progression[lang]} className="devis-progression" style={{ ['--p' as string]: etape / 3 }}>
+        <span className="regle" aria-hidden="true">
+          <span />
+        </span>
+        <ol>
+          {etapes.map((e, k) => (
+            <li key={e.court}>
+              <button type="button" aria-current={k === etape ? 'step' : undefined} data-fait={k < etape ? '' : undefined} disabled={k > atteinte} onClick={() => aller(k)}>
+                <span className="pastille" aria-hidden="true">
+                  {k < etape ? (
+                    <svg viewBox="0 0 18 18" className="size-3.5">
+                      <path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.4" />
+                    </svg>
+                  ) : (
+                    k + 1
+                  )}
+                </span>
+                <span className="libelle">{e.court}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div className="devis-tete" key={`tete-${etape}`}>
+        <p className="devis-compte">
+          {L.etape[lang]} {etape + 1} {L.sur[lang]} 4
+        </p>
+        <h2 ref={titreEtape} tabIndex={-1} className="t-section m-0 outline-none">
+          {etapes[etape].titre}
+        </h2>
+        <p className="m-0 mt-3 second max-w-[56ch]">{etapes[etape].texte}</p>
+      </div>
+
       {nbErreurs > 0 && (
         <p role="alert" className="m-0 border-l-4 border-alerte pl-4 py-2 text-alerte font-semibold">
           {L.erreurs[lang]}
         </p>
       )}
 
-      <div className="grid gap-5">
-        <fieldset className="destination">
-          <legend>{L.ou[lang]}</legend>
-          {(['local', 'export'] as const).map((v) => (
-            <label key={v}>
-              <input
-                type="radio"
-                name="destination"
-                value={v}
-                checked={destination === v}
-                onChange={() => {
-                  setDestination(v)
-                  if (tel) verifTel(tel, true, regleDe(v, paysChoisi))
-                }}
-              />
-              <span>{v === 'local' ? L.ci[lang] : L.export[lang]}</span>
+      {/* ── Étape 1 : le métier et la livraison ── */}
+      <div className="devis-etape" hidden={etape !== 0}>
+        <fieldset className="devis-metiers">
+          <legend className="sr-only">{etapes[0].titre}</legend>
+          {METIERS.map((x) => (
+            <label key={x.id}>
+              <input type="radio" name="metier" value={x.id} checked={metier === x.id} onChange={() => setMetier(x.id)} />
+              <span className="carte">
+                {x.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={x.image} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span className="plusieurs" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                <span className="nom">{x[lang]}</span>
+              </span>
             </label>
           ))}
         </fieldset>
-        {destination === 'export' && (
-          <div className="champ max-w-sm">
-            <label htmlFor="pays">{L.pays[lang]}</label>
-            <span className="saisie">
-              <select
-                id="pays"
-                name="pays"
-                value={paysChoisi}
-                onChange={(e) => {
-                  const v = e.currentTarget.value
-                  setPaysChoisi(v)
-                  if (tel) verifTel(tel, true, regleDe('export', v))
-                }}
-              >
-                {pays.map((p) => (
-                  <option key={p.nom} value={p.nom}>
-                    {p.nom}
-                  </option>
-                ))}
-                <option value={lang === 'fr' ? 'Autre pays' : 'Other country'}>{lang === 'fr' ? 'Autre pays' : 'Other country'}</option>
-              </select>
-            </span>
-          </div>
-        )}
+        <div className="grid gap-5 mt-[clamp(28px,3vw,40px)]">
+          <fieldset className="destination">
+            <legend>{L.ou[lang]}</legend>
+            {(['local', 'export'] as const).map((v) => (
+              <label key={v}>
+                <input
+                  type="radio"
+                  name="destination"
+                  value={v}
+                  checked={destination === v}
+                  onChange={() => {
+                    setDestination(v)
+                    if (tel) verifTel(tel, true, regleDe(v, paysChoisi))
+                  }}
+                />
+                <span>{v === 'local' ? L.ci[lang] : L.export[lang]}</span>
+              </label>
+            ))}
+          </fieldset>
+          {destination === 'export' && (
+            <div className="champ max-w-sm">
+              <label htmlFor="pays">{L.pays[lang]}</label>
+              <span className="saisie">
+                <select
+                  id="pays"
+                  name="pays"
+                  value={paysChoisi}
+                  onChange={(e) => {
+                    const v = e.currentTarget.value
+                    setPaysChoisi(v)
+                    if (tel) verifTel(tel, true, regleDe('export', v))
+                  }}
+                >
+                  {pays.map((p) => (
+                    <option key={p.nom} value={p.nom}>
+                      {p.nom}
+                    </option>
+                  ))}
+                  <option value={lang === 'fr' ? 'Autre pays' : 'Other country'}>{lang === 'fr' ? 'Autre pays' : 'Other country'}</option>
+                </select>
+              </span>
+            </div>
+          )}
+        </div>
       </div>
 
-      <fieldset className="m-0 p-0 border-0 grid gap-x-[var(--gouttiere)] gap-y-7 sm:grid-cols-2">
-        <legend className={titreBloc}>{L.vous[lang]}</legend>
+      {/* ── Étape 2 : le besoin ── */}
+      <div className="devis-etape grid gap-y-7" hidden={etape !== 1}>
+        <div className="champ">
+          <label htmlFor="produits">
+            {L.produits[lang]} <span className="facultatif">({L.facultatif[lang]})</span>
+          </label>
+          <span className="saisie">
+            <input id="produits" name="produits" defaultValue={produits} aria-describedby="produits-aide" />
+          </span>
+          <Aide id="produits-aide" etat="">
+            {L.produitsAide[lang]}
+          </Aide>
+        </div>
+        {surfaceVisible && (
+          <div className="champ max-w-xl" data-etat={etatSurface || undefined}>
+            <label htmlFor="surface">
+              {L.surface[lang]} <span className="facultatif">({L.facultatif[lang]})</span>
+            </label>
+            <span className="saisie grande max-w-xs">
+              <input
+                id="surface"
+                name="surface"
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder="120"
+                value={surface}
+                onChange={(e) => setSurface(e.currentTarget.value)}
+                aria-invalid={etatSurface === 'erreur'}
+                aria-describedby="surface-aide"
+              />
+              <span className="unite" aria-hidden="true">
+                m²
+              </span>
+            </span>
+            <Aide id="surface-aide" etat={etatSurface}>
+              {etatSurface === 'erreur' ? m.surface : (estimation ?? L.surfaceAide[lang])}
+            </Aide>
+          </div>
+        )}
+        <div className="champ" data-etat={etatDe('besoin') || undefined}>
+          <label htmlFor="besoin">{L.besoin[lang]}</label>
+          <span className="saisie">
+            <textarea
+              id="besoin"
+              name="besoin"
+              rows={5}
+              required
+              aria-invalid={etatDe('besoin') === 'erreur'}
+              aria-describedby="besoin-aide"
+              onBlur={(e) => {
+                const v = e.currentTarget.value.trim()
+                if (!v) return marquer('besoin', '')
+                const ok = v.length >= 10
+                marquer('besoin', ok ? 'ok' : 'erreur', ok ? undefined : m.besoin)
+              }}
+            />
+          </span>
+          {msgDe('besoin') && (
+            <Aide id="besoin-aide" etat={etatDe('besoin')}>
+              {msgDe('besoin')}
+            </Aide>
+          )}
+        </div>
+
+        <div className="grid gap-2">
+          <div
+            className={`depot ${survol ? 'survol' : ''}`}
+            tabIndex={0}
+            role="button"
+            aria-describedby="depot-aide"
+            onClick={() => choisir.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                choisir.current?.click()
+              }
+            }}
+            onDragOver={(e) => {
+              e.preventDefault()
+              setSurvol(true)
+            }}
+            onDragLeave={() => setSurvol(false)}
+            onDrop={(e) => {
+              e.preventDefault()
+              setSurvol(false)
+              ajouter(e.dataTransfer.files)
+            }}
+          >
+            <strong>{L.depot[lang]}</strong>
+            <span id="depot-aide">{L.depotAide[lang]}</span>
+            <input
+              ref={choisir}
+              type="file"
+              multiple
+              accept=".pdf,.jpg,.jpeg,.png,.webp"
+              hidden
+              onChange={(e) => {
+                ajouter(e.currentTarget.files)
+                e.currentTarget.value = ''
+              }}
+            />
+          </div>
+          {msgDe('fichiers') && (
+            <div className="champ" data-etat="erreur">
+              <Aide id="fichiers-aide" etat="erreur">
+                {msgDe('fichiers')}
+              </Aide>
+            </div>
+          )}
+          <ul className="fichiers">
+            {fichiers.map((f, i) => (
+              <li key={`${f.name}-${i}`}>
+                <span className="vignette" style={apercus[i] ? { backgroundImage: `url("${apercus[i]}")` } : undefined}>
+                  {!apercus[i] && (f.name.split('.').pop() || 'PDF').toUpperCase().slice(0, 4)}
+                </span>
+                <div className="min-w-0">
+                  <b>{f.name}</b>
+                  <span className="text-[13.5px] second">{poidsFichier(f.size, lang)}</span>
+                </div>
+                <button type="button" className="lien text-[14px] font-semibold" onClick={() => setFichiers((x) => x.filter((_, k) => k !== i))}>
+                  {L.retirer[lang]}
+                  <span className="sr-only"> {f.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* ── Étape 3 : les coordonnées ── */}
+      <fieldset className="devis-etape m-0 p-0 border-0 grid gap-x-[var(--gouttiere)] gap-y-7 sm:grid-cols-2" hidden={etape !== 2}>
+        <legend className="sr-only">{L.vous[lang]}</legend>
         <div className="champ" data-etat={etatDe('nom') || undefined}>
           <label htmlFor="nom">{L.nom[lang]}</label>
           <span className="saisie">
@@ -438,158 +754,63 @@ export default function FormulaireDevis({
         </div>
       </fieldset>
 
-      <fieldset className="m-0 p-0 border-0 grid gap-y-7">
-        <legend className={titreBloc}>{L.demande[lang]}</legend>
-        <div className="champ">
-          <label htmlFor="produits">
-            {L.produits[lang]} <span className="facultatif">({L.facultatif[lang]})</span>
-          </label>
-          <span className="saisie">
-            <input id="produits" name="produits" defaultValue={produits} aria-describedby="produits-aide" />
-          </span>
-          <Aide id="produits-aide" etat="">
-            {L.produitsAide[lang]}
-          </Aide>
-        </div>
-        {surfaceUtile && (
-        <div className="champ max-w-xl" data-etat={etatSurface || undefined}>
-          <label htmlFor="surface">
-            {L.surface[lang]} <span className="facultatif">({L.facultatif[lang]})</span>
-          </label>
-          <span className="saisie grande max-w-xs">
-            <input
-              id="surface"
-              name="surface"
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="120"
-              value={surface}
-              onChange={(e) => setSurface(e.currentTarget.value)}
-              aria-invalid={etatSurface === 'erreur'}
-              aria-describedby="surface-aide"
-            />
-            <span className="unite" aria-hidden="true">
-              m²
-            </span>
-          </span>
-          <Aide id="surface-aide" etat={etatSurface}>
-            {etatSurface === 'erreur' ? m.surface : (estimation ?? L.surfaceAide[lang])}
-          </Aide>
-        </div>
-        )}
-        <div className="champ" data-etat={etatDe('besoin') || undefined}>
-          <label htmlFor="besoin">{L.besoin[lang]}</label>
-          <span className="saisie">
-            <textarea
-              id="besoin"
-              name="besoin"
-              rows={6}
-              required
-              aria-invalid={etatDe('besoin') === 'erreur'}
-              aria-describedby="besoin-aide"
-              onBlur={(e) => {
-                const v = e.currentTarget.value.trim()
-                if (!v) return marquer('besoin', '')
-                const ok = v.length >= 10
-                marquer('besoin', ok ? 'ok' : 'erreur', ok ? undefined : m.besoin)
-              }}
-            />
-          </span>
-          {msgDe('besoin') && (
-            <Aide id="besoin-aide" etat={etatDe('besoin')}>
-              {msgDe('besoin')}
-            </Aide>
-          )}
-        </div>
-
-        <div className="grid gap-2">
-          <div
-            className={`depot ${survol ? 'survol' : ''}`}
-            tabIndex={0}
-            role="button"
-            aria-describedby="depot-aide"
-            onClick={() => choisir.current?.click()}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                choisir.current?.click()
-              }
-            }}
-            onDragOver={(e) => {
-              e.preventDefault()
-              setSurvol(true)
-            }}
-            onDragLeave={() => setSurvol(false)}
-            onDrop={(e) => {
-              e.preventDefault()
-              setSurvol(false)
-              ajouter(e.dataTransfer.files)
-            }}
-          >
-            <strong>{L.depot[lang]}</strong>
-            <span id="depot-aide">{L.depotAide[lang]}</span>
-            <input
-              ref={choisir}
-              type="file"
-              multiple
-              accept=".pdf,.jpg,.jpeg,.png,.webp"
-              hidden
-              onChange={(e) => {
-                ajouter(e.currentTarget.files)
-                e.currentTarget.value = ''
-              }}
-            />
-          </div>
-          {msgDe('fichiers') && (
-            <div className="champ" data-etat="erreur">
-              <Aide id="fichiers-aide" etat="erreur">
-                {msgDe('fichiers')}
-              </Aide>
+      {/* ── Étape 4 : le récapitulatif et l'envoi ── */}
+      <div className="devis-etape" hidden={etape !== 3}>
+        <dl className="devis-recap">
+          {recap.map(([k, v], i) => (
+            <div key={k + i}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
             </div>
-          )}
-          <ul className="fichiers">
-            {fichiers.map((f, i) => (
-              <li key={`${f.name}-${i}`}>
-                <span className="vignette" style={apercus[i] ? { backgroundImage: `url("${apercus[i]}")` } : undefined}>
-                  {!apercus[i] && (f.name.split('.').pop() || 'PDF').toUpperCase().slice(0, 4)}
-                </span>
-                <div className="min-w-0">
-                  <b>{f.name}</b>
-                  <span className="text-[13.5px] second">{poidsFichier(f.size, lang)}</span>
-                </div>
-                <button type="button" className="lien text-[14px] font-semibold" onClick={() => setFichiers((x) => x.filter((_, k) => k !== i))}>
-                  {L.retirer[lang]}
-                  <span className="sr-only"> {f.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
+          ))}
+        </dl>
+        <p className="m-0 mt-3">
+          <button type="button" className="lien text-[14.5px] font-semibold min-h-11" onClick={() => aller(1)}>
+            {L.modifier[lang]}
+          </button>
+        </p>
+        <div className="mt-6">
           <label className="flex gap-3 items-start cursor-pointer text-[15px]">
             <input
               type="checkbox"
               name="consentement"
               className="mt-0.5 size-5 accent-encre"
-              aria-invalid={!!serveur.consentement}
-              aria-describedby={serveur.consentement ? 'consentement-err' : undefined}
+              checked={consenti}
+              onChange={(e) => {
+                setConsenti(e.currentTarget.checked)
+                if (e.currentTarget.checked) marquer('consentement', '')
+              }}
+              aria-invalid={Boolean(msgDe('consentement'))}
+              aria-describedby={msgDe('consentement') ? 'consentement-err' : undefined}
             />
             <span>{L.consentement[lang]}</span>
           </label>
-          {serveur.consentement && (
+          {msgDe('consentement') && (
             <div className="champ mt-1" data-etat="erreur">
               <Aide id="consentement-err" etat="erreur">
-                {serveur.consentement}
+                {msgDe('consentement')}
               </Aide>
             </div>
           )}
         </div>
-      </fieldset>
+      </div>
 
-      <div>
-        <button type="submit" className="btn" disabled={enCours}>
-          {enCours ? L.envoi[lang] : L.envoyer[lang]}
+      <div className="devis-actions">
+        {etape > 0 && (
+          <button type="button" className="btn btn-trait" onClick={() => aller(etape - 1)}>
+            <span aria-hidden="true">←</span> {L.retour[lang]}
+          </button>
+        )}
+        <button type="submit" className="btn btn-orange" disabled={enCours}>
+          {etape < 3 ? (
+            <>
+              {L.continuer[lang]} <span aria-hidden="true">→</span>
+            </>
+          ) : enCours ? (
+            L.envoi[lang]
+          ) : (
+            L.envoyer[lang]
+          )}
         </button>
       </div>
     </form>
