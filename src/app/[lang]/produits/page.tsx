@@ -9,6 +9,7 @@ import { carteProduit } from '@/lib/peinture'
 import EnTete from '@/components/site/EnTete'
 import { localiser, FAMILLES } from '@/content/traductions'
 import { COULEUR_UNIVERS } from '@/components/da/couleurs'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Tous les produits', en: 'All products' },
@@ -44,7 +45,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/produits'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/produits'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 const normaliser = (s: string) =>

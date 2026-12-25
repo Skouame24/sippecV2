@@ -85,6 +85,9 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
   const [ouvert, setOuvert] = useState(false)
   const [assistant, setAssistant] = useState(false)
   const [bulle, setBulle] = useState(false)
+  // Le bouton s'efface quand il couvrirait du contenu : pied de page à l'écran, ou saisie dans un formulaire
+  const [pied, setPied] = useState(false)
+  const [saisie, setSaisie] = useState(false)
   const bouton = useRef<HTMLButtonElement>(null)
   const panneau = useRef<HTMLDivElement>(null)
   const tel = contact.commercial.replace(/\s/g, '')
@@ -117,6 +120,23 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
       sessionStorage.setItem(CLE, '1')
     } catch {}
   }
+
+  useEffect(() => {
+    const f = document.querySelector('footer')
+    const io = f ? new IntersectionObserver(([e]) => setPied(e.isIntersecting), { rootMargin: '0px 0px -40px 0px' }) : null
+    if (f) io?.observe(f)
+    const champ = (el: EventTarget | null) => el instanceof HTMLElement && el.matches('input, textarea, select') && !el.closest('.v-flottant, [role="dialog"]')
+    const entre = (e: FocusEvent) => setSaisie(champ(e.target))
+    const sort = () => setSaisie(false)
+    document.addEventListener('focusin', entre)
+    document.addEventListener('focusout', sort)
+    return () => {
+      io?.disconnect()
+      document.removeEventListener('focusin', entre)
+      document.removeEventListener('focusout', sort)
+    }
+  }, [])
+  const cache = (pied || saisie) && !ouvert ? true : undefined
 
   // État du panneau de l'assistant
   useEffect(() => {
@@ -169,7 +189,7 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
   // une fois par visite, il se déplie seul quelques secondes pour se présenter.
   if (wa)
     return (
-      <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} style={{ viewTransitionName: 'contact-flottant' }}>
+      <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-cache={cache} style={{ viewTransitionName: 'contact-flottant' }}>
         <a
           href={wa}
           target="_blank"
@@ -189,7 +209,7 @@ export default function ContactFlottant({ lang }: { lang: Locale }) {
     )
 
   return (
-    <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-ouvert={ouvert} style={{ viewTransitionName: 'contact-flottant' }}>
+    <div className={`v-flottant ${assistant ? 'max-sm:hidden' : ''}`} data-ouvert={ouvert} data-cache={cache} style={{ viewTransitionName: 'contact-flottant' }}>
       {bulle && !actif && (
         <div className="v-flottant-bulle" role="status">
           <button type="button" className="texte" onClick={() => (oublierBulle(), setOuvert(true))}>

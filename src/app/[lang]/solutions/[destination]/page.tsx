@@ -11,6 +11,7 @@ import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import ListeProduits from '@/components/site/ListeProduits'
 import BandeDevis from '@/components/site/BandeDevis'
+import { canon } from '@/lib/seo'
 
 type P = NonNullable<ReturnType<typeof produit>>
 
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/solutions/
   const { lang, destination } = await params
   const d = trouverDestination(destination)
   if (!hasLocale(lang) || !d) return {}
-  return { title: tr(d.titre, lang), description: TEXTE_DESTINATION[d.id][lang] }
+  return { ...canon(lang, `/solutions/${d.id}`), title: tr(d.titre, lang), description: TEXTE_DESTINATION[d.id][lang] }
 }
 
 /** Catégories d'un métier pour une destination, avec leurs produits réels */
@@ -99,16 +100,16 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
               </a>
               <ul className="mt-5 m-0 p-0 list-none">
                 {m.cats.map((c) => (
-                  <li key={c.id} className="py-2.5 pointer-coarse:py-0.5 border-t border-trait">
-                    <a href={`#${ancre(m.id, c.id)}`} className="flex items-baseline pointer-coarse:items-center justify-between gap-4 pointer-coarse:min-h-11 font-semibold hover:text-orange-fonce">
+                  <li key={c.id} className="py-0.5 border-t border-trait">
+                    <a href={`#${ancre(m.id, c.id)}`} className="flex items-center justify-between gap-4 min-h-11 font-semibold hover:text-orange-fonce">
                       {c.nom}
                       <span className="num text-[1.05rem] font-semibold second">{c.n}</span>
                     </a>
                     {c.sous.length > 1 && (
-                      <ul className="mt-1.5 pointer-coarse:mt-0 m-0 p-0 list-none flex flex-wrap gap-x-4 gap-y-1 pointer-coarse:gap-y-0 text-[14px] second">
+                      <ul className="-mt-1 mb-1 p-0 list-none flex flex-wrap gap-x-4 text-[14px] second">
                         {c.sous.map((s) => (
                           <li key={s.id}>
-                            <a href={`#${ancre(m.id, c.id, s.id)}`} className="lien cible">
+                            <a href={`#${ancre(m.id, c.id, s.id)}`} className="lien inline-flex items-center min-h-11">
                               {s.nom}
                             </a>
                           </li>

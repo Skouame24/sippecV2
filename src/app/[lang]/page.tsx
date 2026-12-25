@@ -1,18 +1,16 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr } from '@/i18n/config'
 import { produits, produitsDunUnivers } from '@/content/catalogue'
 import { chiffres, certifications, contact, paysExport } from '@/content/entreprise'
-import { actualites } from '@/content/actualites'
-import { DIAPOS, VOYAGE_EAU, GAMME_FINITION, USAGES, SERVICES_SIPPEC, LIBELLE, RECIT_FINITION, TEINTES_PIECE, MARCHES, MARQUES_SIPPEC, TEINTE, RECIT_PEINTURE } from '@/content/vitrine'
-import { dateLongue } from '@/lib/dates'
+import { DIAPOS, USAGES, SERVICES_SIPPEC, LIBELLE, TEINTES_PIECE, MARCHES, RECIT_PEINTURE } from '@/content/vitrine'
+import { canon } from '@/lib/seo'
 import Vu from '@/components/ui/Vu'
 import HeroCinema, { type DiapoAffichee } from '@/components/vitrine/HeroCinema'
-import MaisonSippec from '@/components/vitrine/MaisonSippec'
 import PieceTeinte from '@/components/vitrine/PieceTeinte'
 import RecitPeinture from '@/components/vitrine/RecitPeinture'
 import ParcoursSippec from '@/components/vitrine/ParcoursSippec'
-import VoyageEau from '@/components/vitrine/VoyageEau'
 import Compteur from '@/components/vitrine/Compteur'
 import SystemeProduits from '@/components/vitrine/SystemeProduits'
 import VideoAuto from '@/components/site/VideoAuto'
@@ -94,9 +92,9 @@ const A = {
   certifTitre: { fr: 'Quatre certifications, contrôlées par des organismes indépendants.', en: 'Four certifications, checked by independent bodies.' },
   certifLien: { fr: 'Demander les certificats', en: 'Request the certificates' },
   delivre: { fr: 'Délivrée par', en: 'Issued by' },
-  marchesSur: { fr: 'Nos solutions', en: 'Our solutions' },
-  marchesTitre1: { fr: 'Des solutions pour bâtir,', en: 'Solutions to build,' },
-  marchesTitre2: { fr: 'de la maison aux réseaux d’eau.', en: 'from homes to water networks.' },
+  marchesSur: { fr: 'Par où commencer', en: 'Where to start' },
+  marchesTitre1: { fr: 'Acheter, faire chiffrer,', en: 'Buy, get a quote,' },
+  marchesTitre2: { fr: 'prescrire ou distribuer.', en: 'specify or sell.' },
   marchesChapo: {
     fr: 'SIPPEC fabrique et livre des tubes, des cuves, des peintures et des produits de finition pour l’habitat, les bâtiments et les infrastructures, en Côte d’Ivoire et dans {n} pays d’Afrique.',
     en: 'SIPPEC makes and delivers pipes, tanks, paints and finishing products for housing, buildings and infrastructure, in Côte d’Ivoire and {n} other African countries.',
@@ -134,12 +132,11 @@ const A = {
   decouvrirMarque: { fr: 'Découvrir', en: 'Discover' },
   rayons: { fr: 'Familles de peintures', en: 'Paint families' },
   toutPeinture: { fr: 'Voir les {n} peintures', en: 'See the {n} paints' },
-  teintes: { fr: '+1 500', en: '1,500+' },
-  teintesMot: { fr: 'teintes', en: 'shades' },
+  teintesSur: { fr: 'Teintes à la machine', en: 'Machine-tinted shades' },
   teintesTitre: { fr: 'Donnez des couleurs à vos projets !', en: 'Bring colour to your projects!' },
   teintesTexte: {
-    fr: 'Nos machines à teinter reproduisent plus de 1 500 teintes, en intérieur comme en façade. Essayez-les sur une pièce avant de choisir, puis calculez la bonne quantité.',
-    en: 'Our tinting machines reproduce more than 1,500 shades, indoors and outdoors. Try them on a room before you choose, then work out the right quantity.',
+    fr: 'Nos machines à teinter préparent votre teinte, en intérieur comme en façade. Essayez une teinte indicative sur une pièce, puis calculez la bonne quantité. Le nuancier officiel est en préparation.',
+    en: 'Our tinting machines prepare your shade, indoors and outdoors. Try an indicative shade on a room, then work out the right quantity. The official colour chart is being prepared.',
   },
   simulateur: { fr: 'Essayer une teinte', en: 'Try a shade' },
   calculette: { fr: 'Calculer mes quantités', en: 'Work out quantities' },
@@ -213,6 +210,12 @@ const A = {
 
 type Cle = keyof typeof A
 
+export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) return {}
+  return canon(lang, '')
+}
+
 export default async function Accueil({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
@@ -221,13 +224,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
   const t = (k: Cle) => A[k][lang]
   const nPays = paysExport.length + 1
   const nFiches = produits.filter((p) => p.fiche.disponible).length
-  // Chaque marque porte la couleur de son univers ; les rangées mêlent les trois univers
-  const marques = MARQUES_SIPPEC.map((m) => {
-    const slug = m.href.startsWith('/produits/') ? m.href.slice('/produits/'.length) : ''
-    return { ...m, univers: produits.find((p) => p.slug === slug)?.univers ?? ('plasturgie' as const) }
-  })
-  const rangsMarques = [0, 1, 2].map((r) => marques.filter((_, i) => i % 3 === r))
-
   const diapos: DiapoAffichee[] = DIAPOS.map((d) => ({
     id: d.id,
     ton: d.ton,
@@ -241,32 +237,7 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
     cta: t('decouvrir'),
   }))
 
-  const etapes = VOYAGE_EAU.map((e) => ({
-    id: e.id,
-    verbe: tr(e.verbe, lang),
-    titre: tr(e.titre, lang),
-    texte: tr(e.texte, lang),
-    cote: tr(e.cote, lang),
-    image: e.image,
-    href: chemin(lang, `/produits/${e.produit}`),
-  }))
-
   const nPeinture = produitsDunUnivers('peinture').length
-
-  const etapesFinition = RECIT_FINITION.map((r) => {
-    const c = GAMME_FINITION.find((g) => g.id === r.categorie)!
-    return {
-      id: c.id,
-      verbe: tr(r.verbe, lang),
-      titre: tr(r.titre, lang),
-      texte: tr(c.texte, lang),
-      cote: tr(r.cote, lang),
-      image: c.photo,
-      couleur: c.bande,
-      href: chemin(lang, `/produits/${c.produits[0].produit}`),
-      produits: c.produits.map((x) => ({ nom: x.nom, detail: tr(x.detail, lang), href: chemin(lang, `/produits/${x.produit}`), image: x.image, couleur: x.couleur })),
-    }
-  })
 
   return (
     <>
@@ -358,42 +329,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
         </Vu>
       </section>
 
-      {/* ── Une maison, trois métiers ────────────────────────────── */}
-      <section aria-labelledby="titre-maison" className="fond-nuage v-section">
-        <div className="v-conteneur">
-          <Vu className="grid lg:grid-cols-12 gap-x-8 gap-y-6 items-end" seuil={0.2}>
-            <div className="lg:col-span-7 v-monte">
-              <p className="v-sur">{t('maisonSur')}</p>
-              <h2 id="titre-maison" className="v-titre">
-                {t('maisonTitre1')} <span className="mot-ciel">{t('maisonTitre2')}</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5 v-monte" style={{ ['--d' as string]: '120ms' }}>
-              <p className="v-chapo">{t('maisonChapo')}</p>
-            </div>
-          </Vu>
-          <div className="mt-[clamp(32px,5vw,72px)]">
-            <MaisonSippec
-              chapitres={[
-                { id: 'plasturgie', sur: t('ch1Sur'), titre: t('ch1Titre'), texte: t('ch1Texte'), href: chemin(lang, '/metiers/plasturgie'), cta: t('ch1Cta') },
-                { id: 'peinture', sur: t('ch2Sur'), titre: t('ch2Titre'), texte: t('ch2Texte'), href: chemin(lang, '/metiers/peinture'), cta: t('ch2Cta') },
-                { id: 'finition', sur: t('ch3Sur'), titre: t('ch3Titre'), texte: t('ch3Texte'), href: chemin(lang, '/metiers/finition'), cta: t('ch3Cta') },
-              ]}
-              etiquettes={[
-                { texte: t('etCuve'), etape: 1, x: 86, y: 41 },
-                { texte: t('etTubes'), etape: 1, x: 66, y: 87 },
-                { texte: t('etEvac'), etape: 1, x: 22, y: 94 },
-                { texte: t('etMurs'), etape: 2, x: 24, y: 73 },
-                { texte: t('etFacade'), etape: 2, x: 80, y: 70 },
-                { texte: t('etPlafond'), etape: 3, x: 68, y: 55 },
-                { texte: t('etCloison'), etape: 3, x: 47, y: 60 },
-                { texte: t('etCarreaux'), etape: 3, x: 34, y: 80 },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* ── Système de produits : une colonne par usage, la vidéo en fond au survol ── */}
       <SystemeProduits
         sur={t('systemeSur')}
@@ -405,37 +340,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
         decouvrir={t('decouvrirMarque')}
         usages={USAGES.map((u) => ({ ...u, nom: tr(u.nom, lang), texte: tr(u.texte, lang), href: chemin(lang, u.href) }))}
       />
-
-      {/* ── Le voyage de l'eau ───────────────────────────────────── */}
-      <section id="gammes" aria-labelledby="titre-eau" className="fond-ciel v-section scroll-mt-20 relative overflow-clip">
-        <span className="v-bande" style={{ ['--c' as string]: '#008cc8' }} aria-hidden="true">
-          {tr(LIBELLE.plasturgie, lang)}
-        </span>
-        <div className="v-conteneur">
-          <Vu className="grid lg:grid-cols-12 gap-x-8 gap-y-6 items-end" seuil={0.2}>
-            <div className="lg:col-span-7 v-monte">
-              <p className="v-sur" data-u="plasturgie">
-                {t('voyageSur')}
-              </p>
-              <h2 id="titre-eau" className="v-titre">
-                {t('voyageTitre1')} <span className="mot-eau">{t('voyageTitre2')}</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5 v-monte" style={{ ['--d' as string]: '120ms' }}>
-              <p className="v-chapo">{t('voyageChapo')}</p>
-            </div>
-          </Vu>
-          <div className="mt-[clamp(40px,6vw,88px)]">
-            <VoyageEau etapes={etapes} voir={t('voir')} etapesLabel={t('voyageEtapes')} />
-          </div>
-          <div className="mt-6 flex justify-center">
-            <Link href={chemin(lang, '/metiers/plasturgie')} className="btn">
-              {t('toutEau')}
-              <Fleche className="size-[18px]" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* ── La peinture ──────────────────────────────────────────── */}
       <section aria-labelledby="titre-peinture" className="v-section relative overflow-clip">
@@ -475,15 +379,12 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
           </div>
         </Vu>
 
-        {/* +1 500 teintes */}
+        {/* Teintes à la machine (le chiffre de la brochure attend le nuancier réel : A-CONFIRMER.md) */}
         <Vu className="v-conteneur mt-[clamp(64px,8vw,120px)]" seuil={0.25}>
           <div className="v-teintes grid lg:grid-cols-2 items-center">
             <div className="p-[clamp(28px,4.4vw,72px)] v-monte">
-              <p className="m-0 font-medium tracking-[-0.045em] leading-[0.9] text-[clamp(3.6rem,8vw,7.6rem)] text-orange">
-                <Compteur valeur={t('teintes')} duree={2000} />
-                <span className="block text-[0.42em] tracking-[-0.03em] text-encre">{t('teintesMot')}</span>
-              </p>
-              <h2 className="v-titre-m mt-6">{t('teintesTitre')}</h2>
+              <p className="v-sur" data-u="peinture">{t('teintesSur')}</p>
+              <h2 className="v-titre-m mt-4">{t('teintesTitre')}</h2>
               <p className="v-chapo mt-5">{t('teintesTexte')}</p>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 <Link href={chemin(lang, '/simulateur')} className="btn btn-orange">
@@ -499,75 +400,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
               <PieceTeinte teintes={TEINTES_PIECE.map((x) => ({ nom: tr(x.nom, lang), hex: x.hex }))} legende={t('pieceLegende')} />
             </div>
           </div>
-        </Vu>
-      </section>
-
-      {/* ── La finition ──────────────────────────────────────────── */}
-      <section aria-labelledby="titre-finition" className="fond-nuage v-section relative overflow-clip">
-        <span className="v-bande" style={{ ['--c' as string]: '#a4773c' }} aria-hidden="true">
-          {t('finitionSur')}
-        </span>
-        <div className="v-conteneur">
-          <Vu className="grid lg:grid-cols-12 gap-x-10 gap-y-6 items-end" seuil={0.15}>
-            <div className="lg:col-span-7 v-monte">
-              <p className="v-sur" data-u="finition">
-                {t('finitionSur')}
-              </p>
-              <h2 id="titre-finition" className="v-titre">
-                {t('finitionTitre1')} <span className="mot-finition">{t('finitionTitre2')}</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5 v-monte" style={{ ['--d' as string]: '120ms' }}>
-              <p className="m-0 text-[13px] font-medium tracking-[0.18em] uppercase text-anthracite">{t('finitionVerbes')}</p>
-              <p className="v-chapo mt-4">{t('finitionChapo')}</p>
-              <Link href={chemin(lang, '/metiers/finition')} className="btn mt-7">
-                {t('toutFinition')}
-                <Fleche className="size-[18px]" />
-              </Link>
-            </div>
-          </Vu>
-
-          <div className="mt-[clamp(40px,6vw,88px)]">
-            <VoyageEau etapes={etapesFinition} voir={t('fiche')} etapesLabel={t('finitionEtapes')} theme="finition" />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Nos marques : trois rangées qui défilent lentement, en sens opposés ── */}
-      <section aria-labelledby="titre-marques" className="v-section v-marques-accueil">
-        <Vu className="v-conteneur grid lg:grid-cols-12 gap-x-10 gap-y-6 items-end" seuil={0.2}>
-          <div className="lg:col-span-7 v-monte">
-            <p className="v-sur">{t('marquesSur')}</p>
-            <h2 id="titre-marques" className="v-titre">
-              {t('marquesTitre1')} <span className="mot-peinture">{t('marquesTitre2')}</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5 v-monte" style={{ ['--d' as string]: '120ms' }}>
-            <p className="v-chapo">{t('marquesTexte')}</p>
-          </div>
-        </Vu>
-        <Vu className="v-defile" seuil={0.15}>
-          {rangsMarques.map((rang, r) => (
-            <div key={r} className="rang" data-sens={r % 2 ? 'droite' : 'gauche'} style={{ ['--duree' as string]: `${[70, 84, 76][r]}s`, ['--d' as string]: `${r * 140}ms` }}>
-              <ul className="piste">
-                {[...rang, ...rang, ...rang, ...rang].map((m, i) => {
-                  const double = i >= rang.length
-                  return (
-                    <li key={`${m.nom}-${i}`} aria-hidden={double || undefined}>
-                      <Link href={chemin(lang, m.href)} tabIndex={double ? -1 : undefined} aria-label={`${m.nom}, ${tr(LIBELLE[m.univers], lang)}`} style={{ ['--u' as string]: TEINTE[m.univers] }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={m.logo} alt="" loading="lazy" draggable={false} />
-                        <span className="legende">
-                          <b>{m.nom}</b>
-                          {tr(LIBELLE[m.univers], lang)}
-                        </span>
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          ))}
         </Vu>
       </section>
 
@@ -698,39 +530,6 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
               ))}
             </ul>
           </div>
-        </Vu>
-      </section>
-
-      {/* ── Actualités ───────────────────────────────────────────── */}
-      <section aria-labelledby="titre-actu" className="v-section">
-        <Vu className="v-conteneur" seuil={0}>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10 v-monte">
-            <h2 id="titre-actu" className="v-titre-m">
-              {t('actuTitre')}
-            </h2>
-            <Link href={chemin(lang, '/actualites')} className="v-lien">
-              {t('actuTout')}
-              <span className="fl">
-                <Fleche />
-              </span>
-            </Link>
-          </div>
-          <ul className="v-actus m-0 p-0 list-none">
-            {actualites.slice(0, 3).map((a, i) => (
-              <li key={a.slug} className="v-monte" style={{ ['--d' as string]: `${i * 90}ms` }}>
-                <Link href={chemin(lang, `/actualites/${a.slug}`)} className="carte">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.image} alt="" loading="lazy" />
-                  <span className="voile" />
-                  <span className="pilule-u">{tr(a.theme, lang)}</span>
-                  <span className="bas">
-                    <small>{dateLongue(a, lang)}</small>
-                    <b>{tr(a.titre, lang)}</b>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </Vu>
       </section>
 

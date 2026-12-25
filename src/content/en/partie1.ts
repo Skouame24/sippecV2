@@ -343,7 +343,7 @@ export const PARTIE1: Record<string, TraductionProduit> = {
     infos: {
       aspect: 'Smooth matt',
       dilution: '20 to 25%',
-      rendement: '6 to 8 m²/l per coat depending on the surface and the application method.',
+      rendement: '6 to 8 m²/kg per coat depending on the surface and the application method.',
       format: 'Plastic bucket: 30 kg',
       support: 'Interior, Exterior',
       sechage: 'Drying at 20 °C\nDry: 1 hour\nRecoatable: 4 hours',

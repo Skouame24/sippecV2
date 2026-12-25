@@ -83,5 +83,5 @@ export const jalons: { annee: string; texte: T }[] = [
   { annee: '2016', texte: { fr: 'Modernisation complète de l’outil de production.', en: 'Full modernisation of the production plant.' } },
   { annee: '2018', texte: { fr: 'Lancement de Royal, de la SIPPEC Académie et de la plateforme de 50 000 m².', en: 'Launch of Royal, the SIPPEC Academy and the 50,000 m² platform.' } },
   { annee: '2019', texte: { fr: 'Inauguration du complexe industriel.', en: 'The industrial complex is inaugurated.' } },
-  { annee: '2026', texte: { fr: 'Ouverture du métier Finition : plâtres, plaques et colles.', en: 'Finishing products open: plasters, boards and adhesives.' } },
+  { annee: '2026', texte: { fr: 'Lancement de Plâtres et colles : plaques Plakivoire, plâtres et colles.', en: 'Launch of Plasters and adhesives: Plakivoire boards, plasters and adhesives.' } },
 ]

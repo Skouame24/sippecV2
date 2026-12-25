@@ -22,6 +22,7 @@ import VideoLecteur from '@/components/site/VideoLecteur'
 import Section from '@/components/site/Section'
 import Fil from '@/components/site/Fil'
 import DevisCollant from '@/components/site/DevisCollant'
+import { canon, jsonFil, ld, SITE } from '@/lib/seo'
 
 const L = {
   produits: { fr: 'Produits', en: 'Products' },
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/produits/[
   const p = produits.find((x) => x.slug === slug)
   if (!hasLocale(lang) || !p) return {}
   const l = localiser(p, lang)
-  return { title: l.nom, description: l.resume }
+  return { ...canon(lang, `/produits/${p.slug}`), title: l.nom, description: l.resume }
 }
 
 /** Teinte du tube 3D et de son marquage, d'après la description du produit */
@@ -169,8 +170,24 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
   const videos = p.videos.map((src) => ({ type: 'video' as const, src, poster: src.replace(/\.mp4$/, '.jpg') }))
   const infos = (Object.keys(LIBELLES_INFOS) as (keyof Medias['infos'])[]).filter((k) => l.infos[k] && k !== 'format')
 
+  // Données structurées : le produit (sans prix, tout passe par le devis) et son fil d'Ariane
+  const jsonProduit = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: l.nom,
+    description: l.resume,
+    category: l.famille,
+    brand: { '@type': 'Brand', name: 'SIPPEC' },
+    manufacturer: { '@type': 'Organization', name: 'SIPPEC', url: SITE },
+    url: `${SITE}${chemin(lang, `/produits/${p.slug}`)}`,
+    ...(images[0] ? { image: `${SITE}${images[0].src}` } : {}),
+  }
+  const fil = jsonFil(lang, [[lang === 'fr' ? 'Accueil' : 'Home', ''], [tr(u.nom, lang), `/metiers/${u.id}`], [l.nom, `/produits/${p.slug}`]])
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonProduit)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(fil)} />
       <RailSections />
       <ScenesPeinture />
       <section className="conteneur pt-7 lg:pt-9 pb-[clamp(56px,7vw,104px)]" data-rail={L.railFiche[lang]} data-ton="clair">

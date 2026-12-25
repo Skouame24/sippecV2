@@ -11,6 +11,7 @@ import AncreInitiale from '@/components/site/AncreInitiale'
 import TransitionPage from '@/components/site/TransitionPage'
 import Assistant from '@/components/site/Assistant'
 import ContactFlottant from '@/components/vitrine/ContactFlottant'
+import { jsonOrganisation, ld } from '@/lib/seo'
 
 // Refonte du 19/12/2026 : Geomanist, la police des brochures et du site sippec.ci (licence web à confirmer, A-CONFIRMER.md).
 const geomanist = localFont({
@@ -25,28 +26,7 @@ const geomanist = localFont({
   display: 'swap',
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
 })
-// Polices de la direction du 16/12/2026, gardées pour les composants qui les emploient encore : Khand, Switzer, Doto (marquage).
-// Khand et Switzer : Fontshare, licence ITF Free Font ; Doto : Google Fonts, licence OFL. Fichiers servis par le site.
-const khand = localFont({
-  src: [
-    { path: '../../fonts/Khand-500.woff2', weight: '500' },
-    { path: '../../fonts/Khand-600.woff2', weight: '600' },
-    { path: '../../fonts/Khand-700.woff2', weight: '700' },
-  ],
-  variable: '--font-khand',
-  display: 'swap',
-  fallback: ['Arial Narrow', 'sans-serif'],
-})
-const switzer = localFont({
-  src: [
-    { path: '../../fonts/Switzer-400.woff2', weight: '400' },
-    { path: '../../fonts/Switzer-500.woff2', weight: '500' },
-    { path: '../../fonts/Switzer-600.woff2', weight: '600' },
-  ],
-  variable: '--font-switzer',
-  display: 'swap',
-  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
-})
+// Doto : police du marquage des tubes (Google Fonts, licence OFL), servie par le site.
 const doto = localFont({
   src: [{ path: '../../fonts/Doto-latin.woff2', weight: '700 900' }],
   variable: '--font-doto',
@@ -85,8 +65,9 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const d = await getDictionary(lang)
 
   return (
-    <html lang={lang} className={`${geomanist.variable} ${khand.variable} ${switzer.variable} ${doto.variable}`}>
+    <html lang={lang} className={`${geomanist.variable} ${doto.variable}`}>
       <body className="min-h-dvh flex flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonOrganisation(lang))} />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-plein"

@@ -9,6 +9,7 @@ import { donneesTrouver, nomsMetiers, TEXTES_TROUVER, IMAGE_DESTINATION, TEXTE_D
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Trouver from '@/components/site/Trouver'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Je choisis mon produit', en: 'Find my product' },
@@ -27,7 +28,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/trouver'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/trouver'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function PageTrouver({ params }: PageProps<'/[lang]/trouver'>) {

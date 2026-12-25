@@ -14,6 +14,7 @@ import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Formulaire from '@/components/site/Formulaire'
 import VisuelEtape from '@/components/site/VisuelEtape'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Garanties et réclamations', en: 'Guarantees and claims' },
@@ -59,7 +60,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/garanties'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/garanties'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function PageGaranties({ params }: PageProps<'/[lang]/garanties'>) {

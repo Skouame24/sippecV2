@@ -136,12 +136,12 @@ export const IMAGES_JALONS: Record<string, string> = {
   '2016': '/media/videos/carriere_timelipse.jpg',
   '2018': '/media/pages/sippec-academie/moments/1.webp',
   '2019': '/media/groupe/usine.webp',
-  '2026': '/media/finition/batisseurs.webp',
+  '2026': '/media/finition/compo/gamme-claire.webp',
 }
 
 /** Visuel d'en-tête de chaque métier (les mêmes que les pages métiers) */
 export const VISUEL_METIER: Record<string, string> = {
   plasturgie: '/media/tubes/hero.webp',
   peinture: '/media/repli/univers-peinture.webp',
-  finition: '/media/finition/batisseurs.webp',
+  finition: '/media/finition/compo/gamme-claire.webp',
 }

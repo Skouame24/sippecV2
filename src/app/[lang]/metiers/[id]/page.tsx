@@ -32,6 +32,7 @@ import { HERO_TUBES, RESEAUX, VITRINES_TUBES, MARQUAGE, CERTIFS } from '@/conten
 import { localiser } from '@/content/traductions'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { canon } from '@/lib/seo'
 
 /** Nom de marque → logo découpé du mur de marques */
 const LOGOS: Record<string, string> = {
@@ -160,7 +161,7 @@ const L = {
   guideLabel: { fr: 'Supports à peindre', en: 'Surfaces to paint' },
   guideEtape: { fr: 'Couche', en: 'Coat' },
   guideDevis: { fr: 'Demander un devis pour ce chantier', en: 'Request a quote for this job' },
-  couleursSur: { fr: 'Plus de 1 500 teintes', en: '1,500+ shades' },
+  couleursSur: { fr: 'Teintes à la machine', en: 'Machine-tinted shades' },
   couleursTitre: { fr: 'Une teinte, cinq finitions.', en: 'One colour, five finishes.' },
   couleursIntro: {
     fr: 'La finition change la couleur autant que la teinte. Choisissez une couleur, voyez-la en mat, velouté, satiné, brillant ou structuré, et la pièce où chaque aspect convient.',
@@ -268,7 +269,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/metiers/[i
   const u = univers.find((x) => x.id === id)
   if (!hasLocale(lang) || !u) return {}
   const title = u.id === 'peinture' ? L.peintureH1[lang] : `${tr(LIBELLE[u.id], lang)}${lang === 'fr' ? '\u00a0: ' : ': '}${tr(u.sousTitre, lang)}`
-  return { title, description: tr(u.resume, lang) }
+  return { ...canon(lang, `/metiers/${u.id}`), title, description: tr(u.resume, lang) }
 }
 
 /** Teinte de fond et couleur du mot-clé de chaque univers */
@@ -434,7 +435,7 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
             )
           })}
           <BandeCatalogue
-            image="/media/finition/scenes/bande-placo.webp"
+            image="/media/finition/compo/gamme-large.webp"
             sur={L.finitionCatalogueSur[lang]}
             titre={L.finitionCatalogueTitre[lang]}
             action={L.catalogueAction[lang]}

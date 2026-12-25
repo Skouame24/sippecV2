@@ -10,6 +10,7 @@ import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
 import VideoAuto from '@/components/site/VideoAuto'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Travailler chez SIPPEC', en: 'Working at SIPPEC' },
@@ -77,7 +78,7 @@ function champs(lang: Locale, poste?: string): Champ[] {
 export async function generateMetadata({ params }: PageProps<'/[lang]/carrieres'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.fil[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/carrieres'), title: L.fil[lang], description: L.intro[lang] }
 }
 
 export default async function PageCarrieres({ params, searchParams }: PageProps<'/[lang]/carrieres'>) {

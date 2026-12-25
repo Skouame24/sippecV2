@@ -26,6 +26,7 @@ const T = {
     largeur: 'Largeur',
     hauteur: 'Hauteur',
     produit: 'Peinture',
+    couvre: 'Calcul disponible pour les peintures murales dont la fiche donne un rendement en m²/kg. Pour les autres produits, voyez la fiche technique ou demandez un devis.',
     couches: 'Nombre de couches',
     systeme: 'Ajouter la préparation (Fixoprim + 2 couches d’enduit P77)',
     besoin: 'Il vous faut',
@@ -46,6 +47,7 @@ const T = {
     largeur: 'Width',
     hauteur: 'Height',
     produit: 'Paint',
+    couvre: 'Available for the wall paints whose data sheet gives a coverage in m²/kg. For other products, see the data sheet or request a quote.',
     couches: 'Number of coats',
     systeme: 'Add surface preparation (Fixoprim + 2 coats of P77 filler)',
     besoin: 'You need',
@@ -161,6 +163,7 @@ export default function CalculPeinture({ lang, devis }: { lang: Locale; devis: s
               ))}
             </select>
           </span>
+          <p className="aide">{t.couvre}</p>
         </div>
         <fieldset className="m-0 p-0 border-0">
           <legend className="p-0 mb-2 font-semibold text-[14px]">{t.couches}</legend>

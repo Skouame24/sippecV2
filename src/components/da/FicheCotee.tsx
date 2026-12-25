@@ -16,6 +16,9 @@ const POS = [
   Fiche cotée d'un produit : le packshot sur fond blanc, légendé par trois données réelles de la fiche technique.
   Les autres photos et les vidéos s'ouvrent dans le même cadre, sans cotes.
 */
+/** « 20 à 400 mm », « PN6 à PN25 » : ni « à » ni l'unité ne restent seuls en bout de ligne */
+const insecable = (v: string) => v.replace(/ (à|ou|to|or) /g, '\u00a0$1\u00a0').replace(/ (mm|m|kg|L|m²|bar)\b/g, '\u00a0$1')
+
 export default function FicheCotee({
   medias,
   nom,
@@ -37,7 +40,7 @@ export default function FicheCotee({
   return (
     <div>
       <figure className="specimen fiche m-0 aspect-square max-md:aspect-[4/5]">
-        {courant?.type !== 'photo' && <p className="nom-specimen">{nom}</p>}
+        {/* Le nom n'est plus répété sur le visuel : il est juste à côté, dans le titre de la page */}
         {!courant ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo ?? '/marque/logo-sippec.svg'} alt="" className="!w-[44%] !h-[30%]" />
@@ -72,7 +75,7 @@ export default function FicheCotee({
             </svg>
             {donnees.map((d, k) => (
               <div key={k} className="etiq" style={{ left: `${POS[k].l}%`, top: `${POS[k].t}%` }}>
-                <b>{d[0]}</b>
+                <b>{insecable(d[0])}</b>
                 {d[1]}
               </div>
             ))}

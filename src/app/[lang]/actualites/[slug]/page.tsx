@@ -10,6 +10,7 @@ import BlocWhatsApp from '@/components/site/BlocWhatsApp'
 import IconeService from '@/components/site/IconeService'
 import LigneActualite from '@/components/site/LigneActualite'
 import { dateLongue } from '@/lib/dates'
+import { canon } from '@/lib/seo'
 
 const L = {
   actualites: { fr: 'Actualités', en: 'News' },
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/actualites
   const { lang, slug } = await params
   const a = actualites.find((x) => x.slug === slug)
   if (!hasLocale(lang) || !a) return {}
-  return { title: tr(a.titre, lang), description: tr(a.chapo, lang), openGraph: { siteName: 'SIPPEC', type: 'article', locale: lang === 'fr' ? 'fr_CI' : 'en_GB', images: [a.image] } }
+  return { ...canon(lang, `/actualites/${a.slug}`), title: tr(a.titre, lang), description: tr(a.chapo, lang), openGraph: { siteName: 'SIPPEC', type: 'article', locale: lang === 'fr' ? 'fr_CI' : 'en_GB', images: [a.image] } }
 }
 
 export default async function PageActualite({ params }: PageProps<'/[lang]/actualites/[slug]'>) {

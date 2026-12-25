@@ -1,17 +1,17 @@
 /*
   Pages légales : mentions légales et confidentialité (audit du 24/12/2026, n° 11).
   Seuls les faits connus sont écrits. Ce que SIPPEC doit fournir (forme juridique, RCCM, durée de
-  conservation…) s'affiche « à compléter par SIPPEC », jamais inventé : voir A-CONFIRMER.md.
+  conservation…) n'est pas affiché tant que SIPPEC ne l'a pas fourni (jamais inventé) : voir A-CONFIRMER.md.
 */
 import type { T } from '@/i18n/config'
 import { contact } from './entreprise'
 
 export type BlocLegal = { titre: T; lignes: T[] }
 
-const ACOMPLETER: T = { fr: 'à compléter par SIPPEC', en: 'to be supplied by SIPPEC' }
 const a = (fr: string, en: string): T => ({ fr, en })
 const champ = (fr: string, en: string, valeur?: string): T =>
-  valeur ? { fr: `${fr}\u00a0: ${valeur}`, en: `${en}: ${valeur}` } : { fr: `${fr}\u00a0: ${ACOMPLETER.fr}`, en: `${en}: ${ACOMPLETER.en}` }
+  // Sans valeur fournie par SIPPEC, la ligne reste vide et n'est pas affichée (PageLegale)
+  valeur ? { fr: `${fr}\u00a0: ${valeur}`, en: `${en}: ${valeur}` } : { fr: '', en: '' }
 
 export const MENTIONS: { titre: T; intro: T; blocs: BlocLegal[] } = {
   titre: a('Mentions légales', 'Legal notice'),

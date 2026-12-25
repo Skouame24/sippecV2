@@ -10,6 +10,7 @@ import Fil from '@/components/site/Fil'
 import FormulaireDevis, { type Rendement } from './FormulaireDevis'
 import DevisPrerempli, { type FicheDevis } from './DevisPrerempli'
 import { Suspense } from 'react'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Demander un devis', en: 'Request a quote' },
@@ -36,7 +37,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/devis'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/devis'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 /** « 6 à 8 m²/kg » (fiche technique) → rendement utilisable pour estimer une quantité */

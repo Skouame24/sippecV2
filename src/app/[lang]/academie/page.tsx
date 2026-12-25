@@ -10,6 +10,7 @@ import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
 import VideoLecteur from '@/components/site/VideoLecteur'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'SIPPEC Académie', en: 'SIPPEC Academy' },
@@ -94,7 +95,7 @@ function champs(lang: Locale): Champ[] {
 export async function generateMetadata({ params }: PageProps<'/[lang]/academie'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/academie'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 /* La photo de l'en-tête ne se répète pas dans la galerie */

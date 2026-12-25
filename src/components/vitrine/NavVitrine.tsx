@@ -197,9 +197,11 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           <span className="max-sm:hidden">
             <ChangerLangue lang={lang} court={langue.court} label={langue.label} />
           </span>
-          <Link href={liens.devis} className="btn btn-petit btn-orange v-devis ml-2 max-sm:hidden">
-            {textes.devis}
-            <span className="fl" aria-hidden="true">
+          {/* Sur téléphone, le devis reste dans l'en-tête, en version courte */}
+          <Link href={liens.devis} className="btn btn-petit btn-orange v-devis ml-2 max-sm:ml-0.5 max-sm:px-3.5" aria-label={textes.devis}>
+            <span className="max-sm:hidden">{textes.devis}</span>
+            <span className="sm:hidden" aria-hidden="true">{lang === 'fr' ? 'Devis' : 'Quote'}</span>
+            <span className="fl max-sm:hidden" aria-hidden="true">
               <Fleche className="size-3.5" />
             </span>
           </Link>

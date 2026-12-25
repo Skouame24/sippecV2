@@ -16,6 +16,7 @@ import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
 import FormulaireContact from './FormulaireContact'
 import { Suspense } from 'react'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Parlons de votre chantier.', en: 'Let’s talk about your project.' },
@@ -149,7 +150,7 @@ const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.fil[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/contact'), title: L.fil[lang], description: L.intro[lang] }
 }
 
 export default async function PageContact({ params }: PageProps<'/[lang]/contact'>) {

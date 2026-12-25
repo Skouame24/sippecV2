@@ -21,10 +21,13 @@
   --color-lin: #f4f1eb;
   --color-encre: #0e1a2b;
   --color-anthracite: #566173;
-  --color-gris-doux: #8a94a3;
+  --color-gris-doux: #687384; /* 4,8:1 sur blanc (audit du 25/12 : 3,1 avant) */
   --color-bleu: #0a5195;
   --color-bleu-survol: #083f75;
   --color-bleu-eau: #008cc8;
+  /* Versions lisibles en petit texte sur fond clair (4,5:1 minimum) */
+  --color-eau-texte: #0072a3;
+  --color-finition-texte: #7d5a2b;
   --color-orange: #f15e22;
   --color-orange-survol: #d84e16;
   --color-orange-fonce: #b8410f; /* orange lisible en petit texte sur blanc, 5,2:1 */
@@ -398,16 +401,13 @@
   .devis-parcours { display: grid; gap: clamp(24px, 3vw, 36px); }
   .devis-progression { position: relative; }
   .devis-progression ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .devis-progression .regle { position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: var(--color-trait); }
+  .devis-progression .regle { position: absolute; left: 12.5%; right: 12.5%; top: 21px; height: 2px; background: var(--color-trait); }
   .devis-progression .regle span { display: block; height: 100%; width: 100%; background: var(--color-encre); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--duree-section) var(--ease-rigide); }
+  /* Colonnes égales, pastilles centrées dans chacune : écarts réguliers */
   .devis-progression li { display: flex; justify-content: center; }
-  .devis-progression li:first-child { justify-content: flex-start; }
-  .devis-progression li:last-child { justify-content: flex-end; }
   .devis-progression button { position: relative; display: grid; justify-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-anthracite); font: inherit; cursor: pointer; }
-  .devis-progression li:first-child button { justify-items: start; }
-  .devis-progression li:last-child button { justify-items: end; }
   .devis-progression button:disabled { cursor: default; }
-  .devis-progression .pastille { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-blanc); box-shadow: inset 0 0 0 2px var(--color-trait); font: 600 1.05rem/1 var(--font-titre); transition: background-color var(--duree-panneau) var(--ease-rigide), color var(--duree-panneau) var(--ease-rigide), box-shadow var(--duree-panneau) var(--ease-rigide); }
+  .devis-progression .pastille { display: grid; place-items: center; flex: none; width: 44px; height: 44px; aspect-ratio: 1; border-radius: 50%; background: var(--color-blanc); box-shadow: inset 0 0 0 2px var(--color-trait); font: 600 1.05rem/1 var(--font-titre); transition: background-color var(--duree-panneau) var(--ease-rigide), color var(--duree-panneau) var(--ease-rigide), box-shadow var(--duree-panneau) var(--ease-rigide); }
   .devis-progression .libelle { font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
   .devis-progression button[data-fait] .pastille { background: var(--color-encre); color: #fff; box-shadow: none; }
   .devis-progression button[data-fait] { color: var(--color-encre); }
@@ -433,7 +433,7 @@
   .devis-metiers .plusieurs i { background: center / cover no-repeat; }
   .devis-metiers .plusieurs i:nth-child(1) { background-image: url('/media/tubes/hero.webp'); }
   .devis-metiers .plusieurs i:nth-child(2) { background-image: url('/media/repli/univers-peinture.webp'); }
-  .devis-metiers .plusieurs i:nth-child(3) { background-image: url('/media/finition/batisseurs.webp'); background-position: 72% 50%; }
+  .devis-metiers .plusieurs i:nth-child(3) { background-image: url('/media/finition/compo/gamme-claire.webp'); background-position: 30% 50%; }
   .devis-metiers .nom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; font-weight: 600; font-size: 15.5px; color: var(--color-encre); }
   .devis-metiers .nom::after { content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(14 26 43 / 0.3); transition: box-shadow var(--duree-geste) var(--ease-rigide), background-color var(--duree-geste) var(--ease-rigide); }
   .devis-metiers input:checked + .carte { box-shadow: inset 0 0 0 2.5px var(--color-encre); }
@@ -913,9 +913,9 @@ html:has(.recherche[open]) { overflow: hidden; }
   .v-chapo { font-size: clamp(1.08rem, 1.3vw, 1.3rem); line-height: 1.55; color: var(--color-anthracite); max-width: 54ch; margin: 0; font-weight: 400; }
   .v-sur { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--font-texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-anthracite); margin: 0 0 22px; }
   .v-sur::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.5; }
-  .v-sur[data-u='plasturgie'] { color: var(--color-bleu-eau); }
+  .v-sur[data-u='plasturgie'] { color: var(--color-eau-texte); }
   .v-sur[data-u='peinture'] { color: var(--color-orange-fonce); }
-  .v-sur[data-u='finition'] { color: #8a6f4a; }
+  .v-sur[data-u='finition'] { color: var(--color-finition-texte); }
   .mot-eau { color: var(--color-bleu-eau); }
   .mot-peinture { color: var(--color-orange); }
   .mot-finition { color: #a98657; }
@@ -954,8 +954,8 @@ html:has(.recherche[open]) { overflow: hidden; }
   .v-nav > li.v-nav-metier[data-ouvert='true'] > a { color: var(--color-bleu-survol); }
   .v-nav > li.v-nav-metier[data-ouvert='true'] > a::after { transform: scaleX(1); }
   /* Réclamation : toujours visible dans la barre, en orange foncé avec son bouclier */
-  .v-nav > li > a.v-nav-reclamation { color: var(--color-orange-fonce); }
-  .v-nav > li > a.v-nav-reclamation:hover { color: var(--color-orange-fonce); }
+  /* Réclamation : même couleur que le menu (le rouge inquiétait, audit du 25/12) ; seul le bouclier la distingue */
+  .v-nav > li > a.v-nav-reclamation svg { color: var(--color-orange-fonce); }
   /* Écrans moyens : la barre se resserre pour que « Demander un devis » ne déborde jamais */
   @media (max-width: 1439px) {
     .v-entete .barre { gap: 12px; padding-inline: 16px; }

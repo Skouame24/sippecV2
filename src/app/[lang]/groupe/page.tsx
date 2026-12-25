@@ -15,6 +15,7 @@ import ScenesPeinture from '@/components/peinture/ScenesPeinture'
 import SignatureUsine from '@/components/groupe/SignatureUsine'
 import Differences from '@/components/groupe/Differences'
 import Annees from '@/components/groupe/Annees'
+import { canon } from '@/lib/seo'
 
 /*
   Le groupe, refonte du 20/12/2026 : fond blanc et épuré, comme le client le demande.
@@ -41,7 +42,7 @@ const L = {
   },
   preuves: { fr: 'Les preuves', en: 'The proof' },
   metiers: { fr: 'Nos métiers', en: 'Our trades' },
-  metiersTitre: { fr: 'Une usine, trois savoir-faire.', en: 'One plant, three areas of expertise.' },
+  metiersTitre: { fr: 'Une usine, trois métiers.', en: 'One plant, three businesses.' },
   metiersTexte: {
     fr: 'Chaque métier a sa gamme, ses fiches techniques et ses équipes, et tous partagent le même complexe.',
     en: 'Each trade has its own range, data sheets and teams, and all of them share the same complex.',
@@ -90,7 +91,7 @@ const produitsN = (n: number, lang: Locale) => (lang === 'fr' ? `${n} produits` 
 export async function generateMetadata({ params }: PageProps<'/[lang]/groupe'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.fil[lang], description: L.accroche[lang] }
+  return { ...canon(lang, '/groupe'), title: L.fil[lang], description: L.accroche[lang] }
 }
 
 export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {

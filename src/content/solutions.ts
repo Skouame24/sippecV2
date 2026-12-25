@@ -35,7 +35,7 @@ export const solutions: Record<UniversId, Record<Destination, Categorie[]>> = {
         id: 'revetement-et-top-coat',
         nom: { fr: 'Revêtement et top coat', en: 'Wall paints and top coats' },
         texte: { fr: 'Peintures vinyliques et glycérophtaliques, du mat au brillant.', en: 'Vinyl and alkyd paints, from matt to gloss.' },
-        image: `${IMG}/peinture/revetement-top-coat.webp`,
+        image: '/media/finition/compo/interieur.webp',
         sous: [
           {
             id: 'vinyliques',

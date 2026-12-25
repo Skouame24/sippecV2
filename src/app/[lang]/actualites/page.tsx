@@ -10,6 +10,7 @@ import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import BlocWhatsApp from '@/components/site/BlocWhatsApp'
 import LigneActualite from '@/components/site/LigneActualite'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Actualités', en: 'News' },
@@ -27,7 +28,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/actualites'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/actualites'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function PageActualites({ params }: PageProps<'/[lang]/actualites'>) {

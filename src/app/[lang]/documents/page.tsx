@@ -10,6 +10,7 @@ import RechercheFiches from '@/components/site/RechercheFiches'
 import EnTete from '@/components/site/EnTete'
 import Section from '@/components/site/Section'
 import Brochure from '@/components/da/Brochure'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Fiches techniques et certificats', en: 'Data sheets and certificates' },
@@ -47,7 +48,7 @@ const L = {
 export async function generateMetadata({ params }: PageProps<'/[lang]/documents'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/documents'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function Documents({ params }: PageProps<'/[lang]/documents'>) {

@@ -15,8 +15,8 @@ const parSlug = new Map(produits.map((p) => [p.slug, p]))
 export const produit = (slug: string) => parSlug.get(slug)
 
 export const IMAGE_DESTINATION: Record<Destination, string> = {
-  interieur: '/media/pages/accueil/solutions/peinture/revetement-top-coat.webp',
-  exterieur: '/media/pages/accueil/solutions/peinture/revetement-facade.webp',
+  interieur: '/media/finition/compo/interieur.webp',
+  exterieur: '/media/finition/compo/exterieur.webp',
 }
 
 export const TEXTE_DESTINATION: Record<Destination, { fr: string; en: string }> = {

@@ -9,11 +9,10 @@ import type { Support, Vitrine } from './peintures'
 
 /** Le hero : déposer une vidéo dans public/media/finition/hero.mp4, elle remplace l'image toute seule */
 export const HERO_FINITION = {
-  image: '/media/finition/batisseurs.webp',
-  /** Chantier SIPPEC de la banque d'images : le chef de chantier est à droite */
+  /** La gamme posée sur fond encre (plaques et sacs réels) : produits à droite, texte à gauche */
+  image: '/media/finition/compo/hero-finition.webp',
   cadrage: '72% 50%',
-  /** Photo de chantier très détaillée : voile plus fort pour que le texte centré reste lisible */
-  voile: 0.56,
+  voile: 0.38,
   video: '/media/finition/hero.mp4',
   titre: { fr: 'Plâtres, plaques et colles', en: 'Plasters, boards and adhesives' } as T,
   /** Accroche de la brochure finition (diapositive finition de l'accueil) */
@@ -30,7 +29,8 @@ export const VISUELS_FINITION: Record<string, string> = {
   starcol: '/media/finition/sacs/sac-starcol.webp',
   isocol: '/media/finition/sacs/sac-isocol.webp',
   'champion-colle': '/media/finition/sacs/sac-champion.webp',
-  crepi: '/media/finition/sacs/sac-crepi.webp',
+  /** Aucune photo du sac Crépi livrée : la marque en attendant (A-CONFIRMER.md) */
+  crepi: '/marques/crepi.webp',
 }
 
 const CHOISIR: T = { fr: 'Choisir', en: 'Choose' }
@@ -50,7 +50,7 @@ export const OUVRAGES: Support[] = [
     id: 'cloisons',
     nom: { fr: 'Cloisons et plafonds', en: 'Partitions and ceilings' },
     question: { fr: 'Pièce sèche, salle d’eau, local à protéger', en: 'Dry room, bathroom, fire-rated room' },
-    image: '/media/finition/scenes/cloisons.webp',
+    image: '/media/finition/compo/cloisons.webp',
     texte: {
       fr: 'Une plaque Plakivoire choisie selon la pièce, des joints au plâtre, puis la peinture SIPPEC : la cloison se termine avec une seule marque.',
       en: 'A Plakivoire board chosen for the room, plaster joints, then SIPPEC paint: the partition is finished with a single brand.',
@@ -77,7 +77,7 @@ export const OUVRAGES: Support[] = [
     id: 'murs',
     nom: { fr: 'Murs maçonnés', en: 'Masonry walls' },
     question: { fr: 'Briques, parpaings, béton', en: 'Bricks, blocks, concrete' },
-    image: '/media/finition/scenes/murs.webp',
+    image: '/media/finition/compo/platres.webp',
     texte: {
       fr: 'Le mur du chantier, couche par couche : crépi, enduit de lissage, impression et peinture, tous fabriqués par SIPPEC.',
       en: 'The site wall, coat by coat: render, smoothing filler, primer and paint, all made by SIPPEC.',
@@ -104,7 +104,7 @@ export const OUVRAGES: Support[] = [
     id: 'carrelage',
     nom: { fr: 'Carrelage, murs et sols', en: 'Tiling, walls and floors' },
     question: { fr: 'Cuisine, salle de bain, terrasse, piscine', en: 'Kitchen, bathroom, terrace, pool' },
-    image: '/media/finition/scenes/carrelage.webp',
+    image: '/media/finition/compo/colles.webp',
     texte: {
       fr: 'La colle suit le carreau : C1 pour les carreaux courants, C2 améliorée et anti-affaissement pour les marbres et les piscines.',
       en: 'The adhesive follows the tile: C1 for standard tiles, improved slip-resistant C2 for marble and pools.',
@@ -131,7 +131,7 @@ export const OUVRAGES: Support[] = [
     id: 'moulures',
     nom: { fr: 'Rebouchages et moulures', en: 'Filling and mouldings' },
     question: { fr: 'Fissures, trous, corniches, rosaces', en: 'Cracks, holes, cornices, ceiling roses' },
-    image: '/media/finition/scenes/moulures.webp',
+    image: '/media/finition/compo/moulures.webp',
     texte: {
       fr: 'Combler fissures et trous, ou réaliser corniches, rosaces et moulages fins, puis peindre par-dessus.',
       en: 'Fill cracks and holes, or make cornices, ceiling roses and fine mouldings, then paint over them.',

@@ -9,6 +9,7 @@ import Section from '@/components/site/Section'
 import SimulateurCouleurs from '@/components/site/SimulateurCouleurs'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
 import BandeDevis from '@/components/site/BandeDevis'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Simulateur de couleurs', en: 'Colour simulator' },
@@ -41,7 +42,7 @@ const PEINTURES = ['royal-vinylique-mat', 'royal-vinylique-satine', 'royal-mat-i
 export async function generateMetadata({ params }: PageProps<'/[lang]/simulateur'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/simulateur'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function PageSimulateur({ params }: PageProps<'/[lang]/simulateur'>) {

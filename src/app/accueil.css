@@ -71,6 +71,17 @@
   @media (min-width: 1024px) {
     .h-cine-barre .onglets { max-width: 760px; }
   }
+  /* Écrans courts (portable 1366 × 543, 1280 × 600…) : le hero tient dans la hauteur, sous le menu */
+  @media (min-width: 640px) and (max-height: 820px) {
+    .h-cine-cadre { height: max(100svh, 500px); }
+    .h-cine-diapo .contenu { padding-top: 104px; padding-bottom: clamp(84px, 15svh, 120px); }
+    .h-cine-diapo .titre { margin-top: 14px; font-size: clamp(2.3rem, min(6.4vw, 9.4svh), 6.8rem); }
+    .h-cine-diapo .texte { margin-top: 14px; font-size: 1rem; }
+    .h-cine-diapo .actions { margin-top: 20px; }
+    .h-cine-barre { padding-bottom: 14px; }
+    .h-cine-barre .onglet { padding-top: 10px; }
+    .h-cine-barre .nom { margin-top: 8px; }
+  }
   @media (max-width: 639px) {
     .h-cine-cadre { height: max(100svh, 600px); }
     .h-cine-diapo .contenu { padding-bottom: 118px; }
@@ -147,7 +158,7 @@
   .v-voyage .etapes > li[data-actif='true'] { opacity: 1; }
   .v-voyage .etapes > li:first-child { min-height: 56svh; justify-content: flex-start; padding-top: 12svh; }
   .v-voyage .etapes > li:last-child { min-height: 62svh; }
-  .v-voyage .etapes .sur { display: flex; align-items: center; gap: 12px; margin: 0; font: 500 13px/1 var(--font-texte); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-bleu-eau); }
+  .v-voyage .etapes .sur { display: flex; align-items: center; gap: 12px; margin: 0; font: 500 13px/1 var(--font-texte); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-eau-texte); }
   .v-voyage .etapes .sur span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; background: #fff; color: var(--color-bleu); letter-spacing: 0; }
   .v-voyage .etapes h3 { margin: 20px 0 0; max-width: 15ch; font: 500 clamp(1.9rem, 3.4vw, 3.1rem)/1.05 var(--font-titre); letter-spacing: -0.034em; text-wrap: balance; }
   .v-voyage .etapes .texte { margin: 18px 0 0; max-width: 42ch; font-size: clamp(1.02rem, 1.2vw, 1.15rem); line-height: 1.55; color: var(--color-anthracite); }
@@ -265,6 +276,8 @@
 
   /* ── Bouton de discussion ── */
   .v-flottant { position: fixed; right: clamp(14px, 1.6vw, 24px); bottom: clamp(14px, 1.6vw, 24px); z-index: 56; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
+  .v-flottant { transition: opacity 250ms var(--ease-rigide), transform 250ms var(--ease-rigide), visibility 0s; }
+  .v-flottant[data-cache] { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 250ms var(--ease-rigide), transform 250ms var(--ease-rigide), visibility 0s linear 250ms; }
   .v-flottant > * { pointer-events: auto; }
   .v-flottant-bouton { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 999px; color: #fff; background: var(--color-bleu); box-shadow: 0 6px 18px -8px rgb(14 26 43 / 0.35); cursor: pointer; transition: transform 450ms var(--ease-rigide), box-shadow 450ms var(--ease-rigide); animation: fab-in 800ms var(--ease-rigide) 900ms both; }
   .v-flottant-bouton::before { content: ''; position: absolute; inset: 0; border-radius: inherit; animation: fab-pulse 2.4s ease-out 2.6s 3; pointer-events: none; }
@@ -399,7 +412,7 @@
   .v-parcours .photo[data-plan='1'] img { object-fit: contain; padding: 10% 6%; }
   .v-parcours .rang-etape { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 10px; border-radius: 999px; background: #fff; font: 600 15px/1 var(--font-titre); color: var(--color-bleu); box-shadow: 0 10px 24px -14px rgb(14 26 43 / 0.5); }
   .v-parcours .corps { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 34px); }
-  .v-parcours .geste { margin: 0; font: 600 12.5px/1 var(--font-texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-orange); }
+  .v-parcours .geste { margin: 0; font: 600 12.5px/1 var(--font-texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-orange-fonce); }
   .v-parcours .corps h3 { margin: 12px 0 0; font: 500 clamp(1.3rem, 1.7vw, 1.65rem)/1.12 var(--font-titre); letter-spacing: -0.025em; color: var(--color-encre); text-wrap: balance; }
   .v-parcours .preuve { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--color-trait); }
   .v-parcours .preuve b { font: 500 clamp(1.9rem, 2.6vw, 2.5rem)/1 var(--font-titre); letter-spacing: -0.04em; color: var(--color-bleu); white-space: nowrap; }
@@ -492,7 +505,7 @@
   .v-services .liste > li { border-bottom: 1px solid var(--color-trait); }
   .v-services summary { display: grid; grid-template-columns: 56px minmax(0, 1fr) 36px; align-items: center; gap: 12px; padding: clamp(18px, 2vw, 26px) 0; cursor: pointer; list-style: none; }
   .v-services summary::-webkit-details-marker { display: none; }
-  .v-services .num { font: 500 14px/1 var(--font-texte); letter-spacing: 0.08em; color: var(--color-bleu-eau); }
+  .v-services .num { font: 500 14px/1 var(--font-texte); letter-spacing: 0.08em; color: var(--color-eau-texte); }
   .v-services .nom { font: 500 clamp(1.25rem, 2vw, 1.8rem)/1.15 var(--font-titre); letter-spacing: -0.025em; transition: color 300ms; }
   .v-services summary:hover .nom { color: var(--color-bleu); }
   .v-services .plus { position: relative; width: 36px; height: 36px; border-radius: 999px; background: var(--color-nuage); transition: background-color 300ms, transform 500ms var(--ease-rigide); }
@@ -785,7 +798,7 @@
   .v-voyage[data-theme='finition'] .eau { left: calc(50% - 1px); width: 2px; background: var(--c); }
   .v-voyage[data-theme='finition'] .point::before { box-shadow: inset 0 0 0 2px var(--point-c); }
   .v-voyage[data-theme='finition'] .point[data-passe='true']::before { box-shadow: inset 0 0 0 6px var(--point-c); }
-  .v-voyage[data-theme='finition'] .etapes .sur { color: var(--c); }
+  .v-voyage[data-theme='finition'] .etapes .sur { color: var(--color-finition-texte); }
   .v-voyage[data-theme='finition'] .etapes .sur span { background: var(--c); color: #fff; }
   .v-voyage[data-theme='finition'] .etapes > li { opacity: 1; }
   .v-voyage .sacs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; max-width: 560px; }

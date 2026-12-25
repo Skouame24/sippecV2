@@ -9,6 +9,7 @@ import Section from '@/components/site/Section'
 import CalculPeinture from '@/components/site/CalculPeinture'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
 import BandeDevis from '@/components/site/BandeDevis'
+import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Calculette peinture', en: 'Paint calculator' },
@@ -44,7 +45,7 @@ const SYSTEME = ['fixoprim', 'enduit-pate-77', 'royal-vinylique-mat']
 export async function generateMetadata({ params }: PageProps<'/[lang]/calculette'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { title: L.titre[lang], description: L.intro[lang] }
+  return { ...canon(lang, '/calculette'), title: L.titre[lang], description: L.intro[lang] }
 }
 
 export default async function PageCalculette({ params }: PageProps<'/[lang]/calculette'>) {

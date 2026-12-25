@@ -17,7 +17,7 @@ export type DifferenceVue = {
 const TRIO = [
   { src: '/media/finition/plaques/plakivoire-standard.webp', classe: 'plaque' },
   { src: '/media/peinture/pots/royal-vinylique-mat.webp', classe: 'pot' },
-  { src: '/media/finition/sacs/sac-crepi.webp', classe: 'sac' },
+  { src: '/media/finition/sacs/sac-ivoire.webp', classe: 'sac' },
   { src: '/media/repli/tube-fiche.webp', classe: 'tube' },
 ]
 

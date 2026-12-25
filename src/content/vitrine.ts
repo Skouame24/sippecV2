@@ -189,8 +189,8 @@ export const DIAPOS: Diapo[] = [
       { fr: 'Embellir.', en: 'Beautify.' },
     ],
     texte: {
-      fr: 'Royal, Prince, Champion, Star : des peintures faites pour le soleil et les pluies, et plus de 1 500 teintes.',
-      en: 'Royal, Prince, Champion, Star: paints made for sun and rain, in more than 1,500 shades.',
+      fr: 'Royal, Prince, Champion, Star : des peintures faites pour le soleil et les pluies, teintées à la machine.',
+      en: 'Royal, Prince, Champion, Star: paints made for sun and rain, tinted by machine.',
     },
     video: '/media/intro/peinture.mp4',
     image: '/media/intro/peinture.jpg',
@@ -207,9 +207,9 @@ export const DIAPOS: Diapo[] = [
       fr: 'Plaques Plakivoire, plâtres, colles à carreaux et crépi : préparer, poser, protéger, valoriser.',
       en: 'Plakivoire boards, plasters, tile adhesives and render: prepare, lay, protect, enhance.',
     },
-    image: '/media/finition/batisseurs.webp',
-    /** Chantier SIPPEC : la maison au centre, le chef de chantier à droite, le texte sur le ciel */
-    cadrage: '72% 50%',
+    image: '/media/finition/compo/hero-finition.webp',
+    /** La gamme posée sur fond encre : produits à droite, texte à gauche */
+    cadrage: '82% 50%',
   },
 ]
 
@@ -284,7 +284,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Plaques de plâtre', en: 'Plasterboards' },
     bande: '#2A9DAA',
     texte: { fr: 'Créer les cloisons, plafonds et doublages selon les contraintes de chaque local.', en: 'Build partitions, ceilings and linings to suit the demands of each room.' },
-    photo: '/media/finition/scenes/cloisons.webp',
+    photo: '/media/finition/compo/cloisons.webp',
     produits: [
       {
         nom: 'Plakivoire Standard BA13',
@@ -329,7 +329,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
       fr: 'Combler fissures et trous, ou réaliser corniches, rosaces et moulages fins.',
       en: 'Fill cracks and holes, or make cornices, ceiling roses and fine mouldings.',
     },
-    photo: '/media/finition/scenes/moulures.webp',
+    photo: '/media/finition/compo/moulures.webp',
     produits: [
       { nom: 'Plâtre d’Ivoire', detail: { fr: 'Plâtre de construction, en intérieur.', en: 'Building plaster, for interiors.' }, produit: 'platre-d-ivoire', couleur: '#F3D9CB', image: '/media/finition/sacs/sac-ivoire.webp' },
       { nom: 'Plâtre Force', detail: { fr: 'Extra fin, facile à appliquer. Sac de 40 kg.', en: 'Extra fine, easy to apply. 40 kg bag.' }, produit: 'platre-force', couleur: '#F6DDBE', image: '/media/finition/sacs/sac-force.webp' },
@@ -340,7 +340,7 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Colles à carreaux', en: 'Tile adhesives' },
     bande: '#9E2A35',
     texte: { fr: 'Des solutions pensées pour une pose régulière, durable et adaptée à chaque besoin.', en: 'Solutions designed for even, lasting tiling suited to every need.' },
-    photo: '/media/finition/scenes/carrelage.webp',
+    photo: '/media/finition/compo/colles.webp',
     produits: [
       { nom: 'Isocol C2', detail: { fr: 'Améliorée, anti-affaissement : carrelage, marbre, piscine.', en: 'Improved, slip-resistant: tiles, marble, pools.' }, produit: 'isocol', couleur: '#F6D3D0', image: '/media/finition/sacs/sac-isocol.webp' },
       { nom: 'Champion Colle C1 T', detail: { fr: 'Résistante au glissement, murs et sols.', en: 'Slip-resistant, for walls and floors.' }, produit: 'champion-colle', couleur: '#D5EBCF', image: '/media/finition/sacs/sac-champion.webp' },
@@ -352,14 +352,14 @@ export const GAMME_FINITION: CategorieFinition[] = [
     nom: { fr: 'Crépissage et montage', en: 'Render and masonry mortar' },
     bande: '#A4773C',
     texte: { fr: 'Crépi, mortier prêt à l’emploi pour crépir et monter les murs, en intérieur comme en extérieur.', en: 'Crépi, a ready-to-use mortar to render and build walls, indoors and out.' },
-    photo: '/media/finition/scenes/crepi.webp',
+    photo: '/media/finition/compo/crepi.webp',
     produits: [
       {
         nom: 'Crépi 25 kg',
         detail: { fr: 'Mortier de crépissage et de montage.', en: 'Rendering and masonry mortar.' },
         produit: 'crepi',
         couleur: '#EBD2A8',
-        image: '/media/finition/sacs/sac-crepi.webp',
+        image: '/marques/crepi.webp',
         points: [
           { fr: 'Pas de sable à apporter', en: 'No sand to bring' },
           { fr: 'Sable déjà traité et contrôlé', en: 'Sand already treated and checked' },
@@ -391,8 +391,8 @@ export const USAGES: UsageVitrine[] = [
   { id: 'evacuation', nom: { fr: 'Évacuation', en: 'Drainage' }, texte: { fr: 'Eaux usées et eaux de pluie, de la maison au regard.', en: 'Waste and rain water, from the house to the manhole.' }, href: '/produits/pvc-u-evacuation', image: '/media/pages/accueil/solutions/plasturgie/ext-eaux-usees.webp', icone: 'forage', couleur: '#008cc8' },
   { id: 'stockage', nom: { fr: 'Stockage', en: 'Storage' }, texte: { fr: 'Cuves Roto et fosses septiques en polyéthylène.', en: 'Roto tanks and septic tanks in polyethylene.' }, href: '/produits/roto-cuve', image: '/media/catalogue/section/100/roto-cuve-fond.webp', icone: 'cuve', couleur: '#1e5bb8' },
   { id: 'reseaux', nom: { fr: 'Réseaux secs', en: 'Ducting' }, texte: { fr: 'Gaines et tubes pour l’électricité et les télécoms.', en: 'Conduits and pipes for power and telecoms.' }, href: '/produits?metier=plasturgie&famille=R%C3%A9seaux%20secs', image: '/media/pages/accueil/solutions/plasturgie/telecommunication.webp', icone: 'cable', couleur: '#0a5195' },
-  { id: 'peinture', nom: { fr: 'Peintures', en: 'Paints' }, texte: { fr: 'Intérieur, façade, bois et métal, plus de 1 500 teintes.', en: 'Interior, façade, wood and metal, 1,500+ shades.' }, href: '/metiers/peinture', image: '/media/intro/peinture.jpg', video: '/media/intro/peinture.mp4', icone: 'rouleau', couleur: '#f15e22' },
-  { id: 'finition', nom: { fr: 'Plâtres et colles', en: 'Plasters and adhesives' }, texte: { fr: 'Plaques Plakivoire, plâtres, colles à carreaux, crépi.', en: 'Plakivoire boards, plasters, tile adhesives, render.' }, href: '/metiers/finition', image: '/media/scenes/enduit-platre.webp', icone: 'plaque', couleur: '#a4773c' },
+  { id: 'peinture', nom: { fr: 'Peintures', en: 'Paints' }, texte: { fr: 'Intérieur, façade, bois et métal, teintes à la machine.', en: 'Interior, façade, wood and metal, machine-tinted shades.' }, href: '/metiers/peinture', image: '/media/intro/peinture.jpg', video: '/media/intro/peinture.mp4', icone: 'rouleau', couleur: '#f15e22' },
+  { id: 'finition', nom: { fr: 'Plâtres et colles', en: 'Plasters and adhesives' }, texte: { fr: 'Plaques Plakivoire, plâtres, colles à carreaux, crépi.', en: 'Plakivoire boards, plasters, tile adhesives, render.' }, href: '/metiers/finition', image: '/media/finition/compo/gamme-claire.webp', icone: 'plaque', couleur: '#a4773c' },
 ]
 
 export type TuilePeinture = { id: string; nom: T; href: string; image: string; couleur: string }
@@ -545,34 +545,34 @@ export const TEINTES_PIECE: { nom: T; hex: string }[] = [
 
 export type Marche = { id: string; nom: T; texte: T; href: string; image: string }
 
-/** Les marchés servis, en grandes cartes (à la manière des « solutions » des groupes de matériaux) */
+/** Quatre accès selon ce que vient faire le visiteur (audit du 25/12/2026) : chaque carte mène là où elle le dit */
 export const MARCHES: Marche[] = [
   {
-    id: 'habitat',
-    nom: { fr: 'Maisons et logements', en: 'Homes and housing' },
-    texte: { fr: 'Peintures, plâtres, tubes de plomberie et cuves : tout pour construire et embellir une maison.', en: 'Paints, plasters, plumbing pipes and tanks: everything to build and beautify a home.' },
-    href: '/solutions/interieur',
-    image: '/media/scenes/chantier-maison.webp',
+    id: 'acheter',
+    nom: { fr: 'Acheter près de chez vous', en: 'Buy near you' },
+    texte: { fr: 'Plus de 1 000 distributeurs vendent les produits SIPPEC : le service commercial vous indique le plus proche.', en: 'More than 1,000 dealers sell SIPPEC products: our sales team will point you to the nearest one.' },
+    href: '/contact',
+    image: '/media/finition/compo/carte-acheter.webp',
   },
   {
-    id: 'tertiaire',
-    nom: { fr: 'Immeubles et bureaux', en: 'Buildings and offices' },
-    texte: { fr: 'Cloisons Plakivoire, colles à carreaux et peintures de façade pour les grands chantiers.', en: 'Plakivoire partitions, tile adhesives and façade paints for large sites.' },
-    href: '/metiers/finition',
-    image: '/media/scenes/placo-bureau.webp',
+    id: 'chiffrer',
+    nom: { fr: 'Faire chiffrer un chantier', en: 'Get a site quoted' },
+    texte: { fr: 'Décrivez le chantier en quatre étapes : un commercial vous répond sous 24 heures ouvrées.', en: 'Describe the site in four steps: a sales rep answers within 24 working hours.' },
+    href: '/devis',
+    image: '/media/finition/compo/carte-chiffrer.webp',
   },
   {
-    id: 'reseaux',
-    nom: { fr: 'Eau et infrastructures', en: 'Water and infrastructure' },
-    texte: { fr: 'Adduction d’eau, assainissement et réseaux secs : des tubes PVC et PEHD pour les réseaux publics.', en: 'Water supply, sewerage and ducting: PVC and HDPE pipes for public networks.' },
-    href: '/metiers/plasturgie',
+    id: 'prescrire',
+    nom: { fr: 'Prescrire un produit', en: 'Specify a product' },
+    texte: { fr: 'Architectes et bureaux d’études : fiches techniques, normes et certificats à télécharger.', en: 'Architects and engineers: data sheets, standards and certificates to download.' },
+    href: '/documents',
     image: '/media/pages/accueil/solutions/plasturgie/ex-eau-potable.webp',
   },
   {
-    id: 'pros',
-    nom: { fr: 'Professionnels du bâtiment', en: 'Building professionals' },
-    texte: { fr: 'Artisans, entreprises et distributeurs : formation à l’Académie, devis et livraison.', en: 'Tradespeople, contractors and dealers: Academy training, quotes and delivery.' },
-    href: '/devis',
+    id: 'distribuer',
+    nom: { fr: 'Devenir distributeur', en: 'Become a dealer' },
+    texte: { fr: 'Quincaillerie, négoce ou entreprise : présentez votre activité, le service commercial vous rappelle.', en: 'Hardware store, merchant or contractor: tell us about your business and our sales team calls you back.' },
+    href: '/contact#distributeur',
     image: '/media/covers/offre-cover.webp',
   },
 ]

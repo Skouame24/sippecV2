@@ -82,7 +82,7 @@ const ETAPES = {
 const METIERS = [
   { id: 'plasturgie', fr: 'Tubes et cuves', en: 'Pipes and tanks', image: '/media/tubes/hero.webp' },
   { id: 'peinture', fr: 'Peintures', en: 'Paints', image: '/media/repli/univers-peinture.webp' },
-  { id: 'finition', fr: 'Plâtres et colles', en: 'Plasters and adhesives', image: '/media/finition/batisseurs.webp' },
+  { id: 'finition', fr: 'Plâtres et colles', en: 'Plasters and adhesives', image: '/media/finition/compo/gamme-claire.webp' },
   { id: 'plusieurs', fr: 'Plusieurs métiers', en: 'Several trades', image: '' },
 ] as const
 export type MetierDevis = (typeof METIERS)[number]['id']
@@ -336,7 +336,10 @@ export default function FormulaireDevis({
     const fautifs: string[] = []
     if (k === 0 && !metier) {
       marquer('metier', 'erreur', L.metierRequis[lang])
-      formulaire.current?.querySelector<HTMLInputElement>('input[name=metier]')?.focus()
+      formulaire.current?.querySelector<HTMLInputElement>('input[name=metier]')?.focus({ preventScroll: true })
+      requestAnimationFrame(() =>
+        document.getElementById('metier-aide')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
+      )
       return false
     }
     if (k === 1) {
@@ -456,6 +459,14 @@ export default function FormulaireDevis({
 
       {/* ── Étape 1 : le métier et la livraison ── */}
       <div className="devis-etape" hidden={etape !== 0}>
+        {/* L'erreur se place sous la question, au-dessus des tuiles : elle reste à l'écran */}
+        {msgDe('metier') && (
+          <div className="champ mb-4" data-etat="erreur">
+            <Aide id="metier-aide" etat="erreur">
+              {msgDe('metier')}
+            </Aide>
+          </div>
+        )}
         <fieldset className="devis-metiers">
           <legend className="sr-only">{etapes[0].titre}</legend>
           {METIERS.map((x) => (
@@ -482,13 +493,6 @@ export default function FormulaireDevis({
             </label>
           ))}
         </fieldset>
-        {msgDe('metier') && (
-          <div className="champ" data-etat="erreur">
-            <Aide id="metier-aide" etat="erreur">
-              {msgDe('metier')}
-            </Aide>
-          </div>
-        )}
         <div className="grid gap-5 mt-[clamp(28px,3vw,40px)]">
           <fieldset className="destination">
             <legend>{L.ou[lang]}</legend>
