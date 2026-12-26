@@ -6,7 +6,7 @@ import { momentsAcademie, imagesAcademie } from '@/content/site'
 import { chiffres, milliers } from '@/content/entreprise'
 import { inscrireAcademie } from '../formulaires'
 import { textesFormulaire } from '@/lib/textes-formulaires'
-import EnTete from '@/components/site/EnTete'
+import HeroPhoto from '@/components/site/HeroPhoto'
 import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
 import VideoLecteur from '@/components/site/VideoLecteur'
@@ -19,6 +19,10 @@ const L = {
     en: `Since 2018, the Academy has trained painters and plumbers free of charge in the right techniques and the right products. ${milliers(chiffres.academiciens, 'en')} tradespeople trained in Côte d’Ivoire and Burkina Faso.`,
   },
   inscrire: { fr: 'S’inscrire à une session', en: 'Sign up for a session' },
+  accroche: {
+    fr: (n: string) => `${n} artisans formés, gratuitement.`,
+    en: (n: string) => `${n} tradespeople trained, free of charge.`,
+  },
   lire: { fr: 'Lire la vidéo', en: 'Play the video' },
   videoLancement: { fr: 'Le lancement de l’Académie', en: 'The Academy launch' },
   videoBurkina: { fr: 'L’Académie au Burkina Faso', en: 'The Academy in Burkina Faso' },
@@ -115,14 +119,13 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
 
   return (
     <>
-      <EnTete
+      {/* La photo du groupe en pleine largeur ; le bloc reste sous les visages */}
+      <HeroPhoto
+        variante="pleine"
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
         filLabel={d.nav.fil}
-        sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang]}
+        titre={L.accroche[lang](milliers(chiffres.academiciens, lang))}
         image={HERO}
-        cadrage="50% 38%"
         actions={
           <a href="#inscription" className="btn">
             {L.inscrire[lang]}
@@ -137,6 +140,7 @@ export default async function PageAcademie({ params }: PageProps<'/[lang]/academ
             <h2 id="pour-titre" className="t-section m-0">
               {L.pour[lang]}
             </h2>
+            <p className="mt-5 mb-0 chapo max-w-[52ch]">{L.intro[lang]}</p>
             <ul className="mt-[clamp(28px,3vw,44px)] m-0 p-0 list-none">
               {L.publics.map((p) => (
                 <li key={p.nom.fr} className="border-t border-encre pt-4 pb-7" data-revele="">

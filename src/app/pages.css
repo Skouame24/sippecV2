@@ -156,3 +156,47 @@
   .film-kakemono video { object-fit: cover; }
   @media (max-width: 1023px) { .film-kakemono { width: min(100%, 340px); } }
 }
+
+/* ══ Débuts de page avec photo (26/12/2026) : HeroPhoto, variantes « coupe » et « pleine » ══ */
+@layer components {
+  .hero-photo__titre { margin: 0; font: 500 clamp(2.5rem, 4.6vw, 5rem)/1 var(--font-titre); letter-spacing: -.04em; text-wrap: balance; }
+  .hero-photo__sur { margin: 0 0 18px; font: 600 13px/1.3 var(--font-texte); letter-spacing: .16em; text-transform: uppercase; }
+  .hero-photo__chapo { margin: 22px 0 0; max-width: 44ch; font-size: clamp(1.05rem, 1.2vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+  .hero-photo__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .hero-photo__image { position: relative; overflow: hidden; background: var(--color-voile); }
+  .hero-photo__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Coupe : bleu SIPPEC à gauche, photo à droite jusqu'au bord */
+  .hero-photo--coupe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(540px, calc(100svh - 96px), 860px); background: var(--color-bleu); color: #fff; }
+  .hero-photo--coupe .hero-photo__panneau { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(20px, 2.4vw, 36px) clamp(28px, 4vw, 72px) clamp(40px, 5vw, 80px) max(var(--marge), calc((100vw - 1360px) / 2 + var(--marge))); }
+  .hero-photo--coupe .hero-photo__titre { max-width: 12ch; }
+  .hero-photo--coupe .hero-photo__sur { color: rgb(255 255 255 / .78); }
+  .hero-photo--coupe .hero-photo__chapo { color: rgb(255 255 255 / .88); }
+  .hero-photo--coupe .hero-photo__note { margin: 18px 0 0; color: rgb(255 255 255 / .78); font-size: 15px; }
+  .hero-photo--coupe .hero-photo__note b { color: #fff; font-weight: 500; }
+  @media (max-width: 1023px) {
+    .hero-photo--coupe { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-photo--coupe .hero-photo__panneau { padding: 20px var(--marge) 40px; }
+    .hero-photo--coupe .hero-photo__image { aspect-ratio: 4 / 3; }
+  }
+
+  /* Pleine : photo sur toute la largeur, bloc blanc en bas à gauche.
+     La photo est calée par le haut (--haut, en part de la largeur) pour garder toutes les têtes ;
+     le bloc ne recouvre que le bas de l'image, sous les visages (--visages : bas des visages, en part de la largeur). */
+  .hero-photo--pleine { --haut: 0.462; --visages: 0.368; --h: clamp(37vw, calc(100svh - 200px), 38.4vw); }
+  .hero-photo--pleine .hero-photo__image { height: var(--h); container-type: inline-size; }
+  .hero-photo--pleine .hero-photo__image img { object-position: 50% calc(var(--haut) * -100cqw); }
+  .hero-photo--pleine .hero-photo__calage { position: relative; z-index: 1; margin-top: min(0px, calc(var(--visages) * 100vw - var(--h))); }
+  .hero-photo__bloc { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 36px; width: fit-content; max-width: 100%; padding: clamp(16px, 1.6vw, 26px) clamp(22px, 2.4vw, 34px); background: #fff; color: var(--color-encre); border-radius: 4px; }
+  .hero-photo__bloc nav { flex-basis: 100%; }
+  .hero-photo--pleine .hero-photo__titre { font-size: clamp(1.7rem, 2.3vw, 2.6rem); line-height: 1.05; }
+  @media (min-width: 1024px) { .hero-photo--pleine .hero-photo__titre { white-space: nowrap; } }
+  .hero-photo--pleine .hero-photo__actions { margin-top: 0; }
+  @media (max-width: 767px) {
+    /* Téléphone : l'enseigne et tout le groupe, sans les logos incrustés en bas ; le bloc passe juste dessous */
+    .hero-photo--pleine { --haut: 0.27; --h: 57vw; }
+    .hero-photo--pleine .hero-photo__calage { margin-top: 0; padding-inline: 0; }
+    .hero-photo__bloc { border-radius: 0; }
+    .hero-photo__bloc { width: auto; }
+  }
+}

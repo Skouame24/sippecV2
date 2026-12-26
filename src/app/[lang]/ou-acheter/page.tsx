@@ -5,7 +5,7 @@ import { chemin, hasLocale, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { chiffres, contact, paysExport } from '@/content/entreprise'
 import { whatsapp } from '@/content/site'
-import EnTete from '@/components/site/EnTete'
+import HeroPhoto from '@/components/site/HeroPhoto'
 import { canon } from '@/lib/seo'
 
 /*
@@ -18,6 +18,9 @@ const milliers = (v: string, lang: Locale) => (lang === 'en' ? v.replace(/(\d)[\
 
 const L = {
   titre: { fr: 'Où acheter', en: 'Where to buy' },
+  accroche: { fr: 'Trouvez SIPPEC près de chez vous.', en: 'Find SIPPEC near you.' },
+  appelerCourt: { fr: 'Appeler', en: 'Call' },
+  commercial: { fr: 'Service commercial', en: 'Sales team' },
   fil: { fr: 'Où acheter', en: 'Where to buy' },
   sur: { fr: 'Réseau de distribution', en: 'Dealer network' },
   intro: {
@@ -74,12 +77,32 @@ export default async function PageOuAcheter({ params }: PageProps<'/[lang]/ou-ac
 
   return (
     <>
-      <EnTete
+      <HeroPhoto
+        variante="coupe"
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
         filLabel={d.nav.fil}
         sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang](milliers(chiffres.distributeurs, lang))}
+        titre={L.accroche[lang]}
+        texte={L.intro[lang](milliers(chiffres.distributeurs, lang))}
+        image="/media/pages/presentation/sippec-camion-livraison.jpg"
+        cadrage="78% 50%"
+        actions={
+          <>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn h-cine-btn">
+                {L.whatsapp[lang]}
+              </a>
+            )}
+            <a href={`tel:${tel}`} className="btn h-cine-btn-trait">
+              {L.appelerCourt[lang]}
+            </a>
+          </>
+        }
+        note={
+          <>
+            {L.commercial[lang]} <b className="num">{contact.commercial}</b>
+          </>
+        }
       />
 
       <section className="conteneur pb-[clamp(56px,7vw,104px)]" data-ton="clair" aria-label={L.titre[lang]}>
@@ -87,17 +110,7 @@ export default async function PageOuAcheter({ params }: PageProps<'/[lang]/ou-ac
           <li className="border-t border-encre pt-6">
             <h2 className="t-bloc m-0">{L.distributeurTitre[lang]}</h2>
             <p className="mt-4 mb-0 text-[16px] leading-relaxed max-w-[48ch]">{L.distributeurTexte[lang]}</p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <a href={`tel:${tel}`} className="btn">
-                {L.appeler[lang]}
-              </a>
-              {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-trait">
-                  {L.whatsapp[lang]}
-                </a>
-              )}
-            </div>
-            <p className="mt-4 mb-0 text-[15px]">
+            <p className="mt-5 mb-0 text-[15px]">
               <span className="num">{contact.commercial}</span>
               {' · '}
               <Link href={chemin(lang, '/contact#formulaire')} className="lien">
@@ -110,7 +123,7 @@ export default async function PageOuAcheter({ params }: PageProps<'/[lang]/ou-ac
             <h2 className="t-bloc m-0">{L.directTitre[lang]}</h2>
             <p className="mt-4 mb-0 text-[16px] leading-relaxed max-w-[48ch]">{L.directTexte[lang]}</p>
             <div className="mt-6">
-              <Link href={chemin(lang, '/devis')} className="btn btn-orange">
+              <Link href={chemin(lang, '/devis')} className="btn">
                 {L.devis[lang]}
               </Link>
             </div>
