@@ -180,21 +180,22 @@
     .hero-photo--coupe .hero-photo__image { aspect-ratio: 4 / 3; }
   }
 
-  /* Pleine : photo du groupe et bloc blanc posé dessus, en bas à gauche, sous les visages.
-     Repères de la photo (en part de sa largeur) : haut des casques 0.48, bas des visages 0.83, logos incrustés 0.848, rambarde 0.937.
-     Le bloc mesure 0.089 de la largeur : il commence sous les visages et recouvre le logo de gauche.
-     --w : largeur affichée de la photo, réduite sur les écrans bas pour que tout le groupe et le bloc tiennent
-     dans le premier écran (alors la photo se cale à droite, une bande sombre à gauche). */
-  .hero-photo--pleine { --w: min(100vw, calc((100svh - 96px) * 2.28)); }
-  .hero-photo--pleine .hero-photo__cadre { position: relative; height: min(calc(100svh - 96px), calc(var(--w) * 0.4574)); overflow: hidden; background: var(--color-encre); }
+  /* Pleine : photo du groupe sur toute la largeur (cover), bande blanche posée en bas de la photo.
+     Repères de la photo (en part de sa largeur) : haut des têtes du dernier rang 0.4733, bas des visages 0.8247,
+     logos incrustés (SIPPEC à gauche, Bureau Veritas à droite) à partir de 0.853.
+     La photo est calée pour que le haut de la bande tombe juste sous les visages (0.8247) : la bande recouvre
+     les deux logos et ne touche aucun visage. --hb : hauteur de la bande. Sur un écran bas, la photo perd
+     d'abord le haut (le mur, puis le sommet des casques), jamais le bas des visages. */
+  .hero-photo--pleine { --hb: 64px; --h: min(calc(100svh - 96px), calc(100vw * 0.3514 + var(--hb))); }
+  .hero-photo--pleine .hero-photo__cadre { position: relative; height: var(--h); overflow: hidden; background: var(--color-voile); }
   .hero-photo--pleine .hero-photo__image { position: absolute; inset: 0; background: none; }
-  .hero-photo--pleine .hero-photo__image img { inset: auto; right: 0; top: calc(var(--w) * -0.4798); width: var(--w); height: auto; object-fit: initial; }
-  /* Le bloc part du bord gauche de l'écran (il recouvre le logo incrusté en bas à gauche) ; son texte s'aligne sur la grille */
-  .hero-photo--pleine .hero-photo__calage { position: absolute; left: 0; bottom: 0; z-index: 1; max-width: none; margin: 0; padding: 0; }
-  .hero-photo--pleine .hero-photo__bloc { min-height: calc(var(--w) * 0.089); padding-left: max(var(--marge), calc((100vw - 1360px) / 2 + var(--marge))); padding-right: clamp(24px, 2.6vw, 40px); border-radius: 0 6px 0 0; align-content: center; }
-  .hero-photo__bloc { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; width: fit-content; max-width: 100%; padding: 14px clamp(20px, 2.2vw, 30px); background: #fff; color: var(--color-encre); border-radius: 6px 6px 0 0; }
-  .hero-photo__bloc nav { flex-basis: 100%; }
-  .hero-photo--pleine .hero-photo__titre { font-size: clamp(1.6rem, 2.2vw, 2.5rem); line-height: 1.05; }
+  .hero-photo--pleine .hero-photo__image img { inset: auto; left: 0; top: calc(var(--h) - var(--hb) - 100vw * 0.8247); width: 100vw; height: auto; object-fit: cover; }
+  .hero-photo--pleine .hero-photo__calage { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; max-width: none; margin: 0; padding: 0; background: #fff; }
+  .hero-photo__bloc { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; color: var(--color-encre); }
+  .hero-photo--pleine .hero-photo__bloc { min-height: var(--hb); width: 100%; max-width: 1360px; margin-inline: auto; padding: 8px var(--marge); }
+  /* Sur ordinateur, le fil d'Ariane reste pour les lecteurs d'écran : la bande n'a la place que du titre et du bouton */
+  .hero-photo--pleine .hero-photo__bloc nav { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero-photo--pleine .hero-photo__titre { font-size: clamp(1.5rem, 2.1vw, 2.4rem); line-height: 1.05; }
   .hero-photo--pleine .hero-photo__actions { margin-top: 0; }
   @media (min-width: 768px) { .hero-photo--pleine .hero-photo__titre { white-space: nowrap; } }
   @media (max-width: 767px) {
@@ -202,8 +203,10 @@
     .hero-photo--pleine .hero-photo__cadre { height: auto; overflow: visible; background: none; }
     .hero-photo--pleine .hero-photo__image { position: relative; height: 57vw; container-type: inline-size; background: var(--color-voile); }
     .hero-photo--pleine .hero-photo__image img { inset: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% calc(-27cqw); }
-    .hero-photo--pleine .hero-photo__calage { position: relative; padding-inline: 0; }
-    .hero-photo--pleine .hero-photo__bloc { width: auto; min-height: 0; border-radius: 0; padding: clamp(16px, 1.6vw, 26px) 22px; gap: 8px 36px; align-items: flex-end; }
+    .hero-photo--pleine .hero-photo__calage { position: relative; }
+    .hero-photo--pleine .hero-photo__bloc { min-height: 0; padding: clamp(16px, 1.6vw, 26px) 22px; gap: 8px 36px; align-items: flex-end; }
+    .hero-photo--pleine .hero-photo__bloc nav { position: static; width: auto; height: auto; overflow: visible; clip-path: none; flex-basis: 100%; }
+    .hero-photo--pleine .hero-photo__titre { font-size: 1.6rem; }
   }
 
 }
@@ -309,7 +312,6 @@
   /* Solutions : une entrée par besoin, avec les produits à utiliser ensemble */
   .besoins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: clamp(16px, 2vw, 26px) 0 0; padding: 0; list-style: none; }
   .besoins > li { display: flex; flex-direction: column; padding: 16px; border-radius: 6px; background: var(--color-voile); }
-  .besoins > li[data-ici='true'] { background: #fff; box-shadow: inset 0 0 0 2px var(--color-encre); }
   .besoins h2 { margin: 0; font: 500 clamp(1.2rem, 1.5vw, 1.5rem)/1.1 var(--font-titre); letter-spacing: -.02em; color: var(--color-encre); }
   .besoins > li > p { margin: 6px 0 0; color: var(--color-anthracite); font-size: 14px; line-height: 1.4; }
   .besoins ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: b; }

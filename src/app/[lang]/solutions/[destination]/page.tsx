@@ -91,8 +91,9 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
         }
         enfants={
           <ul className="besoins" aria-label={L.besoins[lang]}>
-            {BESOINS.map((b) => (
-              <li key={b.id} data-ici={b.destination === dest.id ? 'true' : undefined}>
+            {/* Les besoins de cette destination d'abord, les autres ensuite, tous dans le même style */}
+            {[...BESOINS.filter((b) => b.destination === dest.id), ...BESOINS.filter((b) => b.destination !== dest.id)].map((b) => (
+              <li key={b.id}>
                 <h2>{tr(b.nom, lang)}</h2>
                 <p>{tr(b.texte, lang)}</p>
                 <ol>
