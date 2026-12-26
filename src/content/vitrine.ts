@@ -54,7 +54,7 @@ export const APPLICATIONS_EAU: Application[] = [
     nom: { fr: 'Forage', en: 'Boreholes' },
     texte: { fr: 'Tubes et crépines pour capter les eaux souterraines.', en: 'Casings and screens to tap groundwater.' },
     cote: { fr: 'Ø 110 à Ø 400', en: 'Ø 110 to Ø 400' },
-    image: '/media/tubes/scenes/forage.webp',
+    image: '/media/tubes/scenes/forage-produit.webp',
     produit: 'tube-crepine-forage',
   },
   {
@@ -223,7 +223,7 @@ export const VOYAGE_EAU: Etape[] = [
     titre: { fr: 'Aller chercher l’eau sous terre.', en: 'Reach the water underground.' },
     texte: { fr: 'Tubes et crépines de forage en PVC : l’eau souterraine remonte propre, sans corrosion.', en: 'PVC borehole casings and screens: groundwater comes up clean, with no corrosion.' },
     cote: { fr: 'Ø 110 à Ø 400', en: 'Ø 110 to Ø 400' },
-    image: '/media/tubes/scenes/forage.webp',
+    image: '/media/tubes/scenes/forage-produit.webp',
     produit: 'tube-crepine-forage',
   },
   {

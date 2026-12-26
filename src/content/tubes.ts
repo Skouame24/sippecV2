@@ -30,7 +30,7 @@ export const RESEAUX: Support[] = [
     id: 'eau-potable',
     nom: { fr: 'Eau potable', en: 'Drinking water' },
     question: { fr: 'Réseau, branchement, maison', en: 'Mains, connection, home' },
-    image: '/media/tubes/scenes/eau-potable.webp',
+    image: '/media/repli/tube-accueil.webp',
     texte: {
       fr: 'Du réseau enterré au robinet : tubes sous pression de qualité alimentaire, puis le PPR dans le bâtiment, et une cuve pour la réserve.',
       en: 'From the buried mains to the tap: food-grade pressure pipes, then PPR inside the building, and a tank for storage.',
@@ -57,7 +57,7 @@ export const RESEAUX: Support[] = [
     id: 'forage',
     nom: { fr: 'Forage d’eau', en: 'Water borehole' },
     question: { fr: 'Ville, village, exploitation', en: 'Town, village, farm' },
-    image: '/media/tubes/scenes/forage.webp',
+    image: '/media/tubes/scenes/forage-produit.webp',
     texte: {
       fr: 'Tuber le forage avec des tubes pleins et des crépines, remonter l’eau, la stocker, puis irriguer.',
       en: 'Case the borehole with plain pipes and screens, bring the water up, store it, then irrigate.',

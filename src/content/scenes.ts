@@ -196,8 +196,8 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; chapitres: 
     sur: { fr: 'Sur le terrain', en: 'In the field' },
     titre: { fr: 'Là où l’eau commence.', en: 'Where water begins.' },
     texte: {
-      fr: 'Le forage qui fait jaillir l’eau pour tout le village, et les tubes qu’il met en jeu.',
-      en: 'The borehole that brings water to the whole village, and the pipes involved.',
+      fr: 'Le forage, et les tubes et crépines PVC qui le tubent, fabriqués à Yopougon.',
+      en: 'The borehole, and the PVC casings and screens that line it, made in Yopougon.',
     },
     chapitres: [
       {
@@ -208,8 +208,7 @@ export const SCENES: Record<UniversId, { sur: T; titre: T; texte: T; chapitres: 
           en: 'PVC borehole casings and screens: groundwater comes up clean, with no corrosion.',
         },
         scenes: [
-          { src: s('fontaine-village'), titre: { fr: 'L’eau jaillit pour tout le village', en: 'Water for the whole village' }, cadrage: '50% 50%' },
-          { src: s('forage-jaillissant'), titre: { fr: 'Tubes et crépines de forage', en: 'Borehole pipes and screens' }, cadrage: '50% 45%' },
+          { src: '/media/tubes/scenes/forage-produit.webp', titre: { fr: 'Tubes et crépines de forage', en: 'Borehole pipes and screens' }, cadrage: '50% 50%' },
         ],
         produits: ['tube-crepine-forage'],
       },
@@ -240,5 +239,4 @@ export const VUES_PRODUIT: Record<string, string[]> = {
   'champion-vinylique-exterieur': [s('facade-grise')],
   'peinture-routiere': [s('routiere-menuiserie')],
   'vernis-marin-concentre': [s('routiere-menuiserie')],
-  'tube-crepine-forage': [s('forage-jaillissant'), s('fontaine-village')],
 }

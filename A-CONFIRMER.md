@@ -296,3 +296,9 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Royal Vinylique Mat** : la fiche disait « intérieur et extérieur » alors que la fiche technique dit « Intérieur » (il existe un Royal Mat intérieur et extérieur à part). Le site dit maintenant « Intérieur ». À valider par le service technique. Les signes « => » du mode d'emploi sont retirés.
 - **Casque de sécurité** : texte réécrit. Il reste classé dans Tubes et cuves (plasturgie), comme sur l'ancien site. Est-il fabriqué par SIPPEC ou acheté et revendu ? S'il est revendu, faut-il le garder au catalogue ?
 - **Le groupe** : la page finit maintenant sur « Travailler avec SIPPEC » (devis, où acheter, devenir distributeur). **À fournir** : le portrait et le mot signé de l'Administrateur général, l'année de chaque distinction, la liste des chantiers réalisés.
+- **Version (1) du tour complet** :
+  - **Tuyau bleu et gouttes** : les scènes du forage jaillissant (page Tubes, réseaux « Eau potable » et « Forage », fiche Tube crépine) sont remplacées par les vrais tubes du catalogue sur fond neutre (`public/media/tubes/scenes/forage-produit.webp`) et par le rendu du tube PVC-U marqué. Les images d'origine restent dans `public/media/scenes` et `public/media/tubes/scenes`.
+  - **Sac Plâtre Force** : le bas déchiré est repris, et le sac est coupé net sous « 40KG ». Une vraie photo détourée du sac reste préférable.
+  - **Heros Tubes, Peintures, Plâtres et colles** : les boutons restent visibles à 1366 × 599.
+  - **Pastilles du devis** : rondes, 44 × 44 px.
+  - **Hero Peintures** : le seau gris sur fond gris reste en place, faute d'une meilleure image. **À fournir** : une photo d'un mur ou d'une façade peinte en Royal.

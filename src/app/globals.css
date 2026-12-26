@@ -407,7 +407,7 @@
   .devis-progression li { display: flex; justify-content: center; }
   .devis-progression button { position: relative; display: grid; justify-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-anthracite); font: inherit; cursor: pointer; }
   .devis-progression button:disabled { cursor: default; }
-  .devis-progression .pastille { display: grid; place-items: center; flex: none; width: 44px; height: 44px; aspect-ratio: 1; border-radius: 50%; background: var(--color-blanc); box-shadow: inset 0 0 0 2px var(--color-trait); font: 600 1.05rem/1 var(--font-titre); transition: background-color var(--duree-panneau) var(--ease-rigide), color var(--duree-panneau) var(--ease-rigide), box-shadow var(--duree-panneau) var(--ease-rigide); }
+  .devis-progression .pastille { display: grid; place-items: center; flex: none; width: 44px; min-width: 0; height: 44px; padding: 0; aspect-ratio: 1; border-radius: 50%; background: var(--color-blanc); box-shadow: inset 0 0 0 2px var(--color-trait); font: 600 1.05rem/1 var(--font-titre); transition: background-color var(--duree-panneau) var(--ease-rigide), color var(--duree-panneau) var(--ease-rigide), box-shadow var(--duree-panneau) var(--ease-rigide); }
   .devis-progression .libelle { font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
   .devis-progression button[data-fait] .pastille { background: var(--color-encre); color: #fff; box-shadow: none; }
   .devis-progression button[data-fait] { color: var(--color-encre); }
