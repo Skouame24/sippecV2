@@ -31,7 +31,14 @@ const LOGOS_CERTIFS: Record<string, string> = {
 }
 
 const A = {
-  h1: { fr: 'SIPPEC, fabricant ivoirien de tubes, cuves, peintures et produits de finition', en: 'SIPPEC, Ivorian maker of pipes, tanks, paints and finishing products' },
+  heroSur: { fr: 'SIPPEC · Fabricant ivoirien', en: 'SIPPEC · Ivorian manufacturer' },
+  heroTitre: { fr: 'Tubes, cuves, peintures, plâtres et colles.', en: 'Pipes, tanks, paints, plasters and adhesives.' },
+  heroTitre2: { fr: 'Fabriqués à Yopougon.', en: 'Made in Yopougon.' },
+  heroTexte: {
+    fr: 'Du réseau d’eau à la dernière couche de peinture, un seul fabricant pour votre chantier.',
+    en: 'From the water network to the last coat of paint, one manufacturer for your whole site.',
+  },
+  ouAcheter: { fr: 'Où acheter', en: 'Where to buy' },
   region: { fr: 'Nos trois univers', en: 'Our three ranges' },
   pause: { fr: 'Mettre en pause le défilement', en: 'Pause the slideshow' },
   lecture: { fr: 'Reprendre le défilement', en: 'Resume the slideshow' },
@@ -241,13 +248,18 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
 
   return (
     <>
-      <h1 className="sr-only">{t('h1')}</h1>
-
       {/* ── Grand écran ──────────────────────────────────────────── */}
       <HeroCinema
         diapos={diapos}
         devis={{ href: chemin(lang, '/devis'), label: t('devis') }}
         textes={{ pause: t('pause'), lecture: t('lecture'), precedent: t('precedent'), suivant: t('suivant'), region: t('region') }}
+        message={{
+          sur: t('heroSur'),
+          titre: [t('heroTitre'), t('heroTitre2')],
+          texte: t('heroTexte'),
+          principal: { href: chemin(lang, '/devis'), label: t('devis') },
+          second: { href: chemin(lang, '/ou-acheter'), label: t('ouAcheter') },
+        }}
         chiffres={[
           { valeur: nombre(chiffres.surface), legende: t('depuis') },
           { valeur: String(nPays), legende: t('pays') },

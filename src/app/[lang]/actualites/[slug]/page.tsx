@@ -4,7 +4,7 @@ import Section from '@/components/site/Section'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { actualites } from '@/content/actualites'
+import { actualites, ACTUALITES_PUBLIEES } from '@/content/actualites'
 import Fil from '@/components/site/Fil'
 import BlocWhatsApp from '@/components/site/BlocWhatsApp'
 import IconeService from '@/components/site/IconeService'
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/actualites
 export default async function PageActualite({ params }: PageProps<'/[lang]/actualites/[slug]'>) {
   const { lang, slug } = await params
   const a = actualites.find((x) => x.slug === slug)
-  if (!hasLocale(lang) || !a) notFound()
+  if (!hasLocale(lang) || !a || !ACTUALITES_PUBLIEES) notFound()
   const d = await getDictionary(lang)
   const url = `https://www.sippec.ci${chemin(lang, `/actualites/${a.slug}`)}`
   const partage = `https://wa.me/?text=${encodeURIComponent(`${tr(a.titre, lang)} ${url}`)}`

@@ -285,3 +285,14 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Réclamation** : toujours dans le menu, mais dans la couleur du menu (seul le bouclier reste orange) ; le rouge inquiétait.
 - **Ø225 PN25** : « à confirmer » reste affiché dans le tableau, conformément à la règle « jamais tranché en silence ». L'auditeur demande de le retirer : SIPPEC doit trancher 18,2 mm (fiche) ou 20,5 mm (ISO 1452-2).
 - Toujours ouverts : numéro WhatsApp Business, licence web de Geomanist, année de départ (2011 ou 2004), nuancier réel.
+
+## Tour complet du 26/12/2026 : corrections appliquées et points pour SIPPEC
+- **Actualités dépubliées** : les cinq articles n'avaient pas de texte. La page, les articles, le lien du menu, du pied de page, du plan du site et de la recherche sont masqués (`ACTUALITES_PUBLIEES = false` dans `src/content/actualites.ts`). **À fournir** : les textes intégraux et les photos ; il suffit alors de repasser l'interrupteur à `true`.
+- **Menu** : « Activités » (un seul panneau, les trois métiers avec leurs marques), « Le groupe », « Services », « Où acheter », « Contact », « Réclamation », « Demander un devis ». Carrières passe au pied de page. La réclamation reste dans la barre, en couleur neutre, comme SIPPEC l'avait demandé : l'auditeur propose de la garder seulement dans Services et le pied de page. À trancher.
+- **Accueil** : un seul message fixe (« Tubes, cuves, peintures, plâtres et colles. Fabriqués à Yopougon. »), boutons « Demander un devis » et « Où acheter » ; les images des trois métiers défilent derrière.
+- **Nouvelle page « Où acheter »** (`/ou-acheter`) : chez un distributeur (appel ou WhatsApp au service commercial), en direct sur devis, à l'export, devenir distributeur. **À fournir** : la liste des points de vente par ville, pour la carte.
+- **Contact** : quatre portes dans l'ordre devis, achat, message, réclamation.
+- **Hero Tubes et cuves** : la vidéo 3D est remplacée par la photo réelle du laboratoire R&D. Le Groupe utilise des images tirées du film de l'usine. **À fournir** : des photos récentes en haute définition de l'usine, des lignes et des produits.
+- **Royal Vinylique Mat** : la fiche disait « intérieur et extérieur » alors que la fiche technique dit « Intérieur » (il existe un Royal Mat intérieur et extérieur à part). Le site dit maintenant « Intérieur ». À valider par le service technique. Les signes « => » du mode d'emploi sont retirés.
+- **Casque de sécurité** : texte réécrit. Il reste classé dans Tubes et cuves (plasturgie), comme sur l'ancien site. Est-il fabriqué par SIPPEC ou acheté et revendu ? S'il est revendu, faut-il le garder au catalogue ?
+- **Le groupe** : la page finit maintenant sur « Travailler avec SIPPEC » (devis, où acheter, devenir distributeur). **À fournir** : le portrait et le mot signé de l'Administrateur général, l'année de chaque distinction, la liste des chantiers réalisés.

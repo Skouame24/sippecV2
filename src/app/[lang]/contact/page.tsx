@@ -22,8 +22,8 @@ const L = {
   titre: { fr: 'Parlons de votre chantier.', en: 'Let’s talk about your project.' },
   fil: { fr: 'Contact', en: 'Contact' },
   intro: {
-    fr: 'Un devis, une réclamation ou une question : choisissez la bonne porte, la bonne équipe vous répond. Le standard vous oriente aussi.',
-    en: 'A quote, a claim or a question: choose the right door and the right team answers. The switchboard can also direct you.',
+    fr: 'Un devis, un point de vente, une question ou une réclamation : choisissez la bonne porte, la bonne équipe vous répond. Le standard vous oriente aussi.',
+    en: 'A quote, an outlet, a question or a claim: choose the right door and the right team answers. The switchboard can also direct you.',
   },
   portes: { fr: 'Votre demande', en: 'Your request' },
   hOuvrees: { fr: 'h ouvrées', en: 'working h' },
@@ -33,6 +33,13 @@ const L = {
     titre: { fr: 'Demander un devis', en: 'Request a quote' },
     texte: { fr: 'Quantités, chantier, livraison : un commercial chiffre votre besoin.', en: 'Quantities, site, delivery: a sales rep prices what you need.' },
     suivi: { fr: 'Numéro de suivi D-…', en: 'Tracking number D-…' },
+  },
+  porteAcheter: {
+    sur: { fr: 'Achat', en: 'Buying' },
+    legende: { fr: 'distributeurs en Côte d’Ivoire', en: 'dealers in Côte d’Ivoire' },
+    titre: { fr: 'Où acheter', en: 'Where to buy' },
+    texte: { fr: 'Quincailleries et négoces de matériaux : le service commercial vous indique le point de vente le plus proche.', en: 'Hardware stores and builders’ merchants: the sales team points you to the nearest outlet.' },
+    suivi: { fr: 'Par téléphone ou WhatsApp', en: 'By phone or WhatsApp' },
   },
   porteReclamation: {
     sur: { fr: 'Réclamation', en: 'Claim' },
@@ -163,8 +170,9 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
   /* Les trois portes : chaque demande a son délai et son numéro de suivi */
   const portes = [
     { id: 'devis', delai: '24', unite: 'h', href: chemin(lang, '/devis'), ...L.porteDevis },
-    { id: 'reclamation', delai: '72', unite: L.hOuvrees[lang], href: '#reclamation', ...L.porteReclamation },
+    { id: 'acheter', delai: lang === 'fr' ? '1 000' : '1,000', unite: '+', href: chemin(lang, '/ou-acheter'), ...L.porteAcheter },
     { id: 'ecrire', delai: '24', unite: 'h', href: '#formulaire', ...L.porteEcrire },
+    { id: 'reclamation', delai: '72', unite: L.hOuvrees[lang], href: '#reclamation', ...L.porteReclamation },
   ]
 
   return (

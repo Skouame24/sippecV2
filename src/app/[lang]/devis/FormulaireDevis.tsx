@@ -80,7 +80,7 @@ const ETAPES = {
 
 /** Les métiers proposés à la première étape (mêmes visuels que les pages métier) */
 const METIERS = [
-  { id: 'plasturgie', fr: 'Tubes et cuves', en: 'Pipes and tanks', image: '/media/tubes/hero.webp' },
+  { id: 'plasturgie', fr: 'Tubes et cuves', en: 'Pipes and tanks', image: '/media/repli/tube-accueil.webp' },
   { id: 'peinture', fr: 'Peintures', en: 'Paints', image: '/media/repli/univers-peinture.webp' },
   { id: 'finition', fr: 'Plâtres et colles', en: 'Plasters and adhesives', image: '/media/finition/compo/gamme-claire.webp' },
   { id: 'plusieurs', fr: 'Plusieurs métiers', en: 'Several trades', image: '' },

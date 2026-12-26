@@ -1,9 +1,9 @@
 'use client'
 
 /*
-  En-tête de la vitrine : six entrées, pas plus.
-  Les trois univers ouvrent un panneau (familles, visuel, lien vers toute la gamme), « Services » regroupe
-  les outils et les pages pratiques. Tout le reste vit dans le pied de page.
+  En-tête de la vitrine : six entrées, pas plus (tour du site du 26/12/2026).
+  « Activités » ouvre un seul panneau pour tous les métiers (un 4e métier y prend place sans toucher à la barre),
+  « Services » regroupe les outils, « Où acheter » mène au réseau de distribution. Le reste vit dans le pied de page.
   Survol pour la souris, clic pour le toucher et le clavier ; Échap ou un clic dehors referment.
 */
 import Link from 'next/link'
@@ -24,6 +24,8 @@ export type UniversNav = {
   image: string
   couleur: string
   familles: { nom: string; href: string; n: number }[]
+  /** Marques connues du métier, citées dans le panneau Activités */
+  marques: string[]
 }
 export type LienNav = { nom: string; texte: string; href: string }
 
@@ -31,8 +33,8 @@ type Props = {
   lang: Locale
   univers: UniversNav[]
   services: LienNav[]
-  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; reclamation: string }
-  textes: { groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
+  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; reclamation: string; ouAcheter: string }
+  textes: { activites: string; ouAcheter: string; groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
   langue: { court: string; label: string }
 }
 
@@ -115,7 +117,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
   }
   const actif = (href: string) => pathname === href || pathname?.startsWith(href + '/')
 
-  const panneauUnivers = univers.find((u) => u.id === ouvert)
+  const activiteActive = univers.some((u) => actif(u.href))
 
   return (
     <header
@@ -135,25 +137,19 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
 
         <nav aria-label={textes.principale} className="max-[1279px]:hidden">
           <ul className="v-nav">
-            {univers.map((u) => (
-              <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
-                {/* Le nom mène à la page du métier ; le survol (ou la flèche) déplie le menu */}
-                <Link href={u.href} aria-current={actif(u.href) ? 'page' : undefined}>
-                  {u.libelle}
-                  {actif(u.href) && <Trait />}
-                </Link>
-                <button
-                  type="button"
-                  className="v-nav-fleche"
-                  aria-expanded={ouvert === u.id}
-                  aria-controls="v-menu"
-                  aria-label={`${textes.sousMenu} ${u.libelle}`}
-                  onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
-                >
-                  <Chevron className="chev" />
-                </button>
-              </li>
-            ))}
+            <li onMouseEnter={() => survol('activites')}>
+              <button
+                type="button"
+                aria-expanded={ouvert === 'activites'}
+                aria-controls="v-menu"
+                data-actif={activiteActive ? 'true' : undefined}
+                onClick={() => setOuvert((o) => (o === 'activites' ? null : 'activites'))}
+              >
+                {textes.activites}
+                <Chevron className="chev" />
+                {activiteActive && <Trait />}
+              </button>
+            </li>
             <li onMouseEnter={() => survol(null)}>
               <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
                 {textes.groupe}
@@ -165,6 +161,12 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
                 {textes.services}
                 <Chevron className="chev" />
               </button>
+            </li>
+            <li onMouseEnter={() => survol(null)}>
+              <Link href={liens.ouAcheter} aria-current={actif(liens.ouAcheter) ? 'page' : undefined}>
+                {textes.ouAcheter}
+                {actif(liens.ouAcheter) && <Trait />}
+              </Link>
             </li>
             <li onMouseEnter={() => survol(null)}>
               <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
@@ -220,36 +222,36 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
 
       {/* Panneau d'un univers ou des services */}
       {ouvert && (
-        <div id="v-menu" className="v-menu max-[1279px]:hidden" onMouseEnter={() => survol(ouvert)}>
-          {panneauUnivers ? (
-            <div className="v-conteneur colonnes">
-              <div>
-                <p className="v-sur" data-u={panneauUnivers.id}>
-                  {panneauUnivers.libelle}
-                </p>
-                <h3>{panneauUnivers.accroche}</h3>
-                <Link href={panneauUnivers.href} className="v-lien mt-6">
-                  {panneauUnivers.voir}
-                  <span className="fl">
-                    <Fleche />
-                  </span>
-                </Link>
-              </div>
-              <ul className="familles">
-                {panneauUnivers.familles.map((f) => (
-                  <li key={f.nom}>
-                    <Link href={f.href}>
-                      {f.nom}
-                      <small>{f.n}</small>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href={panneauUnivers.href} className="vedette" tabIndex={-1} aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={panneauUnivers.image} alt="" />
-                <span>{textes.tout}</span>
-              </Link>
+        <div id="v-menu" className="v-menu max-[1279px]:hidden" data-lenis-prevent="" onMouseEnter={() => survol(ouvert)}>
+          {ouvert === 'activites' ? (
+            <div className="v-conteneur activites">
+              {univers.map((u) => (
+                <div key={u.id} className="activite">
+                  <p className="v-sur" data-u={u.id}>
+                    {u.libelle}
+                  </p>
+                  <h3>
+                    <Link href={u.href}>{u.accroche}</Link>
+                  </h3>
+                  {u.marques.length > 0 && <p className="marques">{u.marques.join(' · ')}</p>}
+                  <ul className="familles">
+                    {u.familles.slice(0, 6).map((f) => (
+                      <li key={f.nom}>
+                        <Link href={f.href}>
+                          {f.nom}
+                          <small>{f.n}</small>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={u.href} className="v-lien mt-5">
+                    {u.voir}
+                    <span className="fl">
+                      <Fleche />
+                    </span>
+                  </Link>
+                </div>
+              ))}
             </div>
           ) : (
             <div className="v-conteneur colonnes" style={{ gridTemplateColumns: '1fr 2fr' }}>
@@ -307,6 +309,11 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
               <li className="border-b border-trait">
                 <Link href={liens.groupe} className="flex py-5 text-[1.4rem] tracking-[-0.02em]">
                   {textes.groupe}
+                </Link>
+              </li>
+              <li className="border-b border-trait">
+                <Link href={liens.ouAcheter} className="flex py-5 text-[1.4rem] tracking-[-0.02em]">
+                  {textes.ouAcheter}
                 </Link>
               </li>
               <li className="border-b border-trait">

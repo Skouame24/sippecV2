@@ -931,7 +931,7 @@
     "support": "Intérieur,Mat,Mur",
     "sechage": "Séchage (25°C - 80%HR) : Sec : 50 min",
     "preparation": "En fonction de la nature ou de l’état du support,\nprocéder à un grattage, égrenage ou ponçage pour\néliminer toute partie non adhérente.\nS’assurer que les murs soient secs et exemptes de\ntoute l’humidité ou moisissure.\nIl est néanmoins recommandé d’appliquer une couche\nde Fixoprim.\nCes conseils ont une portée indicatrice mais ne\npeuvent suppléer à un descriptif approprié à la nature et\nà l'état des Fonds à mettre en peinture.",
-    "application": "Dilution : à l’eau,\nMatériel : brosse ou rouleau\nTaux de dilution : => 15 à 20 % en première couche ; => 15 à 20 % en deuxième couche\nApplication : 2 couches de Royal vinylique\nSupport : support neuf, plâtre et dérivés, menuiserie bois et dérivés, enduit de liant hydraulique, ou de lissage;"
+    "application": "Dilution : à l’eau,\nMatériel : brosse ou rouleau\nTaux de dilution : 15 à 20 % en première couche, 15 à 20 % en deuxième couche\nApplication : 2 couches de Royal vinylique\nSupport : support neuf, plâtre et dérivés, menuiserie bois et dérivés, enduit de liant hydraulique, ou de lissage;"
    },
    "systeme": [
     {
@@ -1434,7 +1434,7 @@
    "nom": "Casque de sécurité",
    "univers": "plasturgie",
    "famille": "Équipements de protection",
-   "resume": "Les casques de sécurité SIPPEC sont essentiellement destinés à protéger la partie supérieure de la tête du porteur contre les chocs provoqués : - par des chutes d’objets d’un niveau supérieur (principalement sur les chantiers ou lors de manutentions). - par des heurts avec des installations ou sur le sol lors d’une chute de plain-pied ou lors de travaux en hauteur. - par des impacts avec des éclats solides ou des liquides projetés.",
+   "resume": "Casque de chantier en plastique qui protège le haut de la tête contre la chute d’objets, les heurts lors d’une chute ou d’un travail en hauteur, et les projections d’éclats ou de liquides.",
    "zones": [],
    "images": [
     "/media/catalogue/plasturgie/77/casque-de-protection.webp"

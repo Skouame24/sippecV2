@@ -30,7 +30,7 @@ export const DIFFERENCES: Difference[] = [
       { valeur: '3', legende: { fr: 'métiers, un seul complexe', en: 'trades, one complex' } },
       { valeur: '500', legende: { fr: 'références (formats, teintes, diamètres)', en: 'product references (sizes, colours, diameters)' } },
     ],
-    visuel: { type: 'trio', alt: { fr: 'Un tube PVC-U marqué, un pot Royal, une plaque Plakivoire et un sac de Crépi.', en: 'A marked PVC-U pipe, a Royal paint can, a Plakivoire board and a bag of Crépi.' } },
+    visuel: { type: 'trio', alt: { fr: 'Un tube PVC-U marqué, un pot Royal, une plaque Plakivoire et un sac de Plâtre d’Ivoire.', en: 'A marked PVC-U pipe, a Royal paint can, a Plakivoire board and a bag of Plâtre d’Ivoire.' } },
     lien: { libelle: { fr: 'Nos trois métiers', en: 'Our three trades' }, href: '#metiers' },
   },
   {
@@ -132,7 +132,8 @@ export const DIFFERENCES: Difference[] = [
 
 /** Photo de chaque date des Repères (visuels déjà publiés sur le site) */
 export const IMAGES_JALONS: Record<string, string> = {
-  '2011': '/media/tubes/hero.webp',
+  // Image de la vidéo réelle « BU PVC » : un opérateur sur la ligne d'extrusion
+  '2011': '/media/groupe/production-tubes.webp',
   '2016': '/media/videos/carriere_timelipse.jpg',
   '2018': '/media/pages/sippec-academie/moments/1.webp',
   '2019': '/media/groupe/usine.webp',
@@ -141,7 +142,7 @@ export const IMAGES_JALONS: Record<string, string> = {
 
 /** Visuel d'en-tête de chaque métier (les mêmes que les pages métiers) */
 export const VISUEL_METIER: Record<string, string> = {
-  plasturgie: '/media/tubes/hero.webp',
+  plasturgie: '/media/pages/garanties/rd_plasturgie.webp',
   peinture: '/media/repli/univers-peinture.webp',
   finition: '/media/finition/compo/gamme-claire.webp',
 }

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { actualites } from '@/content/actualites'
+import { actualites, ACTUALITES_PUBLIEES } from '@/content/actualites'
 import { dateLongue } from '@/lib/dates'
 import { whatsapp } from '@/content/site'
 import EnTete from '@/components/site/EnTete'
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/actualites
 
 export default async function PageActualites({ params }: PageProps<'/[lang]/actualites'>) {
   const { lang } = await params
-  if (!hasLocale(lang)) notFound()
+  if (!hasLocale(lang) || !ACTUALITES_PUBLIEES) notFound()
   const d = await getDictionary(lang)
   const [une, ...autres] = actualites
   const date = dateLongue(une, lang)

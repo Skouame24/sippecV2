@@ -492,7 +492,9 @@ export default async function PageMetier({ params }: PageProps<'/[lang]/metiers/
           <ScenesPeinture />
           <HeroPeinture
             image={HERO_TUBES.image}
-            video={existsSync(join(process.cwd(), 'public', HERO_TUBES.video)) ? HERO_TUBES.video : undefined}
+            cadrage={HERO_TUBES.cadrage}
+            voile={0.5}
+            video={HERO_TUBES.video && existsSync(join(process.cwd(), 'public', HERO_TUBES.video)) ? HERO_TUBES.video : undefined}
             sur={L.tubesSur[lang]}
             titre={tr(HERO_TUBES.titre, lang)}
             devise={tr(HERO_TUBES.devise, lang)}

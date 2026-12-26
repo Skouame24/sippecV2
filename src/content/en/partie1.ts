@@ -103,12 +103,12 @@ export const PARTIE1: Record<string, TraductionProduit> = {
   },
   'royal-vinylique-mat': {
     nom: 'Royal Vinyl Matt',
-    resume: 'Deep matt paint made with acrylic copolymers, for interior and exterior use.',
+    resume: 'Deep matt paint made with acrylic copolymers, for interior walls and ceilings.',
     caracteristiques: [
       ['Finish', 'Deep matt'],
       ['Coverage', '6 to 8 m²/kg per coat'],
       ['Colours', 'White in stock, SIPPEC colour chart on the tinting machine'],
-      ['Use', 'Interior and exterior'],
+      ['Use', 'Interior'],
     ],
     infos: {
       aspect: 'Textured matt',

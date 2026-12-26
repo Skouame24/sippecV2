@@ -5,6 +5,13 @@
 */
 import type { T } from '@/i18n/config'
 
+/**
+  Les articles n'ont pas encore leur texte intégral (tour du site du 26/12/2026) : la rubrique est
+  dépubliée (pages en 404, liens retirés du menu, du pied de page, de la recherche et du plan du site).
+  Passer à true dès que SIPPEC a livré les textes.
+*/
+export const ACTUALITES_PUBLIEES = false
+
 export type Actualite = {
   slug: string
   titre: T

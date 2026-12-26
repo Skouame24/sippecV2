@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /*
-  Grand écran d'accueil : une diapositive par univers, vidéo ou photo plein cadre,
-  accroche en très grand, onglets numérotés qui se remplissent, et une carte de chiffres
+  Grand écran d'accueil : une diapositive par univers, vidéo ou photo plein cadre.
+  Avec `message`, un seul message fixe (le h1 de la page) reste posé pendant que les
+  images des métiers défilent derrière ; sans, chaque diapositive porte son accroche, onglets numérotés qui se remplissent, et une carte de chiffres
   qui déborde sur la section suivante.
   Défilement automatique (7 s), en pause au survol, au focus, ou sur demande (bouton pause).
   Mouvement réduit : pas de défilement automatique ni de zoom lent.
@@ -26,6 +27,14 @@ export type DiapoAffichee = {
 
 export type Chiffre = { valeur: string; legende: string }
 
+export type MessageHero = {
+  sur: string
+  titre: [string, string]
+  texte: string
+  principal: { href: string; label: string }
+  second: { href: string; label: string }
+}
+
 const DUREE = 7000
 
 export default function HeroCinema({
@@ -33,11 +42,13 @@ export default function HeroCinema({
   chiffres,
   devis,
   textes,
+  message,
 }: {
   diapos: DiapoAffichee[]
   chiffres: Chiffre[]
   devis: { href: string; label: string }
   textes: { pause: string; lecture: string; precedent: string; suivant: string; region: string }
+  message?: MessageHero
 }) {
   const [actif, setActif] = useState(0)
   // Le grand écran défile tout seul, même sous la souris : seul le bouton pause l'arrête
@@ -123,6 +134,7 @@ export default function HeroCinema({
             </div>
             <div className="voile" />
 
+            {!message && (
             <div className="contenu v-conteneur">
               <p className="sur">
                 <span className="num">{String(i + 1).padStart(2, '0')}</span>
@@ -151,8 +163,40 @@ export default function HeroCinema({
                 </Link>
               </div>
             </div>
+            )}
           </div>
         ))}
+
+        {/* Message unique : posé au-dessus des images, il ne rejoue pas son entrée à chaque diapositive */}
+        {message && (
+          <div className="h-cine-diapo h-cine-fixe" data-actif="true" data-ton={d.ton} data-u="accueil">
+            <div className="contenu v-conteneur">
+              <p className="sur">{message.sur}</p>
+              <h1 className="titre">
+                <span className="ligne">
+                  <span style={{ ['--d' as string]: '80ms' }}>{message.titre[0]}</span>
+                </span>
+                <span className="ligne">
+                  <span style={{ ['--d' as string]: '200ms' }}>
+                    <em>{message.titre[1]}</em>
+                  </span>
+                </span>
+              </h1>
+              <p className="texte">{message.texte}</p>
+              <div className="actions">
+                <Link href={message.principal.href} className="btn btn-orange">
+                  {message.principal.label}
+                  <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden="true">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+                <Link href={message.second.href} className="btn h-cine-btn-trait">
+                  {message.second.label}
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Onglets numérotés, flèches et pause */}
         <div className="h-cine-barre v-conteneur">

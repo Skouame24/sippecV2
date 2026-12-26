@@ -67,6 +67,15 @@ const L = {
   enCours: { fr: 'En cours', en: 'In progress' },
   voirCertifs: { fr: 'Voir les certificats', en: 'See the certificates' },
   services: { fr: 'Joindre un service', en: 'Contact a team' },
+  finSur: { fr: 'Travailler avec SIPPEC', en: 'Work with SIPPEC' },
+  finTitre: { fr: 'Un chantier, un point de vente, un réseau.', en: 'A project, an outlet, a network.' },
+  finTexte: {
+    fr: (n: string, p: number) => `Plus de ${n} distributeurs en Côte d’Ivoire et des livraisons dans ${p} pays. Faites chiffrer votre chantier, trouvez un point de vente ou rejoignez le réseau.`,
+    en: (n: string, p: number) => `More than ${n} dealers in Côte d’Ivoire and deliveries to ${p} countries. Get your project priced, find an outlet or join the network.`,
+  },
+  finDevis: { fr: 'Demander un devis', en: 'Request a quote' },
+  finAcheter: { fr: 'Où acheter', en: 'Where to buy' },
+  finDistributeur: { fr: 'Devenir distributeur', en: 'Become a dealer' },
   servicesTexte: { fr: 'Chaque service a sa ligne directe, du lundi au vendredi.', en: 'Each team has its own direct line, Monday to Friday.' },
   tousContacts: { fr: 'Tous les contacts', en: 'All contacts' },
   metiersBouton: { fr: 'Nos métiers', en: 'Our trades' },
@@ -136,7 +145,9 @@ export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {
 
       {/* ── 2. Bandeau de chiffres : un compteur, une seule fois ───────── */}
       <section className="chiffres-groupe" aria-label={L.chiffres[lang]} data-rail={L.chiffres[lang]} data-ton="clair">
-        <ul className="conteneur">
+        {/* Le conteneur porte les marges de la page ; la liste garde sa grille (le 600 ne colle plus au bord) */}
+        <div className="conteneur">
+        <ul>
           {bandeau.map((c, k) => (
             <li key={c.legende} data-revele="" style={{ ['--i' as string]: k }}>
               <b className="num">
@@ -146,6 +157,7 @@ export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       {/* ── 3. Ce qui nous différencie ─────────────────────────────────── */}
@@ -327,6 +339,30 @@ export default async function Groupe({ params }: PageProps<'/[lang]/groupe'>) {
               </div>
             ))}
           </dl>
+        </div>
+      </Section>
+
+      {/* ── 10. La suite : faire chiffrer, acheter, distribuer ─────────── */}
+      <Section fond="platre" className="bande" aria-labelledby="fin-groupe" data-rail={L.finSur[lang]} data-ton="clair">
+        <div className="conteneur grille items-end">
+          <div className="lg:col-span-7">
+            <p className="sur-page">{L.finSur[lang]}</p>
+            <h2 id="fin-groupe" className="t-section m-0 max-w-[18ch]">
+              {L.finTitre[lang]}
+            </h2>
+            <p className="mt-5 mb-0 second max-w-[52ch]">{L.finTexte[lang](nombre(chiffres.distributeurs), paysExport.length + 1)}</p>
+          </div>
+          <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end max-lg:mt-8">
+            <Link href={chemin(lang, '/devis')} className="btn btn-orange">
+              {L.finDevis[lang]}
+            </Link>
+            <Link href={chemin(lang, '/ou-acheter')} className="btn btn-trait">
+              {L.finAcheter[lang]}
+            </Link>
+            <Link href={`${chemin(lang, '/contact')}#distributeur`} className="btn btn-trait">
+              {L.finDistributeur[lang]}
+            </Link>
+          </div>
         </div>
       </Section>
     </>

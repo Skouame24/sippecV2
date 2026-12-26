@@ -1,4 +1,5 @@
 import { univers, famillesDunUnivers, produitsDunUnivers } from '@/content/catalogue'
+import { ACTUALITES_PUBLIEES } from '@/content/actualites'
 import { rayonsPeinture, idFamille } from '@/lib/peinture'
 import { services } from '@/content/site'
 import { LIBELLE, ACCROCHE, VISUEL, TEINTE } from '@/content/vitrine'
@@ -7,9 +8,18 @@ import { chemin, tr, type Locale } from '@/i18n/config'
 import type { Dict } from '@/i18n/dictionaries'
 import NavVitrine, { type UniversNav, type LienNav } from '@/components/vitrine/NavVitrine'
 
-/** En-tête : trois univers, le groupe, les services, le contact (refonte du 19/12/2026) */
+/** En-tête : Activités, le groupe, les services, où acheter, le contact (tour du site du 26/12/2026) */
+/** Marques connues de chaque métier (noms des fiches produit), citées dans le panneau Activités */
+const MARQUES: Record<string, string[]> = {
+  plasturgie: ['Roto Cuve', 'Roto FS', 'PVC-U', 'PEHD', 'PPR'],
+  peinture: ['Royal', 'Champion', 'Prince', 'Star', 'Fixoprim'],
+  finition: ['Plakivoire', 'Plâtre d’Ivoire', 'Plâtre Force', 'Isocol', 'Starcol'],
+}
+
 const TEXTES = {
   fr: {
+    activites: 'Activités',
+    ouAcheter: 'Où acheter',
     groupe: 'Le groupe',
     services: 'Services',
     contact: 'Contact',
@@ -31,6 +41,8 @@ const TEXTES = {
     carrieresTexte: 'Nos offres d’emploi et la candidature spontanée.',
   },
   en: {
+    activites: 'Our businesses',
+    ouAcheter: 'Where to buy',
     groupe: 'About us',
     services: 'Services',
     contact: 'Contact',
@@ -65,6 +77,7 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
     voir: t.voir.replace('{n}', String(produitsDunUnivers(u.id).length)),
     image: VISUEL[u.id],
     couleur: TEINTE[u.id],
+    marques: MARQUES[u.id] ?? [],
     // Chaque famille ouvre la gamme de la page métier déjà filtrée (peinture : les rayons du livret)
     familles:
       u.id === 'peinture'
@@ -78,8 +91,7 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
 
   const liensServices: LienNav[] = [
     ...services.map((s) => ({ nom: tr(s.nom, lang), texte: tr(s.texte, lang), href: chemin(lang, s.href) })),
-    { nom: t.actualites, texte: t.actualitesTexte, href: chemin(lang, '/actualites') },
-    { nom: t.carrieres, texte: t.carrieresTexte, href: chemin(lang, '/carrieres') },
+    ...(ACTUALITES_PUBLIEES ? [{ nom: t.actualites, texte: t.actualitesTexte, href: chemin(lang, '/actualites') }] : []),
   ]
 
   return (
@@ -96,6 +108,7 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
         devis: chemin(lang, '/devis'),
         produits: chemin(lang, '/produits'),
         reclamation: chemin(lang, '/contact#reclamation'),
+        ouAcheter: chemin(lang, '/ou-acheter'),
       }}
     />
   )

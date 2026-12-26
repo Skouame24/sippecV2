@@ -78,7 +78,6 @@ function outils() {
     '- Demande de devis : /{lang}/devis. Formulaire avec pièces jointes (plans, métrés), orienté vers le service local (Côte d’Ivoire) ou export. Réponse sous 24 heures ouvrées.',
     '- Contact par service : /{lang}/contact. Service commercial et export : /{lang}/contact#export.',
     '- Carrières : /{lang}/carrieres (offres en cours : ' + offres.map((o) => o.titre.fr).join(', ') + ' ; candidature spontanée possible).',
-    '- Actualités : /{lang}/actualites, relayées sur la chaîne WhatsApp SIPPEC.',
     '- Engagements : ' + engagements.map((e) => `${e.nom.fr} : ${e.texte.fr}`).join(' '),
     '- Réclamation : ' + etapesReclamation.map((e, i) => `${i + 1}. ${e.titre.fr} : ${e.texte.fr}`).join(' ') + ' Formulaire : /{lang}/contact#reclamation (aussi sur /{lang}/garanties#reclamation). L’assistant propose aussi une réclamation guidée, question par question, avec le bouton « Faire une réclamation guidée ».',
     '- Système mur intérieur conseillé : 1 couche de Fixoprim (fixateur), 2 couches d’enduit pâte P77, 2 couches croisées de Royal Vinylique Mat.',

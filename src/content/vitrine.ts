@@ -551,7 +551,7 @@ export const MARCHES: Marche[] = [
     id: 'acheter',
     nom: { fr: 'Acheter près de chez vous', en: 'Buy near you' },
     texte: { fr: 'Plus de 1 000 distributeurs vendent les produits SIPPEC : le service commercial vous indique le plus proche.', en: 'More than 1,000 dealers sell SIPPEC products: our sales team will point you to the nearest one.' },
-    href: '/contact',
+    href: '/ou-acheter',
     image: '/media/finition/compo/carte-acheter.webp',
   },
   {

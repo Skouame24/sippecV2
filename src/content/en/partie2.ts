@@ -338,7 +338,7 @@ export const PARTIE2: Record<string, TraductionProduit> = {
   'casque-de-securite': {
     nom: 'Safety helmet',
     resume:
-      'SIPPEC safety helmets protect the top of the wearer’s head against impacts from objects falling from a higher level (mainly on building sites or during handling), from knocks against installations or the ground when falling on the level or working at height, and from solid fragments or splashed liquids.',
+      'Plastic site helmet that protects the top of the head against falling objects, knocks during a fall or work at height, and flying fragments or splashed liquids.',
   },
   'roto-cuve': {
     resume:

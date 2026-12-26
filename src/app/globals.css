@@ -431,7 +431,7 @@
   .devis-metiers img { transition: transform var(--duree-section) var(--ease-rigide); }
   .devis-metiers .plusieurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--color-blanc); }
   .devis-metiers .plusieurs i { background: center / cover no-repeat; }
-  .devis-metiers .plusieurs i:nth-child(1) { background-image: url('/media/tubes/hero.webp'); }
+  .devis-metiers .plusieurs i:nth-child(1) { background-image: url('/media/repli/tube-accueil.webp'); background-position: 40% 50%; }
   .devis-metiers .plusieurs i:nth-child(2) { background-image: url('/media/repli/univers-peinture.webp'); }
   .devis-metiers .plusieurs i:nth-child(3) { background-image: url('/media/finition/compo/gamme-claire.webp'); background-position: 30% 50%; }
   .devis-metiers .nom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; font-weight: 600; font-size: 15.5px; color: var(--color-encre); }
@@ -941,7 +941,8 @@ html:has(.recherche[open]) { overflow: hidden; }
   .v-nav > li > a, .v-nav > li > button { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--color-bleu); font: 500 15.5px/1 var(--font-texte); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: color var(--duree-geste) var(--ease-rigide); }
   .v-nav > li > a::after, .v-nav > li > button::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); transform: scaleX(0); transition: transform 450ms var(--ease-rigide); }
   .v-nav > li > a:hover, .v-nav > li > button:hover, .v-nav > li > button[aria-expanded='true'], .v-nav > li > a[aria-current='page'] { color: var(--color-bleu-survol); }
-  .v-nav > li > a:hover::after, .v-nav > li > button:hover::after, .v-nav > li > button[aria-expanded='true']::after, .v-nav > li > a[aria-current='page']::after { transform: scaleX(1); }
+  /* Le soulignement est réservé à la page en cours (et au survol) : un menu ouvert ne le prend pas */
+  .v-nav > li > a:hover::after, .v-nav > li > button:hover:not([aria-expanded='true'])::after, .v-nav > li > a[aria-current='page']::after { transform: scaleX(1); }
   /* Page en cours : un vrai trait (qui glisse entre les liens au changement de page) remplace le soulignement de survol */
   .v-nav .v-trait { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); pointer-events: none; }
   .v-nav > li > a[aria-current='page']::after, .v-nav > li > button[data-actif='true']::after { content: none; }
@@ -976,7 +977,13 @@ html:has(.recherche[open]) { overflow: hidden; }
   @media (min-width: 1920px) { .v-entete .barre { max-width: 1640px; } }
   .v-entete .v-devis .fl { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: -6px; border-radius: 99px; background: rgb(255 255 255 / 0.22); transition: transform var(--duree-panneau) var(--ease-rigide); }
   .v-entete .v-devis:hover .fl { transform: translateX(3px); }
-  .v-menu { position: absolute; left: var(--entete-marge); right: var(--entete-marge); top: calc(100% + 8px); max-width: 1400px; margin-inline: auto; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 34px 80px -30px rgb(14 26 43 / 0.4), 0 0 0 1px rgb(14 26 43 / 0.05); animation: mega-in var(--duree-panneau) var(--ease-rigide) both; }
+  .v-menu { position: absolute; left: var(--entete-marge); right: var(--entete-marge); top: calc(100% + 8px); max-width: 1400px; margin-inline: auto; border-radius: 24px; overflow: hidden auto; overscroll-behavior: contain; max-height: calc(100svh - 120px); background: #fff; box-shadow: 0 34px 80px -30px rgb(14 26 43 / 0.4), 0 0 0 1px rgb(14 26 43 / 0.05); animation: mega-in var(--duree-panneau) var(--ease-rigide) both; }
+  .v-menu .activites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 56px); padding-block: 36px 40px; }
+  .v-menu .activite h3 { font-size: 1.3rem; }
+  .v-menu .activite h3 a { color: inherit; text-decoration: none; }
+  .v-menu .activite h3 a:hover { color: var(--color-bleu); }
+  .v-menu .activite .marques { margin: 0 0 14px; font-size: 13.5px; color: var(--color-anthracite); }
+  .v-menu .activite .familles { grid-template-columns: 1fr; }
   .v-menu .colonnes { display: grid; grid-template-columns: 1.1fr 2fr 1.2fr; gap: clamp(24px, 3vw, 56px); padding-block: 40px 48px; }
   .v-menu h3 { font: 500 1.6rem/1.1 var(--font-titre); letter-spacing: -0.02em; margin: 0 0 10px; }
   .v-menu .familles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; align-content: start; }

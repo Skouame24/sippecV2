@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { univers, produits } from '@/content/catalogue'
 import { destinations } from '@/content/solutions'
-import { actualites } from '@/content/actualites'
+import { actualites, ACTUALITES_PUBLIEES } from '@/content/actualites'
 
 /*
   Plan du site, dans les deux langues : chaque adresse annonce sa version FR et EN.
@@ -21,14 +21,14 @@ const PAGES = [
   '/confidentialite',
   '/documents',
   '/academie',
-  '/actualites',
   '/carrieres',
   '/contact',
+  '/ou-acheter',
   '/devis',
   ...univers.map((u) => `/metiers/${u.id}`),
   ...destinations.map((d) => `/solutions/${d.id}`),
   ...produits.map((p) => `/produits/${p.slug}`),
-  ...actualites.map((a) => `/actualites/${a.slug}`),
+  ...(ACTUALITES_PUBLIEES ? ['/actualites', ...actualites.map((a) => `/actualites/${a.slug}`)] : []),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

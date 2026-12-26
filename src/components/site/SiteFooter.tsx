@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { univers } from '@/content/catalogue'
+import { ACTUALITES_PUBLIEES } from '@/content/actualites'
 import { contact } from '@/content/entreprise'
 import { chemin, tr, type Locale } from '@/i18n/config'
 import type { Dict } from '@/i18n/dictionaries'
@@ -22,6 +23,7 @@ const TEXTES = {
     actualites: 'Actualités',
     carrieres: 'Carrières',
     distributeur: 'Devenir distributeur',
+    ouAcheter: 'Où acheter',
     services: 'Services',
     trouver: 'Je choisis mon produit',
     simulateur: 'Simulateur de couleurs',
@@ -49,6 +51,7 @@ const TEXTES = {
     actualites: 'News',
     carrieres: 'Careers',
     distributeur: 'Become a dealer',
+    ouAcheter: 'Where to buy',
     services: 'Services',
     trouver: 'Find my product',
     simulateur: 'Colour simulator',
@@ -72,7 +75,7 @@ const TEXTES = {
 export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
   const t = TEXTES[lang]
   const colonnes: { titre: string; liens: [string, string][] }[] = [
-    { titre: t.sippec, liens: [[t.groupe, '/groupe'], [t.actualites, '/actualites'], [t.carrieres, '/carrieres'], [t.distributeur, '/contact#distributeur']] },
+    { titre: t.sippec, liens: [[t.groupe, '/groupe'], ...(ACTUALITES_PUBLIEES ? ([[t.actualites, '/actualites']] as [string, string][]) : []), [t.carrieres, '/carrieres'], [t.ouAcheter, '/ou-acheter'], [t.distributeur, '/contact#distributeur']] },
     {
       titre: t.services,
       liens: [[t.trouver, '/trouver'], [t.simulateur, '/simulateur'], [t.calculette, '/calculette'], [t.fiches, '/documents'], [t.academie, '/academie'], [t.garanties, '/garanties']],

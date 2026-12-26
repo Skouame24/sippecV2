@@ -8,9 +8,13 @@ import type { T } from '@/i18n/config'
 import type { Support, Vitrine } from './peintures'
 
 export const HERO_TUBES = {
-  /** Vidéo 3D Kling du 20/12 (filigranes effacés, boucle en fondu, sans son) ; l'image est sa première vue */
-  image: '/media/tubes/hero.webp',
-  video: '/media/tubes/hero.mp4',
+  /**
+    Photo réelle du laboratoire SIPPEC : essai de traction sur un tube PVC (tour du site du 26/12 :
+    le tuyau bleu aux gouttes, vidéo 3D, faisait illustration). La vidéo 3D n'est plus jouée ici.
+  */
+  image: '/media/pages/garanties/rd_plasturgie.webp',
+  cadrage: '70% 40%',
+  video: undefined as string | undefined,
   titre: { fr: 'Tubes et cuves pour l’eau et les réseaux', en: 'Pipes and tanks for water and networks' } as T,
   /** Accroche des brochures SIPPEC (diapositive plasturgie de l'accueil) */
   devise: { fr: 'L’eau, une richesse. Sa distribution, notre engagement.', en: 'Water is precious. Delivering it is our commitment.' } as T,

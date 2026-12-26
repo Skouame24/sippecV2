@@ -31,10 +31,10 @@ const PAGES: Page[] = [
   { href: '/solutions/interieur', titre: ['Solutions pour l’intérieur', 'Interior solutions'], sous: ['Les produits par étape du chantier', 'Products by project stage'], mots: ['interieur murs plafonds cloisons', 'interior walls ceilings partitions'] },
   { href: '/solutions/exterieur', titre: ['Solutions pour l’extérieur', 'Exterior solutions'], sous: ['Les produits par étape du chantier', 'Products by project stage'], mots: ['exterieur facade', 'exterior facade'] },
   { href: '/groupe', titre: ['Le groupe', 'About us'], sous: ['Le complexe de Yopougon', 'The Yopougon complex'], mots: ['sippec histoire complexe yopougon qualite certifications', 'history complex quality certifications'] },
+  { href: '/ou-acheter', titre: ['Où acheter', 'Where to buy'], sous: ['Distributeurs, achat direct, export', 'Dealers, direct purchase, export'], mots: ['acheter point de vente magasin quincaillerie distributeur revendeur', 'buy shop store dealer outlet retailer'] },
   { href: '/contact', titre: ['Contact', 'Contact'], sous: ['Services, export, distributeurs', 'Teams, export, distributors'], mots: ['telephone adresse export distributeur commercial', 'phone address export distributor sales'] },
   { href: '/academie', titre: ['Académie', 'Academy'], sous: ['Formations des peintres et des plombiers', 'Training for painters and plumbers'], mots: ['formation inscription artisan', 'training registration craftsmen'] },
   { href: '/carrieres', titre: ['Carrières', 'Careers'], sous: ['Offres et candidature', 'Openings and applications'], mots: ['emploi recrutement candidature cv offre', 'job recruitment application cv'] },
-  { href: '/actualites', titre: ['Actualités', 'News'], sous: ['Les nouvelles de SIPPEC', 'SIPPEC news'], mots: ['nouvelles salon evenement', 'events fair'] },
 ]
 
 export function indexRecherche(lang: Locale): EntreeRecherche[] {
