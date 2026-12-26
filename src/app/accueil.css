@@ -14,7 +14,11 @@
   .h-cine-diapo[data-actif='true'] { opacity: 1; visibility: visible; z-index: 1; transition: opacity 1100ms var(--ease-fluide); }
   .h-cine-diapo .media { position: absolute; inset: 0; }
   .h-cine-diapo .media > img, .h-cine-diapo .media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .h-cine-diapo[data-actif='true'] .media { animation: kenburns 9000ms linear both; }
+  /* Changement d'image (26/12) : la nouvelle s'ouvre dans un cercle qui grandit (0,9 s), l'ancienne reste dessous.
+     Plus de fondu ni de zoom lent : une seule animation à la fois. Le message fixe ne bouge pas. */
+  .h-cine-diapo:not(.h-cine-fixe) { transition: none; }
+  .h-cine-diapo[data-sortante='true'] { opacity: 1; visibility: visible; z-index: 0; }
+  .h-cine-diapo[data-cercle='true'] { animation: h-cercle 900ms var(--ease-fluide) both; }
   .h-cine-diapo .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 18 34 / 0.5) 0, rgb(6 18 34 / 0) 240px), linear-gradient(90deg, rgb(6 18 34 / 0.8) 0%, rgb(6 18 34 / 0.5) 36%, rgb(6 18 34 / 0) 72%), linear-gradient(0deg, rgb(6 18 34 / 0.62) 0%, rgb(6 18 34 / 0) 42%), linear-gradient(rgb(6 18 34 / 0.16), rgb(6 18 34 / 0.16)); }
   .h-cine-diapo[data-ton='clair'] .voile { background: linear-gradient(90deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.62) 38%, rgb(255 255 255 / 0) 70%), linear-gradient(0deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0) 40%); }
   .h-cine-diapo .contenu { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(150px, 19vh, 210px); color: #fff; }
@@ -37,7 +41,6 @@
   .h-cine-diapo[data-actif='true'] .actions { opacity: 1; transform: none; transition-delay: 740ms; }
   /* Message unique au-dessus des images qui défilent */
   .h-cine-fixe { z-index: 2; pointer-events: none; }
-  .h-cine-fixe .contenu { transition: color 800ms var(--ease-fluide); }
   .h-cine-fixe .contenu > * { pointer-events: auto; }
   .h-cine-fixe .titre { font-size: clamp(2.6rem, 5vw, 5.4rem); max-width: 17ch; }
   .h-cine-diapo.h-cine-fixe .titre em { color: var(--color-orange); }
@@ -51,7 +54,7 @@
   [data-ton='clair'] .btn.h-cine-btn-trait { color: var(--color-encre); box-shadow: inset 0 0 0 1.5px rgb(14 26 43 / 0.35); }
   [data-ton='clair'] .btn.h-cine-btn-trait:hover { background: rgb(14 26 43 / 0.06); color: var(--color-encre); }
 
-  .h-cine-barre { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 32px); padding-bottom: clamp(22px, 3vh, 34px); color: #fff; transition: color 800ms var(--ease-fluide); }
+  .h-cine-barre { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 32px); padding-bottom: clamp(22px, 3vh, 34px); color: #fff; }
   .h-cine[data-ton='clair'] .h-cine-barre { color: var(--color-encre); }
   .h-cine-barre .onglets { flex: 1; display: flex; gap: clamp(12px, 1.6vw, 24px); min-width: 0; }
   .h-cine-barre .onglet { flex: 1; min-width: 0; padding: 14px 0 0; text-align: left; color: inherit; background: none; cursor: pointer; }
@@ -674,12 +677,13 @@
   .v-piece { display: grid; gap: 18px; padding: clamp(14px, 2vw, 26px); }
   .v-piece .toile { position: relative; border-radius: clamp(18px, 2vw, 26px); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgb(14 26 43 / 0.06); }
   .v-piece svg { display: block; width: 100%; height: auto; }
-  .v-piece .peint { animation: peindre 1150ms var(--ease-fluide) both; }
-  .v-piece .rouleau { animation: rouler 1150ms var(--ease-fluide) both; }
+  /* Le rouleau traverse le mur et le repeint en 0,9 s (26/12) */
+  .v-piece .peint { animation: peindre 900ms var(--ease-fluide) both; }
+  .v-piece .rouleau { animation: rouler 900ms var(--ease-fluide) both; }
   .v-piece .nom { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(8px); font: 500 14px/1 var(--font-texte); }
-  .v-piece .nom span { width: 22px; height: 22px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(14 26 43 / 0.12); transition: background-color 600ms; }
+  .v-piece .nom span { width: 22px; height: 22px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(14 26 43 / 0.12); }
   .v-piece .pastilles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .v-piece .pastilles button { width: 40px; height: 40px; border: 3px solid #fff; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px rgb(14 26 43 / 0.12), 0 8px 18px -10px rgb(14 26 43 / 0.5); transition: transform 400ms var(--ease-rigide), box-shadow 300ms; }
+  .v-piece .pastilles button { width: 40px; height: 40px; border: 3px solid #fff; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px rgb(14 26 43 / 0.12), 0 8px 18px -10px rgb(14 26 43 / 0.5); transition: transform 200ms var(--ease-rigide); }
   .v-piece .pastilles button:hover { transform: translateY(-3px); }
   .v-piece .pastilles button[aria-pressed='true'] { transform: scale(1.12); box-shadow: 0 0 0 2px var(--color-encre), 0 8px 18px -10px rgb(14 26 43 / 0.5); }
   .v-piece .pastilles button:focus-visible { outline: 3px solid var(--color-encre); outline-offset: 4px; }
@@ -1014,7 +1018,25 @@
   .marquage-accueil .v-sur { color: #8fd8ff; }
   .marquage-accueil h2 { font-size: clamp(2.1rem, 3.8vw, 3.6rem); }
   .marquage-accueil__texte { margin: 24px 0 0; max-width: 46ch; color: rgb(255 255 255 / .78); line-height: 1.55; }
-  .marquage-accueil__tube { width: 100%; height: auto; border-radius: 20px; background: #e9ebe8; }
+  /* Le tube qui sort de la machine (étape 1 du 26/12) : deux calques du même tube,
+     nu sous la tête d'impression, marqué après elle. Seul transform bouge, piloté par le défilement. */
+  .tube-sortie { position: relative; aspect-ratio: 25 / 9; overflow: hidden; border-radius: 20px; background: #ebeeea; view-timeline: --tube-sortie block; }
+  .tube-sortie__nu, .tube-sortie__marque { position: absolute; inset: 0; }
+  .tube-sortie__marque { clip-path: inset(0 0 0 30.4%); }
+  .tube-sortie img { position: absolute; left: 10%; top: 0; width: 90%; height: auto; }
+  /* L'extrudeuse : un bloc sombre, la filière autour du tube, la tête d'impression juste après */
+  .tube-sortie__machine { position: absolute; left: 0; top: 12%; bottom: 12%; width: 27%; background: #c3cad3; border-radius: 0 14px 14px 0; box-shadow: inset 0 3px 0 rgb(255 255 255 / .5), inset -1px 0 0 rgb(14 26 43 / .12); }
+  .tube-sortie__filiere { position: absolute; right: -2.2%; top: 26%; width: 9%; height: 52%; border-radius: 6px; background: #8d98a6; }
+  .tube-sortie__tete { position: absolute; left: 106%; top: -16%; width: 14%; height: 41%; border-radius: 0 0 6px 6px; background: #8d98a6; }
+  .tube-sortie__tete::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 99px; background: var(--color-orange); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tube-sortie img { animation: tube-sort linear both; animation-timeline: --tube-sortie; animation-range: entry 40% cover 62%; }
+    }
+  }
+  @keyframes tube-sort { from { transform: translate(-68%, 15.6%); } to { transform: none; } }
+  /* Une seule grande animation à l'écran : sur l'accueil, la ligne de marquage du haut reste immobile */
+  .marquage-accueil .marquage-tube__ligne { animation: none !important; }
   .v-certifs { padding-block: clamp(28px, 3.4vw, 48px) clamp(16px, 2vw, 24px); }
   .v-certifs .cadre { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(28px, 4vw, 64px); align-items: center; padding: clamp(24px, 3vw, 44px); border-radius: 0; background: #fff; color: var(--color-encre); border-block: 1px solid var(--color-trait); padding-inline: 0; }
   .v-certifs .v-sur { color: var(--color-anthracite); }
@@ -1037,6 +1059,7 @@
 
 }
 
+@keyframes h-cercle { from { clip-path: circle(0% at 68% 50%); } to { clip-path: circle(125% at 68% 50%); } }
 @keyframes kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
 @keyframes remplir { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes chiffre-in { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
@@ -1055,4 +1078,5 @@
 @media (prefers-reduced-motion: reduce) {
   .h-cine-barre .plein[data-etat='cours'] { animation: none !important; transform: scaleX(1); }
   .h-cine-diapo .media { animation: none !important; }
+  .h-cine-diapo[data-cercle='true'] { animation: none !important; }
 }

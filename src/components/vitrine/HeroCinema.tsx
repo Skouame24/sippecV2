@@ -57,6 +57,14 @@ export default function HeroCinema({
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const n = diapos.length
 
+  // La diapositive qui s'en va reste dessous pendant que la nouvelle s'ouvre en cercle (réglé pendant le rendu)
+  const [vue, setVue] = useState(0)
+  const [sortante, setSortante] = useState<number | null>(null)
+  if (vue !== actif) {
+    setSortante(vue)
+    setVue(actif)
+  }
+
   const aller = useCallback((i: number) => setActif(((i % n) + n) % n), [n])
 
   // Minuterie en JS (et non fin d'animation CSS) : elle marche aussi quand Windows coupe les animations
@@ -82,17 +90,23 @@ export default function HeroCinema({
   }, [actif])
 
   // L'en-tête se fait transparent au-dessus du grand écran, en clair ou en sombre selon la diapositive
+  // Le texte change de ton quand le cercle a recouvert la gauche de l'écran (vers 0,5 s), pas avant
+  const [ton, setTon] = useState(diapos[0].ton)
   useEffect(() => {
-    document.documentElement.dataset.hero = diapos[actif].ton
-  }, [actif, diapos])
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const id = setTimeout(() => setTon(diapos[actif].ton), reduit || sortante === null ? 0 : 500)
+    return () => clearTimeout(id)
+  }, [actif, diapos, sortante])
+  useEffect(() => {
+    document.documentElement.dataset.hero = ton
+  }, [ton])
   useEffect(() => () => void delete document.documentElement.dataset.hero, [])
 
-  const d = diapos[actif]
 
   return (
     <section
       className="h-cine"
-      data-ton={d.ton}
+      data-ton={ton}
       aria-roledescription="carousel"
       aria-label={textes.region}
       // Au clavier, le défilement attend que le focus quitte le grand écran
@@ -105,6 +119,8 @@ export default function HeroCinema({
             key={s.id}
             className="h-cine-diapo"
             data-actif={i === actif}
+            data-sortante={i === sortante && i !== actif ? 'true' : undefined}
+            data-cercle={i === actif && sortante !== null ? 'true' : undefined}
             data-ton={s.ton}
             data-u={s.id}
             role="group"
@@ -169,7 +185,7 @@ export default function HeroCinema({
 
         {/* Message unique : posé au-dessus des images, il ne rejoue pas son entrée à chaque diapositive */}
         {message && (
-          <div className="h-cine-diapo h-cine-fixe" data-actif="true" data-ton={d.ton} data-u="accueil">
+          <div className="h-cine-diapo h-cine-fixe" data-actif="true" data-ton={ton} data-u="accueil">
             <div className="contenu v-conteneur">
               <p className="sur">{message.sur}</p>
               <h1 className="titre">

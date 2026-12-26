@@ -329,8 +329,22 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
               {t('marquageLien')}
             </Link>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="marquage-accueil__tube" src="/media/repli/tube-accueil.webp" alt={t('marquageAlt')} loading="lazy" />
+          {/* Le tube sort de l'extrudeuse ; le marquage s'imprime à la sortie, au fil du défilement.
+              Sans défilement animé (ou mouvement réduit), on voit directement le tube marqué. */}
+          <div className="tube-sortie" role="img" aria-label={t('marquageAlt')}>
+            <div className="tube-sortie__nu" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/repli/tube-accueil-nu.webp" alt="" loading="lazy" />
+            </div>
+            <div className="tube-sortie__marque" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/repli/tube-accueil.webp" alt="" loading="lazy" />
+            </div>
+            <span className="tube-sortie__machine" aria-hidden="true">
+              <span className="tube-sortie__filiere" />
+              <span className="tube-sortie__tete" />
+            </span>
+          </div>
         </div>
       </section>
 

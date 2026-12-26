@@ -452,7 +452,7 @@
   .focus-cuve .focus-peinture__actions { flex-direction: column; align-items: flex-start; }
 
   /* La signature : le marquage du tube, qui défile avec la page */
-  .marquage-tube { position: relative; overflow: hidden; padding-block: clamp(40px, 5vw, 64px); background: var(--color-encre); color: #fff; }
+  .marquage-tube { position: relative; overflow: clip; padding-block: clamp(40px, 5vw, 64px); background: var(--color-encre); color: #fff; }
   .marquage-tube__ligne { display: flex; gap: 4rem; margin: 0; white-space: nowrap; font: 400 clamp(1.6rem, 4.4vw, 4.2rem)/1.1 var(--font-marquage); letter-spacing: .06em; color: rgb(255 255 255 / .16); }
   .marquage-tube__ligne--bas { color: rgb(0 140 200 / .5); }
   .marquage-tube__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: clamp(28px, 5vw, 80px); padding-block: clamp(56px, 7vw, 96px); }
