@@ -8,7 +8,7 @@ import { chemin, tr, type Locale } from '@/i18n/config'
 import type { Dict } from '@/i18n/dictionaries'
 import NavVitrine, { type UniversNav, type LienNav } from '@/components/vitrine/NavVitrine'
 
-/** En-tête : Activités, le groupe, les services, où acheter, le contact (tour du site du 26/12/2026) */
+/** En-tête sur une ligne : les trois métiers, le groupe, les services, le contact, où acheter (26/12/2026) */
 /** Marques connues de chaque métier (noms des fiches produit), citées dans le panneau Activités */
 const MARQUES: Record<string, string[]> = {
   plasturgie: ['Roto Cuve', 'Roto FS', 'PVC-U', 'PEHD', 'PPR'],
@@ -18,7 +18,6 @@ const MARQUES: Record<string, string[]> = {
 
 const TEXTES = {
   fr: {
-    secondaire: 'Le groupe et les services',
     ouAcheter: 'Où acheter',
     groupe: 'Le groupe',
     services: 'Services',
@@ -28,7 +27,7 @@ const TEXTES = {
     fermer: 'Fermer le menu',
     accueil: 'SIPPEC, accueil',
     accueilNav: 'Accueil',
-    reclamation: 'Réclamation',
+    reclamation: 'Faire une réclamation',
     reclamationTexte: 'Un problème avec un produit : réponse sous 72 h ouvrées',
     principale: 'Navigation principale',
     servicesIntro: 'Choisir, calculer, se former : nos outils vous accompagnent du devis au chantier.',
@@ -41,7 +40,6 @@ const TEXTES = {
     carrieresTexte: 'Nos offres d’emploi et la candidature spontanée.',
   },
   en: {
-    secondaire: 'Company and services',
     ouAcheter: 'Where to buy',
     groupe: 'About us',
     services: 'Services',
@@ -51,7 +49,7 @@ const TEXTES = {
     fermer: 'Close the menu',
     accueil: 'SIPPEC, home',
     accueilNav: 'Home',
-    reclamation: 'Claims',
+    reclamation: 'Make a claim',
     reclamationTexte: 'A problem with a product: answer within 72 working hours',
     principale: 'Main navigation',
     servicesIntro: 'Choose, calculate, get trained: our tools support you from quote to job site.',
@@ -91,6 +89,8 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
 
   const liensServices: LienNav[] = [
     ...services.map((s) => ({ nom: tr(s.nom, lang), texte: tr(s.texte, lang), href: chemin(lang, s.href) })),
+    // La réclamation n'est plus dans la barre : elle reste ici, dans Services (et dans le pied de page)
+    { nom: t.reclamation, texte: t.reclamationTexte, href: chemin(lang, '/contact#reclamation') },
     ...(ACTUALITES_PUBLIEES ? [{ nom: t.actualites, texte: t.actualitesTexte, href: chemin(lang, '/actualites') }] : []),
   ]
 
@@ -107,7 +107,6 @@ export default function SiteHeader({ lang, d }: { lang: Locale; d: Dict }) {
         contact: chemin(lang, '/contact'),
         devis: chemin(lang, '/devis'),
         produits: chemin(lang, '/produits'),
-        reclamation: chemin(lang, '/contact#reclamation'),
         ouAcheter: chemin(lang, '/ou-acheter'),
       }}
     />

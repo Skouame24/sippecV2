@@ -34,6 +34,7 @@ const TEXTES = {
     contact: 'Nous contacter',
     commercial: 'Service commercial',
     standard: 'Standard',
+    reclamation: 'Faire une réclamation',
     tousContacts: 'Tous les contacts',
     nl: 'La lettre d’information SIPPEC',
     nlPlaceholder: 'votre@email.com',
@@ -62,6 +63,7 @@ const TEXTES = {
     contact: 'Contact us',
     commercial: 'Sales',
     standard: 'Switchboard',
+    reclamation: 'Make a claim',
     tousContacts: 'All contacts',
     nl: 'The SIPPEC newsletter',
     nlPlaceholder: 'your@email.com',
@@ -141,6 +143,9 @@ export default function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
               </li>
               <li>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+              <li>
+                <Link href={chemin(lang, '/contact#reclamation')}>{t.reclamation}</Link>
               </li>
               <li>
                 <Link href={chemin(lang, '/contact')}>{t.tousContacts}</Link>

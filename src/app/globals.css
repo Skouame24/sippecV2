@@ -946,15 +946,13 @@ html:has(.recherche[open]) { overflow: hidden; }
   .v-entete[data-ombre='1'] .barre { box-shadow: 0 18px 44px -16px rgb(10 81 149 / 0.4), 0 2px 6px -2px rgb(14 26 43 / 0.1), 0 0 0 1px rgb(14 26 43 / 0.05); }
   .v-entete .logo { height: 40px; }
   /* Deux lignes dans la barre : une ligne fine (groupe, services, contact, réclamation) au-dessus des métiers */
-  .v-entete .barre-lignes { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
-  .v-entete .ligne-principale { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 28px); min-height: 48px; }
-  .v-entete .ligne-fine ul { display: flex; justify-content: flex-end; align-items: center; gap: 4px; height: 26px; margin: 2px 0 0; padding: 0; list-style: none; }
-  .v-entete .ligne-fine a, .v-entete .ligne-fine button { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border: 0; border-radius: 8px; background: none; color: var(--color-anthracite); font: 500 13px/1 var(--font-texte); text-decoration: none; cursor: pointer; white-space: nowrap; transition: color var(--duree-geste) var(--ease-rigide), background-color var(--duree-geste) var(--ease-rigide); }
-  .v-entete .ligne-fine a:hover, .v-entete .ligne-fine button:hover, .v-entete .ligne-fine button[aria-expanded='true'] { color: var(--color-bleu); background: var(--color-nuage); }
-  .v-entete .ligne-fine a[aria-current='page'] { color: var(--color-encre); font-weight: 600; }
-  .v-entete .ligne-fine .reclamation svg { width: 14px; height: 14px; color: var(--color-orange-fonce); }
-  .v-entete .ligne-fine .chev { width: 9px; height: 9px; opacity: 0.7; transition: transform var(--duree-panneau) var(--ease-rigide); }
-  .v-entete .ligne-fine button[aria-expanded='true'] .chev { transform: rotate(180deg); }
+  /* Une seule ligne (26/12/2026) : la nav prend la place libre, les outils restent à droite */
+  .v-entete .v-nav-zone { flex: 1; min-width: 0; display: flex; align-items: center; }
+  /* Les trois métiers et « Où acheter » : bleu et gras ; Le groupe, Services, Contact : gris, plus légers */
+  .v-nav > li.v-nav-metier > a, .v-nav > li.v-nav-acheter > a { font-weight: 600; }
+  .v-nav > li.v-nav-sec > a, .v-nav > li.v-nav-sec > button { color: var(--color-anthracite); font-weight: 450; font-size: 14.5px; }
+  .v-nav > li.v-nav-sec > a:hover, .v-nav > li.v-nav-sec > button:hover, .v-nav > li.v-nav-sec > button[aria-expanded='true'], .v-nav > li.v-nav-sec > a[aria-current='page'] { color: var(--color-encre); }
+  .v-nav > li.v-nav-sep { width: 1px; height: 22px; margin-inline: 10px; background: var(--color-trait); }
   .v-nav { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .v-nav > li > a, .v-nav > li > button { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--color-bleu); font: 500 15.5px/1 var(--font-texte); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: color var(--duree-geste) var(--ease-rigide); }
   .v-nav > li > a::after, .v-nav > li > button::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-orange); transform: scaleX(0); transition: transform 450ms var(--ease-rigide); }
@@ -979,6 +977,8 @@ html:has(.recherche[open]) { overflow: hidden; }
   @media (max-width: 1439px) {
     .v-entete .barre { gap: 12px; padding-inline: 16px; }
     .v-nav > li > a, .v-nav > li > button { padding: 0 8px; font-size: 14.5px; }
+    .v-nav > li.v-nav-sec > a, .v-nav > li.v-nav-sec > button { font-size: 14px; }
+    .v-nav > li.v-nav-sep { margin-inline: 6px; }
     .v-nav > li > a::after, .v-nav > li > button::after, .v-nav .v-trait { left: 8px; right: 8px; }
     .v-entete .logo { height: 34px; }
   }

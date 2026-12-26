@@ -1,9 +1,10 @@
 'use client'
 
 /*
-  En-tête de la vitrine, sur deux lignes dans la même barre (demande de SIPPEC, tour du 26/12/2026, version 3).
-  Ligne principale : chaque métier en clair (un clic mène à sa page, la flèche ouvre son panneau),
-  puis « Où acheter » et « Demander un devis ». Ligne fine au-dessus : Le groupe, Services, Contact, Réclamation.
+  En-tête de la vitrine, sur une seule ligne (demande de SIPPEC du 26/12/2026).
+  Logo, les trois métiers (un clic mène à la page, la flèche ouvre le panneau des familles), un trait,
+  Le groupe, Services, Contact, Où acheter ; à droite la recherche, la langue et « Demander un devis ».
+  La réclamation est dans Services et dans le pied de page.
   Survol pour la souris, clic pour le toucher et le clavier ; Échap ou un clic dehors referment.
 */
 import Link from 'next/link'
@@ -12,8 +13,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '@/i18n/config'
 import ChangerLangue from '@/components/site/ChangerLangue'
 import RechercheGlobale from '@/components/site/RechercheGlobale'
-import { contact } from '@/content/entreprise'
-import { Chevron, Croix, Fleche, Menu, Telephone } from './Icones'
+import { Chevron, Croix, Fleche, Menu } from './Icones'
 
 export type UniversNav = {
   id: string
@@ -33,14 +33,9 @@ type Props = {
   lang: Locale
   univers: UniversNav[]
   services: LienNav[]
-  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; reclamation: string; ouAcheter: string }
-  textes: { secondaire: string; ouAcheter: string; groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
+  liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; ouAcheter: string }
+  textes: { ouAcheter: string; groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
   langue: { court: string; label: string }
-}
-
-const INFOS = {
-  fr: { appeler: 'Service commercial' },
-  en: { appeler: 'Sales team' },
 }
 
 /** Trait orange sous le lien de la page en cours : nommé, il glisse d'un lien à l'autre quand on change de page */
@@ -49,7 +44,6 @@ function Trait() {
 }
 
 export default function NavVitrine({ lang, univers, services, liens, textes, langue }: Props) {
-  const info = INFOS[lang]
   const [ouvert, setOuvert] = useState<string | null>(null)
   const [tiroir, setTiroir] = useState(false)
   const [cache, setCache] = useState(false)
@@ -135,77 +129,56 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           <img src="/marque/logo-sippec.svg" alt="" width={132} height={34} className="logo h-[36px] w-auto" />
         </Link>
 
-        <div className="barre-lignes">
-          {/* Ligne fine : l'entreprise et les services */}
-          <nav aria-label={textes.secondaire} className="ligne-fine max-[1279px]:hidden">
-            <ul>
-              <li onMouseEnter={() => survol(null)}>
-                <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
-                  {textes.groupe}
+        {/* Une seule ligne : les trois métiers, un trait, puis l'entreprise et les services */}
+        <nav aria-label={textes.principale} className="v-nav-zone max-[1279px]:hidden">
+          <ul className="v-nav">
+            {univers.map((u) => (
+              <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
+                <Link href={u.href} aria-current={actif(u.href) ? 'page' : undefined}>
+                  {u.libelle}
+                  {actif(u.href) && <Trait />}
                 </Link>
-              </li>
-              <li onMouseEnter={() => survol('services')}>
-                <button type="button" aria-expanded={ouvert === 'services'} aria-controls="v-menu" onClick={() => setOuvert((o) => (o === 'services' ? null : 'services'))}>
-                  {textes.services}
+                <button
+                  type="button"
+                  className="v-nav-fleche"
+                  aria-expanded={ouvert === u.id}
+                  aria-controls="v-menu"
+                  aria-label={`${textes.sousMenu} ${u.libelle}`}
+                  onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
+                >
                   <Chevron className="chev" />
                 </button>
               </li>
-              <li onMouseEnter={() => survol(null)}>
-                <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
-                  {textes.contact}
-                </Link>
-              </li>
-              {/* La réclamation produit, toujours visible : elle mène au service qualité (page Contact) */}
-              <li onMouseEnter={() => survol(null)}>
-                <Link href={liens.reclamation} className="reclamation">
-                  <Bouclier />
-                  {textes.reclamation}
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div className="ligne-principale">
-            <nav aria-label={textes.principale} className="max-[1279px]:hidden">
-              <ul className="v-nav">
-                {univers.map((u) => (
-                  <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
-                    <Link href={u.href} aria-current={actif(u.href) ? 'page' : undefined}>
-                      {u.libelle}
-                      {actif(u.href) && <Trait />}
-                    </Link>
-                    <button
-                      type="button"
-                      className="v-nav-fleche"
-                      aria-expanded={ouvert === u.id}
-                      aria-controls="v-menu"
-                      aria-label={`${textes.sousMenu} ${u.libelle}`}
-                      onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
-                    >
-                      <Chevron className="chev" />
-                    </button>
-                  </li>
-                ))}
-                <li onMouseEnter={() => survol(null)}>
-                  <Link href={liens.ouAcheter} aria-current={actif(liens.ouAcheter) ? 'page' : undefined}>
-                    {textes.ouAcheter}
-                    {actif(liens.ouAcheter) && <Trait />}
-                  </Link>
-                </li>
-              </ul>
-            </nav>
+            ))}
+            <li className="v-nav-sep" aria-hidden="true" />
+            <li className="v-nav-sec" onMouseEnter={() => survol(null)}>
+              <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
+                {textes.groupe}
+                {actif(liens.groupe) && <Trait />}
+              </Link>
+            </li>
+            <li className="v-nav-sec" onMouseEnter={() => survol('services')}>
+              <button type="button" aria-expanded={ouvert === 'services'} aria-controls="v-menu" onClick={() => setOuvert((o) => (o === 'services' ? null : 'services'))}>
+                {textes.services}
+                <Chevron className="chev" />
+              </button>
+            </li>
+            <li className="v-nav-sec" onMouseEnter={() => survol(null)}>
+              <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
+                {textes.contact}
+                {actif(liens.contact) && <Trait />}
+              </Link>
+            </li>
+            <li className="v-nav-acheter" onMouseEnter={() => survol(null)}>
+              <Link href={liens.ouAcheter} aria-current={actif(liens.ouAcheter) ? 'page' : undefined}>
+                {textes.ouAcheter}
+                {actif(liens.ouAcheter) && <Trait />}
+              </Link>
+            </li>
+          </ul>
+        </nav>
 
         <div className="outils-entete ml-auto flex items-center gap-1.5" onMouseEnter={() => survol(null)}>
-          <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="appel">
-            <span className="ic" aria-hidden="true">
-              <Telephone className="size-4" />
-            </span>
-            <span>
-              <small>{info.appeler}</small>
-              <b>{contact.commercial}</b>
-            </span>
-          </a>
-          <span className="sep" aria-hidden="true" />
           <RechercheGlobale key={lang} lang={lang} catalogue={liens.produits} devis={liens.devis} avantOuverture={fermerTout} />
           <span className="max-sm:hidden">
             <ChangerLangue lang={lang} court={langue.court} label={langue.label} />
@@ -214,9 +187,6 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           <Link href={liens.devis} className="btn btn-petit btn-orange v-devis ml-2 max-sm:ml-0.5 max-sm:px-3.5" aria-label={textes.devis}>
             <span className="max-sm:hidden">{textes.devis}</span>
             <span className="sm:hidden" aria-hidden="true">{lang === 'fr' ? 'Devis' : 'Quote'}</span>
-            <span className="fl max-sm:hidden" aria-hidden="true">
-              <Fleche className="size-3.5" />
-            </span>
           </Link>
           <button
             type="button"
@@ -228,8 +198,6 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           >
             {tiroir ? <Croix className="size-6" /> : <Menu className="size-6" />}
           </button>
-        </div>
-          </div>
         </div>
       </div>
 
@@ -354,15 +322,6 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
                   {textes.contact}
                 </Link>
               </li>
-              <li className="border-b border-trait">
-                <Link href={liens.reclamation} className="flex items-center gap-3 py-5 text-[1.4rem] tracking-[-0.02em] text-orange-fonce">
-                  <Bouclier />
-                  <span>
-                    {textes.reclamation}
-                    <small className="block mt-1 text-[14px] tracking-normal text-anthracite">{textes.reclamationTexte}</small>
-                  </span>
-                </Link>
-              </li>
             </ul>
             <div className="mt-8 flex items-center gap-3">
               <Link href={liens.devis} className="btn flex-1">
@@ -374,14 +333,5 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
         </div>
       )}
     </header>
-  )
-}
-
-/** Bouclier de la réclamation (service qualité) */
-function Bouclier() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[17px] shrink-0" aria-hidden="true">
-      <path d="M12 3.5 19.5 6v5.6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6Z M12 8v4.6 M12 15.6v.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
   )
 }
