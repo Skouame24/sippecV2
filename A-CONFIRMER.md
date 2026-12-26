@@ -302,3 +302,14 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
   - **Heros Tubes, Peintures, Plâtres et colles** : les boutons restent visibles à 1366 × 599.
   - **Pastilles du devis** : rondes, 44 × 44 px.
   - **Hero Peintures** : le seau gris sur fond gris reste en place, faute d'une meilleure image. **À fournir** : une photo d'un mur ou d'une façade peinte en Royal.
+
+## Tour complet, version 3 (26/12/2026, note 8,5/10) : corrections pour atteindre 9
+- **Menu** (demande de SIPPEC) : les trois métiers sont de nouveau dans la barre. Un clic mène à la page du métier, la flèche ouvre son panneau (familles, marques, image). Au-dessus, une ligne fine : Le groupe, Services, Contact, Réclamation. La barre garde sa hauteur.
+- **Contact** : devis, achat et message d'abord. La réclamation et le service qualité passent en dernier.
+- **Hero Peintures** : un mur pétrole uni avec les vrais pots Royal et Fixoprim remplace le seau gris (la vidéo n'est plus jouée). Sur téléphone, le texte se pose sur le mur, les pots en bas. **À fournir** : une photo d'un vrai mur ou d'une façade peinte, pour aller plus loin.
+- **Accueil** : « Une équipe à vos côtés » passe de 3 260 px (frise épinglée) à un écran (cinq cartes). Un bloc « Chaque tube porte sa preuve » montre le marquage du tube sous les certifications.
+- **Solutions intérieur** : les liens des listes de produits font 44 px de haut.
+- **Catalogue sur téléphone** : filtres dans un panneau, produits par lots de 12 (29 000 px ramenés à 7 000).
+- **Fiches** : la rubrique « Supports » ne recopie plus les étiquettes de l'ancien site (« Intérieur, Mat, Mur ») ; elle dit « Murs, en intérieur ».
+- **Sac Plâtre Force** : les dernières traces noires en bas à gauche sont effacées.
+- **Pas encore fait** : réduire l'échelle typographique à une dizaine de tailles (chantier transversal) ; raccourcir la page Peintures sur téléphone (le bloc couleurs attend le vrai nuancier).

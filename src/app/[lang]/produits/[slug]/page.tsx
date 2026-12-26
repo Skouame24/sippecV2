@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { hasLocale, chemin, tr } from '@/i18n/config'
+import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { univers, produits, poids, urlFiche, mini, type Medias } from '@/content/catalogue'
 import { solutions, destinations } from '@/content/solutions'
@@ -89,6 +89,33 @@ const LIBELLES_INFOS: Record<keyof Medias['infos'], { fr: string; en: string }> 
 }
 
 /** Recolle les lignes coupées par l'extraction PDF et retire l'intitulé répété (« Rendement : ») */
+/*
+  « Intérieur,Mat,Mur » : étiquettes des filtres de l'ancien site. On en fait une phrase
+  (« Murs, en intérieur »), sans les mots d'aspect (mat, brillant) qui ont leur propre rubrique.
+*/
+const LIEUX: Record<string, { fr: string; en: string }> = {
+  intérieur: { fr: 'intérieur', en: 'indoors' }, interior: { fr: 'intérieur', en: 'indoors' },
+  extérieur: { fr: 'extérieur', en: 'outdoors' }, exterior: { fr: 'extérieur', en: 'outdoors' },
+}
+const SURFACES: Record<string, { fr: string; en: string }> = {
+  mur: { fr: 'murs', en: 'walls' }, walls: { fr: 'murs', en: 'walls' },
+  façade: { fr: 'façades', en: 'façades' }, façades: { fr: 'façades', en: 'façades' },
+  boiserie: { fr: 'bois', en: 'wood' }, woodwork: { fr: 'bois', en: 'wood' },
+  métal: { fr: 'métal', en: 'metal' }, metal: { fr: 'métal', en: 'metal' },
+  cartons: { fr: 'carton', en: 'cardboard' }, cardboard: { fr: 'carton', en: 'cardboard' },
+  'papier & textile': { fr: 'papier et textile', en: 'paper and textile' }, 'paper & textile': { fr: 'papier et textile', en: 'paper and textile' },
+}
+function phraseSupports(v: string, lang: Locale) {
+  const tags = v.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
+  const et = lang === 'fr' ? ' et ' : ' and '
+  const liste = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')}${et}${l[l.length - 1]}` : l.join(''))
+  const lieux = [...new Set(tags.map((t) => LIEUX[t]?.[lang]).filter(Boolean) as string[])]
+  const surfaces = [...new Set(tags.map((t) => SURFACES[t]?.[lang]).filter(Boolean) as string[])]
+  const ou = lieux.length ? (lang === 'fr' ? `en ${liste(lieux)}` : liste(lieux)) : ''
+  const phrase = surfaces.length ? liste(surfaces) + (ou ? `, ${ou}` : '') : ou
+  return phrase ? phrase[0].toUpperCase() + phrase.slice(1) : ''
+}
+
 function nettoyer(t: string) {
   return t
     .split('\n')
@@ -168,7 +195,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
   const photos = (VUES_PRODUIT[p.slug] ?? []).map((src) => ({ type: 'photo' as const, src }))
   const medias = [...images.slice(0, 1), ...photos, ...images.slice(1)]
   const videos = p.videos.map((src) => ({ type: 'video' as const, src, poster: src.replace(/\.mp4$/, '.jpg') }))
-  const infos = (Object.keys(LIBELLES_INFOS) as (keyof Medias['infos'])[]).filter((k) => l.infos[k] && k !== 'format')
+  const infos = (Object.keys(LIBELLES_INFOS) as (keyof Medias['infos'])[]).filter((k) => l.infos[k] && k !== 'format' && (k !== 'support' || phraseSupports(l.infos[k]!, lang)))
 
   // Données structurées : le produit (sans prix, tout passe par le devis) et son fil d'Ariane
   const jsonProduit = {
@@ -381,7 +408,7 @@ export default async function FicheProduit({ params }: PageProps<'/[lang]/produi
               {infos.map((k) => (
                 <div key={k} className="border-t border-encre pt-4 pb-6 mb-[var(--gouttiere)] break-inside-avoid">
                   <dt className="t-titre">{LIBELLES_INFOS[k][lang]}</dt>
-                  <dd className="m-0 mt-3 text-[15px] leading-relaxed whitespace-pre-line">{nettoyer(l.infos[k]!)}</dd>
+                  <dd className="m-0 mt-3 text-[15px] leading-relaxed whitespace-pre-line">{k === 'support' ? phraseSupports(l.infos[k]!, lang) : nettoyer(l.infos[k]!)}</dd>
                 </div>
               ))}
             </dl>

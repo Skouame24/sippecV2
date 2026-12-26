@@ -22,6 +22,7 @@ export default function HeroPeinture({
   cadrage,
   decaler,
   voile,
+  fond,
   t,
 }: {
   image: string
@@ -40,6 +41,11 @@ export default function HeroPeinture({
   decaler?: boolean
   /** Opacité du voile encre sur l'image (0,42 par défaut) : plus fort sur une vidéo claire */
   voile?: number
+  /**
+   * Couleur de fond d'une image composée (mur uni) : sur téléphone, l'image entière passe en bas
+   * et le texte se pose sur le mur, sans voile.
+   */
+  fond?: string
   t: { pause: string; lecture: string; defiler: string }
 }) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -68,7 +74,7 @@ export default function HeroPeinture({
   }
 
   return (
-    <section className="hero-peinture" aria-labelledby="titre-univers" data-rail={sur} data-ton="sombre" data-scene="" data-decale={decaler || undefined} style={voile !== undefined ? { ['--voile' as string]: voile } : undefined}>
+    <section className="hero-peinture" aria-labelledby="titre-univers" data-rail={sur} data-ton="sombre" data-scene="" data-decale={decaler || undefined} data-fond={fond ? '' : undefined} style={{ ...(voile !== undefined && { ['--voile' as string]: voile }), ...(fond && { ['--fond' as string]: fond }) }}>
       <div className="hero-peinture__media" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image} alt="" fetchPriority="high" style={cadrage ? { objectPosition: cadrage } : undefined} />

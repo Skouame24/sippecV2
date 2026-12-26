@@ -5,6 +5,7 @@ import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { univers, produits, zones, famillesDunUnivers, type UniversId, type ZoneId } from '@/content/catalogue'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
+import LotsProduits from '@/components/site/LotsProduits'
 import { carteProduit } from '@/lib/peinture'
 import EnTete from '@/components/site/EnTete'
 import { localiser, FAMILLES } from '@/content/traductions'
@@ -13,6 +14,10 @@ import { canon } from '@/lib/seo'
 
 const L = {
   titre: { fr: 'Tous les produits', en: 'All products' },
+  filtres: { fr: 'Filtrer par métier et usage', en: 'Filter by business and use' },
+  actifs: { fr: 'filtres actifs', en: 'filters on' },
+  plus: { fr: 'Afficher {n} produits de plus', en: 'Show {n} more products' },
+  reste: { fr: 'Encore {n} produits dans cette sélection', en: '{n} more products in this selection' },
   sur: { fr: 'Catalogue · Fabriqué à Yopougon', en: 'Catalogue · Made in Yopougon' },
   rail: { fr: 'La gamme', en: 'The range' },
   rendement: { fr: 'Rendement', en: 'Coverage' },
@@ -115,6 +120,71 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
   const nAutres = compter({ metier, famille: f.famille, autres: true, q })
   const titreFiltre = 'font-titre font-semibold text-[1.3rem] leading-none m-0 mb-3'
 
+  const filtres = (
+    <>
+    <nav aria-label={L.metier[lang]}>
+      <h2 className={titreFiltre}>{L.metier[lang]}</h2>
+      <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+        <Filtre href={lien(lang, { usage, q: f.q })} actif={!metier} n={compter({ zone, autres, q })}>
+          {L.tous[lang]}
+        </Filtre>
+        {univers.map((u) => (
+          <Filtre
+            key={u.id}
+            href={lien(lang, { metier: u.id, usage, q: f.q })}
+            actif={metier === u.id}
+            n={compter({ metier: u.id, zone, autres, q })}
+            couleur={COULEUR_UNIVERS[u.id]}
+          >
+            {tr(u.nom, lang)}
+          </Filtre>
+        ))}
+      </ul>
+    </nav>
+
+    {metier && (
+      <nav aria-label={L.famille[lang]}>
+        <h2 className={titreFiltre}>{L.famille[lang]}</h2>
+        <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+          <Filtre href={lien(lang, { metier, usage, q: f.q })} actif={!f.famille} n={compter({ metier, zone, autres, q })}>
+            {L.toutes[lang]}
+          </Filtre>
+          {famillesDunUnivers(metier)
+            .map(([fam]) => [fam, compter({ metier, famille: fam, zone, autres, q })] as const)
+            .filter(([fam, n]) => n > 0 || f.famille === fam)
+            .map(([fam, n]) => (
+              <Filtre key={fam} href={lien(lang, { metier, famille: fam, usage, q: f.q })} actif={f.famille === fam} n={n}>
+                {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
+              </Filtre>
+            ))}
+        </ul>
+      </nav>
+    )}
+
+    <nav aria-label={L.usage[lang]}>
+      <h2 className={titreFiltre}>{L.usage[lang]}</h2>
+      <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
+        <Filtre href={lien(lang, { metier, famille: f.famille, q: f.q })} actif={!zone && !autres} n={compter({ metier, famille: f.famille, q })}>
+          {L.tous[lang]}
+        </Filtre>
+        {zones
+          .map((z) => [z, compter({ metier, famille: f.famille, zone: z.id, q })] as const)
+          .filter(([z, n]) => n > 0 || zone === z.id)
+          .map(([z, n]) => (
+            <Filtre key={z.id} href={lien(lang, { metier, famille: f.famille, usage: z.id, q: f.q })} actif={zone === z.id} n={n}>
+              {tr(z.nom, lang)}
+            </Filtre>
+          ))}
+        {(nAutres > 0 || autres) && (
+          <Filtre href={lien(lang, { metier, famille: f.famille, usage: 'autres', q: f.q })} actif={autres} n={nAutres}>
+            {L.autres[lang]}
+          </Filtre>
+        )}
+      </ul>
+    </nav>
+    </>
+  )
+
   return (
     <>
       <EnTete
@@ -155,66 +225,15 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
               </div>
             </form>
 
-            <nav aria-label={L.metier[lang]}>
-              <h2 className={titreFiltre}>{L.metier[lang]}</h2>
-              <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                <Filtre href={lien(lang, { usage, q: f.q })} actif={!metier} n={compter({ zone, autres, q })}>
-                  {L.tous[lang]}
-                </Filtre>
-                {univers.map((u) => (
-                  <Filtre
-                    key={u.id}
-                    href={lien(lang, { metier: u.id, usage, q: f.q })}
-                    actif={metier === u.id}
-                    n={compter({ metier: u.id, zone, autres, q })}
-                    couleur={COULEUR_UNIVERS[u.id]}
-                  >
-                    {tr(u.nom, lang)}
-                  </Filtre>
-                ))}
-              </ul>
-            </nav>
-
-            {metier && (
-              <nav aria-label={L.famille[lang]}>
-                <h2 className={titreFiltre}>{L.famille[lang]}</h2>
-                <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                  <Filtre href={lien(lang, { metier, usage, q: f.q })} actif={!f.famille} n={compter({ metier, zone, autres, q })}>
-                    {L.toutes[lang]}
-                  </Filtre>
-                  {famillesDunUnivers(metier)
-                    .map(([fam]) => [fam, compter({ metier, famille: fam, zone, autres, q })] as const)
-                    .filter(([fam, n]) => n > 0 || f.famille === fam)
-                    .map(([fam, n]) => (
-                      <Filtre key={fam} href={lien(lang, { metier, famille: fam, usage, q: f.q })} actif={f.famille === fam} n={n}>
-                        {lang === 'en' ? (FAMILLES[fam] ?? fam) : fam}
-                      </Filtre>
-                    ))}
-                </ul>
-              </nav>
-            )}
-
-            <nav aria-label={L.usage[lang]}>
-              <h2 className={titreFiltre}>{L.usage[lang]}</h2>
-              <ul className="m-0 p-0 list-none max-lg:flex max-lg:flex-wrap max-lg:gap-1.5">
-                <Filtre href={lien(lang, { metier, famille: f.famille, q: f.q })} actif={!zone && !autres} n={compter({ metier, famille: f.famille, q })}>
-                  {L.tous[lang]}
-                </Filtre>
-                {zones
-                  .map((z) => [z, compter({ metier, famille: f.famille, zone: z.id, q })] as const)
-                  .filter(([z, n]) => n > 0 || zone === z.id)
-                  .map(([z, n]) => (
-                    <Filtre key={z.id} href={lien(lang, { metier, famille: f.famille, usage: z.id, q: f.q })} actif={zone === z.id} n={n}>
-                      {tr(z.nom, lang)}
-                    </Filtre>
-                  ))}
-                {(nAutres > 0 || autres) && (
-                  <Filtre href={lien(lang, { metier, famille: f.famille, usage: 'autres', q: f.q })} actif={autres} n={nAutres}>
-                    {L.autres[lang]}
-                  </Filtre>
-                )}
-              </ul>
-            </nav>
+            <div className="max-lg:hidden grid grid-cols-1 gap-9">{filtres}</div>
+            {/* Téléphone : les filtres dans un panneau, pour atteindre les produits tout de suite */}
+            <details className="filtres-mobile lg:hidden" open={filtre || undefined}>
+              <summary>
+                {L.filtres[lang]}
+                {filtre && <span className="filtres-mobile__actif">{L.actifs[lang]}</span>}
+              </summary>
+              <div className="grid grid-cols-1 gap-7 pt-6">{filtres}</div>
+            </details>
           </aside>
 
           <div className="lg:col-span-9 max-lg:mt-12">
@@ -230,10 +249,12 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
               )}
             </div>
             {liste.length ? (
-              <GrilleProduits
-                cartes={liste.map((p) => ({ ...carteProduit(p, lang), libelle: p.univers === 'peinture' ? L.rendement[lang] : L.cote[lang] }))}
-                t={{ fiche: L.fiche[lang] }}
-              />
+              <LotsProduits key={liste.map((p) => p.slug).join()} total={liste.length} textes={{ plus: L.plus[lang], reste: L.reste[lang] }}>
+                <GrilleProduits
+                  cartes={liste.map((p) => ({ ...carteProduit(p, lang), libelle: p.univers === 'peinture' ? L.rendement[lang] : L.cote[lang] }))}
+                  t={{ fiche: L.fiche[lang] }}
+                />
+              </LotsProduits>
             ) : (
               <div className="border-t border-trait pt-8">
                 <p className="m-0 max-w-[56ch] chapo">{L.vide[lang]}</p>

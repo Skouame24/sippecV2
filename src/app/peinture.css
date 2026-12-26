@@ -206,6 +206,15 @@
   .hero-peinture__media video[data-lecture='true'] { opacity: 1; }
   /* Voile uni pour lire le texte blanc sur n'importe quelle image (pas un dégradé) */
   .hero-peinture__media::after { position: absolute; inset: 0; content: ''; background: rgb(14 26 43 / var(--voile, .42)); }
+  /* Sur téléphone, le texte passe sur l'image entière : voile plus dense quelle que soit la page */
+  @media (max-width: 1023px) {
+    .hero-peinture:not([data-fond]) .hero-peinture__media::after { background: rgb(14 26 43 / max(var(--voile, .42), .62)); }
+    /* Image composée sur un mur uni : l'image entière en bas, le texte sur le mur */
+    .hero-peinture[data-fond] { place-items: start center; background: var(--fond); }
+    .hero-peinture[data-fond] .hero-peinture__media img { top: auto; bottom: 0; height: auto; aspect-ratio: 12 / 7; object-fit: cover; object-position: 82% 50% !important; }
+    .hero-peinture[data-fond] .hero-peinture__media::after { background: none; }
+    .hero-peinture[data-fond] .hero-peinture__texte { padding-bottom: 46vw; }
+  }
   .hero-peinture__texte { width: min(100% - 48px, 1100px); padding: 140px 0 120px; }
   .hero-peinture__sur { margin: 0 0 22px; font: 600 13px/1.2 var(--font-texte); letter-spacing: .18em; text-transform: uppercase; color: #ffb238; }
   .hero-peinture h1 { margin: 0 auto; max-width: 14ch; font: 500 clamp(3rem, 7.4vw, 7.4rem)/.95 var(--font-titre); letter-spacing: -.045em; text-wrap: balance; }

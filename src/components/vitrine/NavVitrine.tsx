@@ -1,9 +1,9 @@
 'use client'
 
 /*
-  En-tête de la vitrine : six entrées, pas plus (tour du site du 26/12/2026).
-  « Activités » ouvre un seul panneau pour tous les métiers (un 4e métier y prend place sans toucher à la barre),
-  « Services » regroupe les outils, « Où acheter » mène au réseau de distribution. Le reste vit dans le pied de page.
+  En-tête de la vitrine, sur deux lignes dans la même barre (demande de SIPPEC, tour du 26/12/2026, version 3).
+  Ligne principale : chaque métier en clair (un clic mène à sa page, la flèche ouvre son panneau),
+  puis « Où acheter » et « Demander un devis ». Ligne fine au-dessus : Le groupe, Services, Contact, Réclamation.
   Survol pour la souris, clic pour le toucher et le clavier ; Échap ou un clic dehors referment.
 */
 import Link from 'next/link'
@@ -34,7 +34,7 @@ type Props = {
   univers: UniversNav[]
   services: LienNav[]
   liens: { accueil: string; groupe: string; contact: string; devis: string; produits: string; reclamation: string; ouAcheter: string }
-  textes: { activites: string; ouAcheter: string; groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
+  textes: { secondaire: string; ouAcheter: string; groupe: string; services: string; contact: string; devis: string; menu: string; fermer: string; accueil: string; accueilNav: string; reclamation: string; reclamationTexte: string; principale: string; servicesIntro: string; tout: string; sousMenu: string }
   langue: { court: string; label: string }
 }
 
@@ -117,7 +117,7 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
   }
   const actif = (href: string) => pathname === href || pathname?.startsWith(href + '/')
 
-  const activiteActive = univers.some((u) => actif(u.href))
+  const metierOuvert = univers.find((u) => u.id === ouvert)
 
   return (
     <header
@@ -135,54 +135,65 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
           <img src="/marque/logo-sippec.svg" alt="" width={132} height={34} className="logo h-[36px] w-auto" />
         </Link>
 
-        <nav aria-label={textes.principale} className="max-[1279px]:hidden">
-          <ul className="v-nav">
-            <li onMouseEnter={() => survol('activites')}>
-              <button
-                type="button"
-                aria-expanded={ouvert === 'activites'}
-                aria-controls="v-menu"
-                data-actif={activiteActive ? 'true' : undefined}
-                onClick={() => setOuvert((o) => (o === 'activites' ? null : 'activites'))}
-              >
-                {textes.activites}
-                <Chevron className="chev" />
-                {activiteActive && <Trait />}
-              </button>
-            </li>
-            <li onMouseEnter={() => survol(null)}>
-              <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
-                {textes.groupe}
-                {actif(liens.groupe) && <Trait />}
-              </Link>
-            </li>
-            <li onMouseEnter={() => survol('services')}>
-              <button type="button" aria-expanded={ouvert === 'services'} aria-controls="v-menu" onClick={() => setOuvert((o) => (o === 'services' ? null : 'services'))}>
-                {textes.services}
-                <Chevron className="chev" />
-              </button>
-            </li>
-            <li onMouseEnter={() => survol(null)}>
-              <Link href={liens.ouAcheter} aria-current={actif(liens.ouAcheter) ? 'page' : undefined}>
-                {textes.ouAcheter}
-                {actif(liens.ouAcheter) && <Trait />}
-              </Link>
-            </li>
-            <li onMouseEnter={() => survol(null)}>
-              <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
-                {textes.contact}
-                {actif(liens.contact) && <Trait />}
-              </Link>
-            </li>
-            {/* La réclamation produit, toujours visible : elle mène au service qualité (page Contact) */}
-            <li onMouseEnter={() => survol(null)}>
-              <Link href={liens.reclamation} className="v-nav-reclamation">
-                <Bouclier />
-                {textes.reclamation}
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <div className="barre-lignes">
+          {/* Ligne fine : l'entreprise et les services */}
+          <nav aria-label={textes.secondaire} className="ligne-fine max-[1279px]:hidden">
+            <ul>
+              <li onMouseEnter={() => survol(null)}>
+                <Link href={liens.groupe} aria-current={actif(liens.groupe) ? 'page' : undefined}>
+                  {textes.groupe}
+                </Link>
+              </li>
+              <li onMouseEnter={() => survol('services')}>
+                <button type="button" aria-expanded={ouvert === 'services'} aria-controls="v-menu" onClick={() => setOuvert((o) => (o === 'services' ? null : 'services'))}>
+                  {textes.services}
+                  <Chevron className="chev" />
+                </button>
+              </li>
+              <li onMouseEnter={() => survol(null)}>
+                <Link href={liens.contact} aria-current={actif(liens.contact) ? 'page' : undefined}>
+                  {textes.contact}
+                </Link>
+              </li>
+              {/* La réclamation produit, toujours visible : elle mène au service qualité (page Contact) */}
+              <li onMouseEnter={() => survol(null)}>
+                <Link href={liens.reclamation} className="reclamation">
+                  <Bouclier />
+                  {textes.reclamation}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="ligne-principale">
+            <nav aria-label={textes.principale} className="max-[1279px]:hidden">
+              <ul className="v-nav">
+                {univers.map((u) => (
+                  <li key={u.id} className="v-nav-metier" data-ouvert={ouvert === u.id ? 'true' : undefined} onMouseEnter={() => survol(u.id)}>
+                    <Link href={u.href} aria-current={actif(u.href) ? 'page' : undefined}>
+                      {u.libelle}
+                      {actif(u.href) && <Trait />}
+                    </Link>
+                    <button
+                      type="button"
+                      className="v-nav-fleche"
+                      aria-expanded={ouvert === u.id}
+                      aria-controls="v-menu"
+                      aria-label={`${textes.sousMenu} ${u.libelle}`}
+                      onClick={() => setOuvert((o) => (o === u.id ? null : u.id))}
+                    >
+                      <Chevron className="chev" />
+                    </button>
+                  </li>
+                ))}
+                <li onMouseEnter={() => survol(null)}>
+                  <Link href={liens.ouAcheter} aria-current={actif(liens.ouAcheter) ? 'page' : undefined}>
+                    {textes.ouAcheter}
+                    {actif(liens.ouAcheter) && <Trait />}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
 
         <div className="outils-entete ml-auto flex items-center gap-1.5" onMouseEnter={() => survol(null)}>
           <a href={`tel:${contact.commercial.replace(/\s/g, '')}`} className="appel">
@@ -218,40 +229,45 @@ export default function NavVitrine({ lang, univers, services, liens, textes, lan
             {tiroir ? <Croix className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
+          </div>
+        </div>
       </div>
 
       {/* Panneau d'un univers ou des services */}
       {ouvert && (
         <div id="v-menu" className="v-menu max-[1279px]:hidden" data-lenis-prevent="" onMouseEnter={() => survol(ouvert)}>
-          {ouvert === 'activites' ? (
-            <div className="v-conteneur activites">
-              {univers.map((u) => (
-                <div key={u.id} className="activite">
-                  <p className="v-sur" data-u={u.id}>
-                    {u.libelle}
-                  </p>
-                  <h3>
-                    <Link href={u.href}>{u.accroche}</Link>
-                  </h3>
-                  {u.marques.length > 0 && <p className="marques">{u.marques.join(' · ')}</p>}
-                  <ul className="familles">
-                    {u.familles.slice(0, 6).map((f) => (
-                      <li key={f.nom}>
-                        <Link href={f.href}>
-                          {f.nom}
-                          <small>{f.n}</small>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={u.href} className="v-lien mt-5">
-                    {u.voir}
-                    <span className="fl">
-                      <Fleche />
-                    </span>
-                  </Link>
-                </div>
-              ))}
+          {metierOuvert ? (
+            <div className="v-conteneur colonnes">
+              <div>
+                <p className="v-sur" data-u={metierOuvert.id}>
+                  {metierOuvert.libelle}
+                </p>
+                <h3>
+                  <Link href={metierOuvert.href}>{metierOuvert.accroche}</Link>
+                </h3>
+                {metierOuvert.marques.length > 0 && <p className="marques">{metierOuvert.marques.join(' · ')}</p>}
+                <Link href={metierOuvert.href} className="v-lien mt-5">
+                  {metierOuvert.voir}
+                  <span className="fl">
+                    <Fleche />
+                  </span>
+                </Link>
+              </div>
+              <ul className="familles">
+                {metierOuvert.familles.map((f) => (
+                  <li key={f.nom}>
+                    <Link href={f.href}>
+                      {f.nom}
+                      <small>{f.n}</small>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={metierOuvert.href} className="vedette" tabIndex={-1} aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={metierOuvert.image} alt="" loading="lazy" />
+                <span>{metierOuvert.voir}</span>
+              </Link>
             </div>
           ) : (
             <div className="v-conteneur colonnes" style={{ gridTemplateColumns: '1fr 2fr' }}>

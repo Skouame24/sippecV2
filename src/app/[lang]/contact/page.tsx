@@ -224,61 +224,6 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
         }
       />
 
-      {/* ── Réclamation : la porte que la direction veut voir en premier ───────── */}
-      <section id="reclamation" aria-labelledby="reclamation-titre" className="reclamation-contact scroll-mt-24" data-rail={L.railReclamation[lang]} data-ton="clair">
-        <div className="conteneur grille items-start">
-          <div className="lg:col-span-5 lg:row-span-2 lg:sticky lg:top-28" data-revele="">
-            <p className="sur-page">{L.reclamationSur[lang]}</p>
-            <h2 id="reclamation-titre" className="t-section m-0 text-[clamp(2.2rem,4vw,3.8rem)] max-w-[14ch]">
-              {L.reclamationTitre[lang]}
-            </h2>
-            <p className="reclamation-contact__chiffre num" aria-hidden="true">
-              72<small>{L.hOuvrees[lang]}</small>
-            </p>
-            <p className="m-0 mt-4 second max-w-[44ch]">{L.reclamationTexte[lang]}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BoutonReclamation>{L.reclamationAssistant[lang]}</BoutonReclamation>
-              <a href={reclamer} className="btn btn-trait">
-                {L.reclamationFormulaire[lang]}
-              </a>
-            </div>
-            <p className="m-0 mt-3 text-[14.5px] second max-w-[44ch]">{L.reclamationAssistantTexte[lang]}</p>
-            <Link href={chemin(lang, '/garanties')} className="cible lien inline-flex items-center mt-2 text-[15px] font-semibold">
-              {L.reclamationGaranties[lang]}
-            </Link>
-            <div className="mt-10 border-t border-encre pt-5">
-              <p className="t-titre m-0">{L.urgence[lang]}</p>
-              <p className="mt-2 mb-3 text-[15px] second">{L.urgenceTexte[lang]}</p>
-              <a href={tel(contact.commercial)} className="cible num text-[1.9rem] leading-none hover:text-orange-fonce">
-                {contact.commercial}
-              </a>
-            </div>
-          </div>
-          <ol className="lg:col-span-6 lg:col-start-7 max-lg:mt-12 m-0 p-0 list-none reclamation-contact__etapes">
-            {etapesReclamation.map((e, i) => (
-              <li key={e.image} data-revele="" style={{ ['--i' as string]: i }}>
-                <span className="reclamation-contact__photo">
-                  <VisuelEtape e={e} lang={lang} />
-                </span>
-                <span>
-                  <span className="reclamation-contact__pas">
-                    {L.etape[lang]} {i + 1}
-                  </span>
-                  <span className="t-bloc block mt-1.5">{tr(e.titre, lang)}</span>
-                  <span className="block mt-2 second max-w-[42ch]">{tr(e.texte, lang)}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          {/* Le formulaire lui-même, sur la page : plus besoin de passer par Garanties */}
-          <div id="formulaire-reclamation" className="lg:col-span-6 lg:col-start-7 reclamation-contact__formulaire scroll-mt-28">
-            <h3 className="t-bloc m-0">{L.reclamationFormulaireTitre[lang]}</h3>
-            <p className="mt-3 mb-8 second max-w-[52ch]">{L.reclamationFormulaireTexte[lang]}</p>
-            <Formulaire action={envoyerReclamation} lang={lang} prefixe="r" champs={champsReclamation(lang)} textes={textesFormulaire(lang, { succesTexte: SUCCES_RECLAMATION[lang] })} />
-          </div>
-        </div>
-      </section>
-
       {/* ── Les services, en index ─────────────────────────────────── */}
       <Section aria-labelledby="services-titre" fond="voile" className="bande" data-rail={L.services[lang]} data-ton="clair">
         <div className="conteneur">
@@ -289,23 +234,9 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
             <p className="m-0 second lg:col-span-4 lg:col-start-9 max-lg:mt-5">{L.servicesTexte[lang]}</p>
           </div>
           <ul className="mt-[clamp(32px,4vw,56px)] m-0 p-0 list-none border-t border-encre">
-            {/* Le service qualité d'abord : les réclamations passent par leur formulaire, avec le numéro de lot */}
-            <li data-revele="" className="ligne-service ligne-service--qualite">
-              <span className="ligne-service__numero num">01</span>
-              <span>
-                <span className="t-bloc block">{L.qualite[lang]}</span>
-                <span className="block mt-2 text-[15px] second max-w-[56ch]">{L.qualiteTexte[lang]}</span>
-              </span>
-              <span className="ligne-service__actions">
-                <span className="text-[15px] second">{L.qualiteDelai[lang]}</span>
-                <a href={reclamer} className="cible lien text-[15px] font-semibold">
-                  {L.reclamationBouton[lang]}
-                </a>
-              </span>
-            </li>
             {servicesContact.map((s, k) => (
-              <li key={s.id} data-revele="" style={{ ['--i' as string]: k + 1 }} className="ligne-service">
-                <span className="ligne-service__numero num">{String(k + 2).padStart(2, '0')}</span>
+              <li key={s.id} data-revele="" style={{ ['--i' as string]: k }} className="ligne-service">
+                <span className="ligne-service__numero num">{String(k + 1).padStart(2, '0')}</span>
                 <span>
                   <span className="t-bloc block">{tr(s.nom, lang)}</span>
                   <span className="block mt-2 text-[15px] second max-w-[56ch]">{tr(s.texte, lang)}</span>
@@ -320,6 +251,20 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
                 </span>
               </li>
             ))}
+            {/* Le service qualité en dernier : les réclamations passent par leur formulaire, avec le numéro de lot */}
+            <li data-revele="" className="ligne-service ligne-service--qualite">
+              <span className="ligne-service__numero num">{String(servicesContact.length + 1).padStart(2, '0')}</span>
+              <span>
+                <span className="t-bloc block">{L.qualite[lang]}</span>
+                <span className="block mt-2 text-[15px] second max-w-[56ch]">{L.qualiteTexte[lang]}</span>
+              </span>
+              <span className="ligne-service__actions">
+                <span className="text-[15px] second">{L.qualiteDelai[lang]}</span>
+                <a href={reclamer} className="cible lien text-[15px] font-semibold">
+                  {L.reclamationBouton[lang]}
+                </a>
+              </span>
+            </li>
           </ul>
         </div>
       </Section>
@@ -434,6 +379,60 @@ export default async function PageContact({ params }: PageProps<'/[lang]/contact
           </div>
         </div>
       </Section>
+      {/* ── Réclamation : en dernier, après l’achat et les questions (tour du 26/12) ───────── */}
+      <section id="reclamation" aria-labelledby="reclamation-titre" className="reclamation-contact scroll-mt-24" data-rail={L.railReclamation[lang]} data-ton="clair">
+        <div className="conteneur grille items-start">
+          <div className="lg:col-span-5 lg:row-span-2 lg:sticky lg:top-28" data-revele="">
+            <p className="sur-page">{L.reclamationSur[lang]}</p>
+            <h2 id="reclamation-titre" className="t-section m-0 text-[clamp(2.2rem,4vw,3.8rem)] max-w-[14ch]">
+              {L.reclamationTitre[lang]}
+            </h2>
+            <p className="reclamation-contact__chiffre num" aria-hidden="true">
+              72<small>{L.hOuvrees[lang]}</small>
+            </p>
+            <p className="m-0 mt-4 second max-w-[44ch]">{L.reclamationTexte[lang]}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <BoutonReclamation>{L.reclamationAssistant[lang]}</BoutonReclamation>
+              <a href={reclamer} className="btn btn-trait">
+                {L.reclamationFormulaire[lang]}
+              </a>
+            </div>
+            <p className="m-0 mt-3 text-[14.5px] second max-w-[44ch]">{L.reclamationAssistantTexte[lang]}</p>
+            <Link href={chemin(lang, '/garanties')} className="cible lien inline-flex items-center mt-2 text-[15px] font-semibold">
+              {L.reclamationGaranties[lang]}
+            </Link>
+            <div className="mt-10 border-t border-encre pt-5">
+              <p className="t-titre m-0">{L.urgence[lang]}</p>
+              <p className="mt-2 mb-3 text-[15px] second">{L.urgenceTexte[lang]}</p>
+              <a href={tel(contact.commercial)} className="cible num text-[1.9rem] leading-none hover:text-orange-fonce">
+                {contact.commercial}
+              </a>
+            </div>
+          </div>
+          <ol className="lg:col-span-6 lg:col-start-7 max-lg:mt-12 m-0 p-0 list-none reclamation-contact__etapes">
+            {etapesReclamation.map((e, i) => (
+              <li key={e.image} data-revele="" style={{ ['--i' as string]: i }}>
+                <span className="reclamation-contact__photo">
+                  <VisuelEtape e={e} lang={lang} />
+                </span>
+                <span>
+                  <span className="reclamation-contact__pas">
+                    {L.etape[lang]} {i + 1}
+                  </span>
+                  <span className="t-bloc block mt-1.5">{tr(e.titre, lang)}</span>
+                  <span className="block mt-2 second max-w-[42ch]">{tr(e.texte, lang)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          {/* Le formulaire lui-même, sur la page : plus besoin de passer par Garanties */}
+          <div id="formulaire-reclamation" className="lg:col-span-6 lg:col-start-7 reclamation-contact__formulaire scroll-mt-28">
+            <h3 className="t-bloc m-0">{L.reclamationFormulaireTitre[lang]}</h3>
+            <p className="mt-3 mb-8 second max-w-[52ch]">{L.reclamationFormulaireTexte[lang]}</p>
+            <Formulaire action={envoyerReclamation} lang={lang} prefixe="r" champs={champsReclamation(lang)} textes={textesFormulaire(lang, { succesTexte: SUCCES_RECLAMATION[lang] })} />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

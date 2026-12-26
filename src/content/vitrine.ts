@@ -27,7 +27,7 @@ export const ACCROCHE: Record<UniversId, T> = {
 export const VISUEL: Record<UniversId, string> = {
   plasturgie: '/media/pages/accueil/sippec-about-plasturgie.webp',
   peinture: '/media/pages/accueil/sippec-about-peinture.webp',
-  finition: '/media/catalogue/section/16/enduit.webp',
+  finition: '/media/finition/compo/gamme-claire.webp',
 }
 
 /** Couleur d'accent de chaque univers */

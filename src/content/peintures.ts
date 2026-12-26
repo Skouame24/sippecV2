@@ -292,11 +292,16 @@ export type Vitrine = { rayon: string; sur: T; titre: T; texte: T; produits: str
 
 /** Le hero : déposer la vidéo dans public/media/peinture/hero.mp4, elle remplace l'image toute seule */
 export const HERO_PEINTURE = {
-  /** Première image de la vidéo Kling (pot Peinture satinée), affichée avant la lecture et en mouvement réduit */
-  image: '/media/peinture/hero.webp',
-  video: '/media/peinture/hero.mp4',
-  /** Vidéo très claire (pot blanc sur béton) : voile plus dense pour lire le titre blanc */
-  voile: 0.58,
+  /**
+   * Tour du 26/12 (version 3) : « de la couleur, en grand » à la place du seau gris sur béton (vidéo Kling,
+   * gardée dans public/media/peinture mais plus jouée). Mur pétrole, vrais pots Royal et Fixoprim à droite.
+   */
+  image: '/media/peinture/hero-couleur.webp',
+  video: undefined as string | undefined,
+  cadrage: '72% 50%',
+  voile: 0.12,
+  /** Couleur du mur de l'image, reprise en fond sur téléphone */
+  fond: '#1f5d5a',
   /** Accroche des brochures SIPPEC (diapositive peinture de l'accueil) */
   devise: { fr: 'Protéger. Durer. Embellir.', en: 'Protect. Last. Beautify.' } as T,
 }

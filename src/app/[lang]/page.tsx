@@ -1,3 +1,4 @@
+import { MARQUAGE } from '@/content/tubes'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -10,7 +11,6 @@ import Vu from '@/components/ui/Vu'
 import HeroCinema, { type DiapoAffichee } from '@/components/vitrine/HeroCinema'
 import PieceTeinte from '@/components/vitrine/PieceTeinte'
 import RecitPeinture from '@/components/vitrine/RecitPeinture'
-import ParcoursSippec from '@/components/vitrine/ParcoursSippec'
 import Compteur from '@/components/vitrine/Compteur'
 import SystemeProduits from '@/components/vitrine/SystemeProduits'
 import VideoAuto from '@/components/site/VideoAuto'
@@ -31,6 +31,14 @@ const LOGOS_CERTIFS: Record<string, string> = {
 }
 
 const A = {
+  marquageSur: { fr: 'Notre signature', en: 'Our signature' },
+  marquageTitre: { fr: 'Chaque tube porte sa preuve.', en: 'Every pipe carries its proof.' },
+  marquageTexte: {
+    fr: 'Matière, diamètre, épaisseur, pression, norme et agrément ONEP : imprimés en sortie d’extrudeuse, lisibles sur le chantier.',
+    en: 'Material, diameter, wall thickness, pressure, standard and ONEP approval: printed as the pipe leaves the extruder, readable on site.',
+  },
+  marquageLien: { fr: 'Voir les tubes et cuves', en: 'See pipes and tanks' },
+  marquageAlt: { fr: 'Tube PVC-U SIPPEC avec son marquage 110 × 6,6 PN16 ISO 1452-2', en: 'SIPPEC PVC-U pipe with its 110 × 6.6 PN16 ISO 1452-2 marking' },
   heroSur: { fr: 'SIPPEC · Fabricant ivoirien', en: 'SIPPEC · Ivorian manufacturer' },
   heroTitre: { fr: 'Tubes, cuves, peintures, plâtres et colles.', en: 'Pipes, tanks, paints, plasters and adhesives.' },
   heroTitre2: { fr: 'Fabriqués à Yopougon.', en: 'Made in Yopougon.' },
@@ -306,6 +314,26 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
         </Vu>
       </section>
 
+      {/* ── Le marquage du tube, signature du site (tour du 26/12, version 3) ── */}
+      <section className="marquage-tube marquage-accueil" aria-labelledby="titre-marquage">
+        <p className="marquage-tube__ligne" aria-hidden="true">
+          <span>{MARQUAGE}</span>
+          <span>{MARQUAGE}</span>
+        </p>
+        <div className="v-conteneur marquage-tube__grille">
+          <div>
+            <p className="v-sur">{t('marquageSur')}</p>
+            <h2 id="titre-marquage">{t('marquageTitre')}</h2>
+            <p className="marquage-accueil__texte">{t('marquageTexte')}</p>
+            <Link href={chemin(lang, '/metiers/plasturgie')} className="btn h-cine-btn-trait mt-7">
+              {t('marquageLien')}
+            </Link>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="marquage-accueil__tube" src="/media/repli/tube-accueil.webp" alt={t('marquageAlt')} loading="lazy" />
+        </div>
+      </section>
+
       {/* ── Nos solutions : quatre marchés en grandes cartes ───────── */}
       <section aria-labelledby="titre-marches" className="v-section">
         <Vu className="v-conteneur" seuil={0.1}>
@@ -417,33 +445,39 @@ export default async function Accueil({ params }: PageProps<'/[lang]'>) {
 
       {/* ── Travailler avec SIPPEC ────────────────────────────────── */}
       <section aria-labelledby="titre-services" className="v-parcours-section">
-        <ParcoursSippec
-          entete={
-            <Vu className="grid lg:grid-cols-12 gap-x-8 gap-y-4 items-end" seuil={0.2}>
-              <div className="lg:col-span-7 v-monte">
-                <p className="v-sur">{t('servicesSur')}</p>
-                <h2 id="titre-services" className="v-titre">
-                  {t('servicesTitre1')} <span className="mot-eau">{t('servicesTitre2')}</span>
-                </h2>
-              </div>
-              <p className="lg:col-span-5 v-chapo v-monte" style={{ ['--d' as string]: '120ms' }}>
-                {t('servicesChapo')}
-              </p>
-            </Vu>
-          }
-          etapes={SERVICES_SIPPEC.map((x) => ({
-            id: x.id,
-            geste: tr(x.geste, lang),
-            accroche: tr(x.accroche, lang),
-            texte: tr(x.texte, lang),
-            lien: tr(x.lien, lang),
-            href: chemin(lang, x.href),
-            image: x.image,
-            plan: x.plan,
-            valeur: tr(x.preuve.valeur, lang).replace('{fiches}', String(nFiches)),
-            legende: tr(x.preuve.legende, lang),
-          }))}
-        />
+        {/* Tour du 26/12 (version 3) : la frise épinglée occupait 3 400 px ; les cinq services tiennent sur un écran */}
+        <Vu className="v-conteneur v-cinq" seuil={0.15}>
+          <div className="grid lg:grid-cols-12 gap-x-8 gap-y-4 items-end v-monte">
+            <div className="lg:col-span-7">
+              <p className="v-sur">{t('servicesSur')}</p>
+              <h2 id="titre-services" className="v-titre">
+                {t('servicesTitre1')} <span className="mot-eau">{t('servicesTitre2')}</span>
+              </h2>
+            </div>
+            <p className="lg:col-span-5 v-chapo">{t('servicesChapo')}</p>
+          </div>
+          <ol className="v-cinq__liste">
+            {SERVICES_SIPPEC.map((x, i) => (
+              <li key={x.id} className="v-monte" style={{ ['--d' as string]: `${80 + i * 70}ms` }}>
+                <Link href={chemin(lang, x.href)}>
+                  <span className="photo" data-plan={x.plan ? '1' : undefined}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.image} alt="" loading="lazy" />
+                  </span>
+                  <span className="geste">{tr(x.geste, lang)}</span>
+                  <span className="accroche">{tr(x.accroche, lang)}</span>
+                  <span className="preuve">
+                    <b>{tr(x.preuve.valeur, lang).replace('{fiches}', String(nFiches))}</b>
+                    <small>{tr(x.preuve.legende, lang)}</small>
+                  </span>
+                  <span className="lien">
+                    {tr(x.lien, lang)} <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Vu>
         <Vu className="v-conteneur" seuil={0.1}>
           <div className="mt-[clamp(48px,6vw,88px)] grid md:grid-cols-3 gap-3 v-monte">
             <Link href={chemin(lang, '/trouver')} className="v-outil">

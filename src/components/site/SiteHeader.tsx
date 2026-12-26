@@ -18,7 +18,7 @@ const MARQUES: Record<string, string[]> = {
 
 const TEXTES = {
   fr: {
-    activites: 'Activités',
+    secondaire: 'Le groupe et les services',
     ouAcheter: 'Où acheter',
     groupe: 'Le groupe',
     services: 'Services',
@@ -41,7 +41,7 @@ const TEXTES = {
     carrieresTexte: 'Nos offres d’emploi et la candidature spontanée.',
   },
   en: {
-    activites: 'Our businesses',
+    secondaire: 'Company and services',
     ouAcheter: 'Where to buy',
     groupe: 'About us',
     services: 'Services',
