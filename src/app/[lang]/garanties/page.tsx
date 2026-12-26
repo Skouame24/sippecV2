@@ -10,7 +10,7 @@ import { envoyerReclamation } from '../formulaires'
 import { textesFormulaire } from '@/lib/textes-formulaires'
 import { champsReclamation } from '@/lib/reclamation'
 import { SUCCES_RECLAMATION } from '@/content/reclamation'
-import EnTete from '@/components/site/EnTete'
+import Fil from '@/components/site/Fil'
 import Section from '@/components/site/Section'
 import Formulaire from '@/components/site/Formulaire'
 import VisuelEtape from '@/components/site/VisuelEtape'
@@ -23,6 +23,8 @@ const L = {
     en: 'Every batch is checked in the lab before it leaves the Yopougon complex. If a product lets you down, tell us: the quality team answers within 72 working hours.',
   },
   reclamer: { fr: 'Faire une réclamation', en: 'Make a claim' },
+  accroche: { fr: 'Réponse sous 72 h ouvrées.', en: 'An answer within 72 working hours.' },
+  laboAlt: { fr: 'Essai au laboratoire de plasturgie SIPPEC', en: 'A test in the SIPPEC pipe laboratory' },
   documents: { fr: 'Fiches et certificats', en: 'Data sheets and certificates' },
   engagements: { fr: 'Nos engagements', en: 'Our commitments' },
   sur: { fr: 'Qualité · Réponse sous 72 h ouvrées', en: 'Quality · Answer within 72 working hours' },
@@ -34,7 +36,6 @@ const L = {
   },
   labo: [
     { image: '/media/pages/garanties/rd_peinture.webp', nom: { fr: 'Laboratoire peinture', en: 'Paint laboratory' } },
-    { image: '/media/pages/garanties/rd_plasturgie.webp', nom: { fr: 'Laboratoire plasturgie', en: 'Pipe laboratory' } },
   ],
   certification: { fr: 'Certification', en: 'Certification' },
   objet: { fr: 'Objet', en: 'Scope' },
@@ -70,25 +71,28 @@ export default async function PageGaranties({ params }: PageProps<'/[lang]/garan
 
   return (
     <>
-      <EnTete
-        fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
-        filLabel={d.nav.fil}
-        sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang]}
-        image="/media/covers/garantie-cover.webp"
-        format="cote"
-        actions={
-          <>
-            <a href="#reclamation" className="btn">
+      {/* ── Début de page : le laboratoire en grand, le délai de réponse en titre (26/12/2026) ── */}
+      <section className="hero-labo" data-ton="sombre">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-labo__photo" src="/media/pages/garanties/rd_plasturgie.webp" alt={L.laboAlt[lang]} fetchPriority="high" />
+        <span className="hero-labo__voile" aria-hidden="true" />
+        <div className="conteneur hero-labo__contenu">
+          <Fil etapes={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} label={d.nav.fil} clair />
+          <div>
+          <p className="hero-labo__sur">{L.titre[lang]}</p>
+          <h1>{L.accroche[lang]}</h1>
+          <p className="hero-labo__texte">{L.intro[lang]}</p>
+          <div className="hero-labo__actions">
+            <a href="#reclamation" className="btn h-cine-btn">
               {L.reclamer[lang]}
             </a>
-            <Link href={chemin(lang, '/documents')} className="btn btn-trait">
+            <Link href={chemin(lang, '/documents')} className="btn h-cine-btn-trait">
               {L.documents[lang]}
             </Link>
-          </>
-        }
-      />
+          </div>
+          </div>
+        </div>
+      </section>
 
       {/* ── Engagements ─────────────────────────────────────────────── */}
       <section aria-labelledby="engagements" className="conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.engagements[lang]} data-ton="clair">

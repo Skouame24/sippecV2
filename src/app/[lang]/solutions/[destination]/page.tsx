@@ -3,11 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { univers, type UniversId } from '@/content/catalogue'
+import { univers, produits as produitsCatalogue, imageProduit, type UniversId } from '@/content/catalogue'
 import { solutions, destinations, produitsDeCategorie, type Destination } from '@/content/solutions'
-import { IMAGE_DESTINATION, TEXTE_DESTINATION, ancre, produit } from '@/lib/vues'
+import { TEXTE_DESTINATION, ancre, produit } from '@/lib/vues'
 import { COULEUR_UNIVERS } from '@/components/da/couleurs'
-import EnTete from '@/components/site/EnTete'
+import EnTeteCompact from '@/components/site/EnTeteCompact'
+import { BESOINS } from '@/content/besoins'
+import { localiser } from '@/content/traductions'
 import Section from '@/components/site/Section'
 import ListeProduits from '@/components/site/ListeProduits'
 import BandeDevis from '@/components/site/BandeDevis'
@@ -17,6 +19,7 @@ type P = NonNullable<ReturnType<typeof produit>>
 
 const L = {
   solutions: { fr: 'Solutions', en: 'Solutions' },
+  besoins: { fr: 'Par besoin', en: 'By need' },
   sommaire: { fr: 'Sommaire de la page', en: 'On this page' },
   sur: { fr: 'Solutions · Par destination du chantier', en: 'Solutions · By type of project' },
   trouver: { fr: 'Je choisis mon produit', en: 'Find my product' },
@@ -70,22 +73,49 @@ export default async function PageSolutions({ params }: PageProps<'/[lang]/solut
 
   return (
     <>
-      <EnTete
+      {/* ── Entrées par besoin : les produits à utiliser ensemble, dans l'ordre du chantier (26/12/2026) ── */}
+      <EnTeteCompact
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.solutions[lang] }, { nom: tr(dest.nom, lang) }]}
         filLabel={d.nav.fil}
-        sur={L.sur[lang]}
         titre={tr(dest.titre, lang)}
         intro={TEXTE_DESTINATION[dest.id][lang]}
-        image={IMAGE_DESTINATION[dest.id]}
         actions={
           <>
-            <Link href={chemin(lang, '/trouver')} className="btn btn-plein">
+            <Link href={chemin(lang, '/trouver')} className="cible lien font-semibold text-[15px]">
               {L.trouver[lang]}
             </Link>
-            <Link href={chemin(lang, `/solutions/${autre.id}`)} className="btn btn-trait">
+            <Link href={chemin(lang, `/solutions/${autre.id}`)} className="cible lien font-semibold text-[15px]">
               {tr(autre.titre, lang)}
             </Link>
           </>
+        }
+        enfants={
+          <ul className="besoins" aria-label={L.besoins[lang]}>
+            {BESOINS.map((b) => (
+              <li key={b.id} data-ici={b.destination === dest.id ? 'true' : undefined}>
+                <h2>{tr(b.nom, lang)}</h2>
+                <p>{tr(b.texte, lang)}</p>
+                <ol>
+                  {b.produits.map((x) => {
+                    const p = produitsCatalogue.find((y) => y.slug === x.slug)
+                    if (!p) return null
+                    return (
+                      <li key={x.slug}>
+                        <Link href={chemin(lang, `/produits/${p.slug}`)}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={imageProduit(p)} alt="" loading="lazy" />
+                          <span>
+                            <b>{localiser(p, lang).nom}</b>
+                            <small>{tr(x.role, lang)}</small>
+                          </span>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </li>
+            ))}
+          </ul>
         }
       />
 

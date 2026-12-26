@@ -6,7 +6,7 @@ import { profils, offres } from '@/content/site'
 import { chiffres } from '@/content/entreprise'
 import { envoyerCandidature } from '../formulaires'
 import { textesFormulaire } from '@/lib/textes-formulaires'
-import EnTete from '@/components/site/EnTete'
+import Fil from '@/components/site/Fil'
 import Section from '@/components/site/Section'
 import Formulaire, { type Champ } from '@/components/site/Formulaire'
 import VideoAuto from '@/components/site/VideoAuto'
@@ -20,6 +20,9 @@ const L = {
     en: `${chiffres.salaries} people run the Yopougon complex: production, laboratories, maintenance, logistics and sales. See our openings or send an unsolicited application.`,
   },
   offres: { fr: 'Nos offres', en: 'Openings' },
+  detail: { fr: 'Le détail des postes', en: 'The positions in detail' },
+  introCourte: { fr: `${chiffres.salaries} personnes font tourner le complexe de Yopougon : production, laboratoires, maintenance, logistique et vente.`, en: `${chiffres.salaries} people run the Yopougon complex: production, labs, maintenance, logistics and sales.` },
+  photoAlt: { fr: 'Équipe SIPPEC au travail sur un chantier de peinture', en: 'SIPPEC team at work on a painting job' },
   sur: { fr: `Recrutement · ${chiffres.salaries} salariés à Yopougon`, en: `Careers · ${chiffres.salaries} people in Yopougon` },
   spontanee: { fr: 'Candidature spontanée', en: 'Unsolicited application' },
   metiers: { fr: 'Les métiers du complexe', en: 'Jobs at the complex' },
@@ -90,33 +93,54 @@ export default async function PageCarrieres({ params, searchParams }: PageProps<
 
   return (
     <>
-      <EnTete
-        fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
-        filLabel={d.nav.fil}
-        sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang]}
-        image="/media/covers/carriere-cover.webp"
-        cadrage="50% 30%"
-        actions={
-          <>
-            <a href="#offres" className="btn btn-plein">
-              <span>
-                {L.offres[lang]} <span className="num text-[1.1rem] text-platre/70">{offres.length}</span>
-              </span>
-            </a>
-            <a href="#candidature" className="btn btn-trait">
-              {L.spontanee[lang]}
-            </a>
-          </>
-        }
-      />
+      {/* ── Début de page : les offres tout de suite, la photo d'équipe à droite (26/12/2026) ── */}
+      <section className="hero-carrieres" data-ton="clair">
+        <div className="hero-carrieres__texte">
+          <Fil etapes={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]} label={d.nav.fil} />
+          <div className="hero-carrieres__corps">
+            <p className="sur-page">{L.sur[lang]}</p>
+            <h1>{L.titre[lang]}</h1>
+            <p className="hero-carrieres__intro">{L.introCourte[lang]}</p>
+            <div id="offres" className="hero-carrieres__offres scroll-mt-24">
+              <h2>
+                {L.offres[lang]} <span className="num">{offres.length}</span>
+              </h2>
+              {offres.length === 0 ? (
+                <p className="m-0 py-4 second">{L.aucune[lang]}</p>
+              ) : (
+                <ul>
+                  {offres.map((o) => (
+                    <li key={o.slug}>
+                      <a href={`${chemin(lang, '/carrieres')}?poste=${o.slug}#candidature`}>
+                        <b>{tr(o.titre, lang)}</b>
+                        <small>
+                          {o.lieu}, {tr(o.contrat, lang)}
+                        </small>
+                        <span className="postuler" aria-hidden="true">
+                          {L.postuler[lang]}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <a href="#candidature" className="hero-carrieres__spontanee lien">
+                {L.spontanee[lang]}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="hero-carrieres__photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/covers/carriere-cover.webp" alt={L.photoAlt[lang]} fetchPriority="high" />
+        </div>
+      </section>
 
       {/* ── Les offres, en index ────────────────────────────────────── */}
-      <section id="offres" aria-labelledby="offres-titre" className="scroll-mt-24 conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.offres[lang]} data-ton="clair">
+      <section aria-labelledby="offres-titre" className="conteneur py-[clamp(72px,9vw,140px)]" data-rail={L.offres[lang]} data-ton="clair">
         <div className="grille items-start">
           <h2 id="offres-titre" className="lg:col-span-4 t-section m-0">
-            {L.offres[lang]}
+            {L.detail[lang]}
           </h2>
           <div className="lg:col-span-8 max-lg:mt-8">
             {offres.length === 0 ? (

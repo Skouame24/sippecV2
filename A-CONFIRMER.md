@@ -313,3 +313,12 @@ Relevés pendant la construction de la proposition (15/12/2026). Chaque point bl
 - **Fiches** : la rubrique « Supports » ne recopie plus les étiquettes de l'ancien site (« Intérieur, Mat, Mur ») ; elle dit « Murs, en intérieur ».
 - **Sac Plâtre Force** : les dernières traces noires en bas à gauche sont effacées.
 - **Pas encore fait** : réduire l'échelle typographique à une dizaine de tailles (chantier transversal) ; raccourcir la page Peintures sur téléphone (le bloc couleurs attend le vrai nuancier).
+
+## Débuts de page des pages secondaires (26/12/2026)
+
+- Solutions : les quatre entrées par besoin (salle de bain, façade, forage, cloison) associent des produits
+  d'après leur fiche (src/content/besoins.ts). L'ordre et le choix des produits sont **à confirmer** par le
+  service technique avant la mise en ligne (ex. Plâtre d'Ivoire pour le jointoiement des plaques, Isocol pour
+  les pièces d'eau).
+- Académie : la photo du groupe porte deux logos incrustés (SIPPEC, Bureau Veritas). Le bloc blanc recouvre
+  le premier ; le second reste visible. Une version de la photo sans incrustation serait préférable.

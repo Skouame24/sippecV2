@@ -3,11 +3,15 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hasLocale, chemin, tr, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { univers, produits, zones, famillesDunUnivers, type UniversId, type ZoneId } from '@/content/catalogue'
+import { univers, produits, zones, famillesDunUnivers, imageProduit, type UniversId, type ZoneId } from '@/content/catalogue'
+
+/** Le produit qui illustre chaque activité dans les entrées du catalogue */
+const ENTREE: Record<string, string> = { plasturgie: 'pvc-u-pression', peinture: 'royal-vinylique-mat', finition: 'plakivoire-standard' }
 import GrilleProduits from '@/components/peinture/GrilleProduits'
 import LotsProduits from '@/components/site/LotsProduits'
 import { carteProduit } from '@/lib/peinture'
-import EnTete from '@/components/site/EnTete'
+import EnTeteCompact from '@/components/site/EnTeteCompact'
+import { LIBELLE } from '@/content/vitrine'
 import { localiser, FAMILLES } from '@/content/traductions'
 import { COULEUR_UNIVERS } from '@/components/da/couleurs'
 import { canon } from '@/lib/seo'
@@ -187,27 +191,49 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
 
   return (
     <>
-      <EnTete
-        sur={L.sur[lang]}
+      {/* ── Titre réduit, une entrée par activité, puis la grille tout de suite (26/12/2026) ── */}
+      <EnTeteCompact
         fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.fil[lang] }]}
         filLabel={d.nav.fil}
         titre={L.titre[lang]}
         intro={L.intro[lang]}
         actions={
           <>
-            <Link href={chemin(lang, '/trouver')} className="btn btn-plein">
+            <Link href={chemin(lang, '/trouver')} className="cible lien font-semibold text-[15px]">
               {L.trouver[lang]}
             </Link>
-            <Link href={chemin(lang, '/documents')} className="btn btn-trait">
+            <Link href={chemin(lang, '/documents')} className="cible lien font-semibold text-[15px]">
               {L.fiches[lang]}
             </Link>
           </>
+        }
+        enfants={
+          <nav aria-label={L.metier[lang]}>
+            <ul className="entrees-metier">
+              {univers.map((u) => {
+                const vitrine = produits.find((p) => p.slug === ENTREE[u.id])
+                return (
+                  <li key={u.id}>
+                    <Link href={lien(lang, { metier: metier === u.id ? undefined : u.id, usage, q: f.q })} aria-current={metier === u.id ? 'true' : undefined} style={{ ['--u' as string]: COULEUR_UNIVERS[u.id] }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {vitrine ? <img src={imageProduit(vitrine)} alt="" /> : <span />}
+                      <span>
+                        <b>{tr(LIBELLE[u.id], lang)}</b>
+                        <small>{tr(u.sousTitre, lang)}</small>
+                      </span>
+                      <span className="num">{compter({ metier: u.id, zone, autres, q })}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
         }
       />
       <section className="conteneur pb-[clamp(72px,9vw,140px)]" data-rail={L.rail[lang]} data-ton="clair">
         <div className="grille items-start pt-2">
           <aside className="lg:col-span-3 grid grid-cols-1 gap-9 lg:sticky lg:top-24">
-            <form action={chemin(lang, '/produits')} method="get" role="search" className="champ">
+            <form action={chemin(lang, '/produits')} method="get" role="search" className="champ max-lg:hidden">
               {metier && <input type="hidden" name="metier" value={metier} />}
               {f.famille && <input type="hidden" name="famille" value={f.famille} />}
               {usage && <input type="hidden" name="usage" value={usage} />}
@@ -236,7 +262,7 @@ export default async function Catalogue({ params, searchParams }: PageProps<'/[l
             </details>
           </aside>
 
-          <div className="lg:col-span-9 max-lg:mt-12">
+          <div className="lg:col-span-9 max-lg:mt-6">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
               <p className="m-0 flex items-baseline gap-2.5" aria-live="polite">
                 <span className="num text-[clamp(2.2rem,3.4vw,3rem)] leading-none">{liste.length}</span>

@@ -6,7 +6,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { destinations } from '@/content/solutions'
 import { produits } from '@/content/catalogue'
 import { donneesTrouver, nomsMetiers, TEXTES_TROUVER, IMAGE_DESTINATION, TEXTE_DESTINATION } from '@/lib/vues'
-import EnTete from '@/components/site/EnTete'
+import EnTeteCompact from '@/components/site/EnTeteCompact'
 import Section from '@/components/site/Section'
 import Trouver from '@/components/site/Trouver'
 import { canon } from '@/lib/seo'
@@ -38,7 +38,8 @@ export default async function PageTrouver({ params }: PageProps<'/[lang]/trouver
 
   return (
     <>
-      <EnTete fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
+      {/* Titre réduit : l'outil dès le premier écran (26/12/2026) */}
+      <EnTeteCompact fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
 
       <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.questions[lang]} data-rail={L.questions[lang]} data-ton="clair">
         <Trouver destinations={donneesTrouver(lang)} metiers={nomsMetiers(lang)} textes={TEXTES_TROUVER[lang]} devisHref={chemin(lang, '/devis')} />

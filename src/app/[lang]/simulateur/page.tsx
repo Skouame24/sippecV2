@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, chemin } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { cartesChantierDe } from '@/lib/peinture'
-import EnTete from '@/components/site/EnTete'
+import EnTeteCompact from '@/components/site/EnTeteCompact'
 import Section from '@/components/site/Section'
 import SimulateurCouleurs from '@/components/site/SimulateurCouleurs'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
@@ -53,15 +53,8 @@ export default async function PageSimulateur({ params }: PageProps<'/[lang]/simu
 
   return (
     <>
-      <EnTete
-        fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
-        filLabel={d.nav.fil}
-        sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang]}
-        image="/media/covers/choix-peinture-cover.webp"
-        format="cote"
-      />
+      {/* Titre réduit : l'outil dès le premier écran (26/12/2026) */}
+      <EnTeteCompact fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
       <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.outil[lang]} data-rail={L.outil[lang]} data-ton="clair">
         <div className="pt-[clamp(28px,3vw,44px)]">
           <SimulateurCouleurs lang={lang} />

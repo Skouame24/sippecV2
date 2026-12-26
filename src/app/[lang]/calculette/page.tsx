@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, chemin } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { cartesChantierDe } from '@/lib/peinture'
-import EnTete from '@/components/site/EnTete'
+import EnTeteCompact from '@/components/site/EnTeteCompact'
 import Section from '@/components/site/Section'
 import CalculPeinture from '@/components/site/CalculPeinture'
 import GrilleProduits from '@/components/peinture/GrilleProduits'
@@ -56,13 +56,8 @@ export default async function PageCalculette({ params }: PageProps<'/[lang]/calc
 
   return (
     <>
-      <EnTete
-        fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]}
-        filLabel={d.nav.fil}
-        sur={L.sur[lang]}
-        titre={L.titre[lang]}
-        intro={L.intro[lang]}
-      />
+      {/* Titre réduit : l'outil dès le premier écran (26/12/2026) */}
+      <EnTeteCompact fil={[{ href: chemin(lang), nom: d.nav.accueilCourt }, { nom: L.titre[lang] }]} filLabel={d.nav.fil} sur={L.sur[lang]} titre={L.titre[lang]} intro={L.intro[lang]} />
       {/* Pas de photo d'en-tête : l'outil commence dès le premier écran, téléphone compris */}
       <section className="conteneur pb-[clamp(72px,9vw,140px)]" aria-label={L.outil[lang]} data-rail={L.outil[lang]} data-ton="clair">
         <div className="pt-[clamp(28px,3vw,44px)]">
